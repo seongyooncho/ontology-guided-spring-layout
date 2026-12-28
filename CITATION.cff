@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the software revision you used and the original paper linked in the README."
+type: software
+title: "Ontology-Guided Spring Layout"
+authors:
+  - family-names: Cho
+    given-names: Seongyoon
+repository-code: "https://github.com/seongyooncho/ontology-guided-spring-layout"
+url: "https://seongyooncho.github.io/ontology-guided-spring-layout/"
+keywords:
+  - graph drawing
+  - Gene Ontology
+  - link prediction
+  - protein interactions

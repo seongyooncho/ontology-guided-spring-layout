@@ -1,0 +1,86 @@
+# Ontology-Guided Spring Layout
+
+**Can a 3D drawing of a protein network help recover missing links?** This project revisits Seongyoon Cho’s 2006 master’s thesis using a fixed panel of 140 budding yeast proteins. It includes an interactive explorer, the layout solver, eleven scoring methods in total, and the data needed to repeat the comparison offline.
+
+[Open the interactive project](https://seongyooncho.github.io/ontology-guided-spring-layout/) · [Study protocol](research/protocol.md) · [Data and attribution](data/README.md) · [Per-fold results](results/metrics/fold_metrics.csv)
+
+Open [docs/index.html](docs/index.html) in a browser from a local checkout to use the site offline. The 3D explorer lets you select a pair, rotate the network and adjust the pull of Gene Ontology (GO) annotations. These controls affect the live scene only.
+
+## How the layout works
+
+GO terms move along horizontal circles. Their height represents depth in the ontology, and their radius depends on their position within a layer. Proteins move freely in three dimensions. Springs pull together proteins with a recorded association and connect each protein to its GO terms. We rank unconnected pairs by their mean normalized distance across several initial layouts. Closer pairs rank higher.
+
+The original UIS data export and Java implementation were unavailable. This repository contains a reconstruction based on the published description, with its own numerical choices and a new evaluation. The project name describes this reconstruction.
+
+## Reproduce the comparison
+
+Use Python 3.11 or later and Node.js 20 or later. The full run also needs a POSIX shell and a C++17 compiler available as `c++`. The project uses standard libraries and runs without a network connection. No package installation or GPU is required.
+
+```sh
+python3 run.py check
+```
+
+This command regenerates the split, metrics, rankings and both HTML reports from the archived scores. It checks the tables and public page against the committed versions, runs the unit tests and exercises the controls in a simulated DOM.
+
+```sh
+python3 run.py full
+```
+
+This command starts from the panel snapshots and annotation evidence, fits the models, runs the layouts with four workers, evaluates the predictions and reports which output files match the reference exactly. Numerical differences can occur across compilers and platforms. The two runs write to separate directories under `build/` and leave the reference files intact.
+
+| Task | Command |
+| --- | --- |
+| Run the Python unit tests only | `python3 run.py test` |
+| Generate reports from the stored scores | `python3 run.py build` |
+| Regenerate the checked-in site after editing the templates | `python3 run.py site` |
+| Verify and extract the nine upstream files | [Source instructions](data/README.md#rebuild-from-upstream-archives) |
+| Score predictions from another model | [Evaluation instructions](research/protocol.md#evaluate-another-model) |
+
+## Results on the 2026 network
+
+We hid each of 1,051 physical associations once in five folds. Each method ranked the same pairs within a fold. Values are fold means, sorted by average precision (AP). The last column gives the mean and sample standard deviation of hits in the first 100 positions.
+
+| Method | AP | Rank AUC | Hits at 100 |
+| --- | ---: | ---: | ---: |
+| NCN | 0.736 | 0.952 | 90.0 ± 2.5 |
+| Structural LR | 0.700 | 0.944 | 88.6 ± 0.9 |
+| Common neighbors | 0.650 | 0.934 | 87.5 ± 2.5 |
+| GAE | 0.643 | 0.931 | 80.0 ± 3.2 |
+| L3N′ | 0.631 | 0.934 | 84.2 ± 4.3 |
+| GAE + GO | 0.619 | 0.928 | 77.8 ± 6.0 |
+| PPI springs | 0.484 | 0.935 | 64.0 ± 2.8 |
+| **Spring layout (ours)** | **0.346** | **0.916** | **50.8 ± 2.2** |
+| GO overlap | 0.328 | 0.864 | 53.7 ± 3.1 |
+| Spring layout without IPI | 0.238 | 0.902 | 34.8 ± 6.9 |
+| GO springs | 0.134 | 0.733 | 26.2 ± 4.1 |
+
+The benchmark measures recovery of masked associations. GO annotations stay fixed and can reflect the same studies as the hidden links. The 8,679 pairs without a 2026 record are unlabeled. Physical associations can include indirect membership in a protein complex. The results apply to these implementations and this selected panel.
+
+The [historical tests](research/protocol.md#historical-tests) ask a separate question about later reports. Run `python3 run.py build` and open `build/cached/Ontology-Guided-Spring-Layout-Archive.html` for both time windows and the GO sensitivity analysis.
+
+## Repository map
+
+| Directory | Contents |
+| --- | --- |
+| [src/data](src/data) and [data](data) | Extraction scripts, version checksums, panel snapshots, evidence and the exact edge split |
+| [src/layout](src/layout) | Seeded graph construction, orbital constraints, C++ solver and batch scripts |
+| [src/models](src/models) | NCN, graph autoencoders and L3N′ |
+| [src/evaluation](src/evaluation) | Structural baselines, scoring, temporal filters, fold evaluation and independent audit |
+| [results](results) | Compressed pair scores and scene coordinates, metrics, rankings and exclusions |
+| [examples/proteasome](examples/proteasome) | Standalone 32-protein demonstration and four-protein distance comparisons |
+| [experiments](experiments) | Earlier 17-protein pilot and extended 2006 follow-up experiments |
+| [research](research) | Evaluation design, limitations and neural model settings |
+| [web](web) and [scripts](scripts) | Editable HTML, CSS, JavaScript and the report generator |
+| [tests](tests) | Metric tests and simulated browser checks |
+| [docs](docs) | Generated offline page served by GitHub Pages |
+
+## Publishing
+
+In **Settings → Pages**, choose **Deploy from a branch**, `main`, `/docs`. The site consists of a single HTML file with embedded data. Make changes in `web/`, run `python3 run.py site`, then run `python3 run.py check` and commit the sources and the generated page together. The optional research report stays outside the Pages directory. All tracked files in a public repository are publicly readable.
+
+## Research credit
+
+- Seongyoon Cho (2006). *A Visualization Method for Ontology Based Verification of Relation Network*. Master’s thesis, sections 3.3–4.3.
+- Seongyoon Cho and Jinah Park (2007). [A visualization method for ontology based distance measure on relation network](https://doi.org/10.1117/12.704782). Proceedings of SPIE.
+
+See the [data credits](data/README.md#attribution) and [model references](research/protocol.md#methods). The datasets retain their source terms. No license has been selected for the project code.

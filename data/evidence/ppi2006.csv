@@ -1,0 +1,1810 @@
+a,b,method,pmid,author
+ADD66,PRE1,Affinity Capture-MS,11805837,Ho Y et al.
+ADD66,PRE1,Affinity Capture-MS,16554755,Krogan NJ et al.
+ADD66,PRE5,Affinity Capture-MS,16554755,Krogan NJ et al.
+ADD66,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC1,APC11,Affinity Capture-MS,9469814,Zachariae W et al.
+APC1,APC11,Affinity Capture-MS,16481473,Thornton BR et al.
+APC1,APC2,Affinity Capture-MS,11805826,Gavin AC et al.
+APC1,APC2,Affinity Capture-MS,15060174,Schwickart M et al.
+APC1,APC2,Affinity Capture-MS,9469814,Zachariae W et al.
+APC1,APC2,Co-fractionation,15060174,Schwickart M et al.
+APC1,APC2,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC1,APC2,Affinity Capture-MS,16429126,Gavin AC et al.
+APC1,APC2,Affinity Capture-MS,16481473,Thornton BR et al.
+APC1,APC4,Affinity Capture-MS,15060174,Schwickart M et al.
+APC1,APC4,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC1,APC4,Affinity Capture-MS,9469814,Zachariae W et al.
+APC1,APC5,Affinity Capture-MS,9469814,Zachariae W et al.
+APC1,APC5,Affinity Capture-MS,16429126,Gavin AC et al.
+APC1,CDC16,Affinity Capture-MS,12574115,Passmore LA et al.
+APC1,CDC16,Affinity Capture-MS,10318877,Grossberger R et al.
+APC1,CDC16,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC16,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC16,Affinity Capture-Western,12887895,Camasses A et al.
+APC1,CDC16,Affinity Capture-Western,12402045,Carroll CW et al.
+APC1,CDC16,Affinity Capture-Western,15649358,Carroll CW et al.
+APC1,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC1,CDC16,Affinity Capture-MS,9469814,Zachariae W et al.
+APC1,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC1,CDC16,Affinity Capture-MS,16275330,Passmore LA et al.
+APC1,CDC16,Affinity Capture-MS,16481473,Thornton BR et al.
+APC1,CDC23,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC23,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC23,Affinity Capture-MS,16429126,Gavin AC et al.
+APC1,CDC23,Affinity Capture-MS,16481473,Thornton BR et al.
+APC1,CDC26,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC26,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC1,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+APC1,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+APC1,CDC27,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC1,CDC27,Affinity Capture-MS,16481473,Thornton BR et al.
+APC1,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+APC1,DOC1,Co-fractionation,15060174,Schwickart M et al.
+APC1,DOC1,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC1,DOC1,Affinity Capture-MS,16481473,Thornton BR et al.
+APC1,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC1,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC1,MND2,Affinity Capture-MS,12574115,Passmore LA et al.
+APC1,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC1,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+APC1,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+APC1,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC1,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC1,SWM1,Co-fractionation,15060174,Schwickart M et al.
+APC11,APC2,Affinity Capture-MS,15060174,Schwickart M et al.
+APC11,APC2,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,APC4,Affinity Capture-MS,15060174,Schwickart M et al.
+APC11,APC4,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC11,APC4,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,APC5,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,APC9,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,CDC16,Affinity Capture-MS,12574115,Passmore LA et al.
+APC11,CDC16,Affinity Capture-MS,10318877,Grossberger R et al.
+APC11,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC11,CDC16,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,CDC16,Affinity Capture-Western,10888670,Leverson JD et al.
+APC11,CDC16,Affinity Capture-Western,15649358,Carroll CW et al.
+APC11,CDC16,Affinity Capture-MS,16275330,Passmore LA et al.
+APC11,CDC23,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+APC11,CDC27,Affinity Capture-Western,10888670,Leverson JD et al.
+APC11,CDC27,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,DOC1,Affinity Capture-MS,9469814,Zachariae W et al.
+APC11,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC11,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+APC11,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC11,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC11,UBC4,Reconstituted Complex,10888670,Leverson JD et al.
+APC11,UBC4,Biochemical Activity,10888670,Leverson JD et al.
+APC2,APC4,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,APC4,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,APC4,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC2,APC4,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,APC4,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC2,APC5,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,APC5,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,APC5,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC2,APC5,Affinity Capture-MS,16429126,Gavin AC et al.
+APC2,APC9,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,APC9,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,CDC16,Affinity Capture-MS,11805826,Gavin AC et al.
+APC2,CDC16,Affinity Capture-MS,12574115,Passmore LA et al.
+APC2,CDC16,Affinity Capture-MS,10318877,Grossberger R et al.
+APC2,CDC16,Affinity Capture-Western,12887895,Camasses A et al.
+APC2,CDC16,Affinity Capture-Western,12402045,Carroll CW et al.
+APC2,CDC16,Affinity Capture-Western,15649358,Carroll CW et al.
+APC2,CDC16,Affinity Capture-Western,9469815,Yu H et al.
+APC2,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,CDC16,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,CDC16,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC2,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC2,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC2,CDC16,Affinity Capture-MS,16275330,Passmore LA et al.
+APC2,CDC23,Affinity Capture-MS,11805826,Gavin AC et al.
+APC2,CDC23,Affinity Capture-Western,9430641,Kramer KM et al.
+APC2,CDC23,Affinity Capture-Western,9469815,Yu H et al.
+APC2,CDC23,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,CDC23,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,CDC23,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC2,CDC23,Affinity Capture-MS,16429126,Gavin AC et al.
+APC2,CDC23,Affinity Capture-MS,16429126,Gavin AC et al.
+APC2,CDC23,Affinity Capture-MS,16481473,Thornton BR et al.
+APC2,CDC26,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,CDC27,Affinity Capture-MS,11805826,Gavin AC et al.
+APC2,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+APC2,CDC27,Affinity Capture-Western,9469815,Yu H et al.
+APC2,CDC27,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,CDC27,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,CDC27,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC2,CDC27,Affinity Capture-MS,16429126,Gavin AC et al.
+APC2,DOC1,Affinity Capture-MS,11805826,Gavin AC et al.
+APC2,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+APC2,DOC1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,DOC1,Affinity Capture-MS,9469814,Zachariae W et al.
+APC2,DOC1,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC2,HRT1,Two-hybrid,10230407,Ohta T et al.
+APC2,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC2,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC2,MND2,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC2,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+APC2,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+APC2,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC2,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,APC5,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,APC5,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,APC5,Affinity Capture-MS,9469814,Zachariae W et al.
+APC4,APC5,Affinity Capture-MS,16429126,Gavin AC et al.
+APC4,APC9,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,APC9,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,APC9,Affinity Capture-MS,9469814,Zachariae W et al.
+APC4,APC9,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC4,CDC16,Affinity Capture-MS,12574115,Passmore LA et al.
+APC4,CDC16,Affinity Capture-MS,10318877,Grossberger R et al.
+APC4,CDC16,Affinity Capture-Western,12887895,Camasses A et al.
+APC4,CDC16,Affinity Capture-Western,12402045,Carroll CW et al.
+APC4,CDC16,Affinity Capture-Western,15649358,Carroll CW et al.
+APC4,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,CDC16,Affinity Capture-MS,9469814,Zachariae W et al.
+APC4,CDC16,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,CDC16,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC4,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC4,CDC16,Affinity Capture-MS,16275330,Passmore LA et al.
+APC4,CDC23,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,CDC23,Affinity Capture-MS,9469814,Zachariae W et al.
+APC4,CDC23,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,CDC23,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC4,CDC23,Affinity Capture-MS,16481473,Thornton BR et al.
+APC4,CDC26,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,CDC26,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+APC4,CDC27,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,CDC27,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,CDC27,Affinity Capture-MS,9469814,Zachariae W et al.
+APC4,CDC27,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC4,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+APC4,DOC1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,DOC1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,DOC1,Affinity Capture-MS,9469814,Zachariae W et al.
+APC4,DOC1,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC4,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC4,MND2,Affinity Capture-MS,12574115,Passmore LA et al.
+APC4,MND2,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,MND2,Affinity Capture-Western,12477395,Yoon HJ et al.
+APC4,MND2,Affinity Capture-Western,12477395,Yoon HJ et al.
+APC4,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+APC4,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+APC4,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC4,SWM1,Affinity Capture-Western,12477395,Yoon HJ et al.
+APC4,SWM1,Affinity Capture-Western,12477395,Yoon HJ et al.
+APC4,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC4,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC5,APC9,Affinity Capture-MS,9469814,Zachariae W et al.
+APC5,APC9,Affinity Capture-MS,16429126,Gavin AC et al.
+APC5,CDC16,Affinity Capture-MS,12574115,Passmore LA et al.
+APC5,CDC16,Affinity Capture-MS,10318877,Grossberger R et al.
+APC5,CDC16,Affinity Capture-Western,12887895,Camasses A et al.
+APC5,CDC16,Affinity Capture-Western,12402045,Carroll CW et al.
+APC5,CDC16,Affinity Capture-Western,15649358,Carroll CW et al.
+APC5,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC5,CDC16,Affinity Capture-MS,9469814,Zachariae W et al.
+APC5,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC5,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC5,CDC16,Affinity Capture-MS,16275330,Passmore LA et al.
+APC5,CDC23,Affinity Capture-MS,9469814,Zachariae W et al.
+APC5,CDC23,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC5,CDC23,Affinity Capture-MS,16429126,Gavin AC et al.
+APC5,CDC23,Affinity Capture-MS,16481473,Thornton BR et al.
+APC5,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+APC5,CDC27,Affinity Capture-MS,9469814,Zachariae W et al.
+APC5,CDC27,Affinity Capture-MS,16554755,Krogan NJ et al.
+APC5,CDC27,Affinity Capture-MS,16429126,Gavin AC et al.
+APC5,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+APC5,DOC1,Affinity Capture-MS,9469814,Zachariae W et al.
+APC5,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC5,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC5,MND2,Affinity Capture-MS,12574115,Passmore LA et al.
+APC5,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC5,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+APC5,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+APC5,SWM1,Affinity Capture-Western,12609981,Hall MC et al.
+APC5,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC5,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC9,CDC16,Affinity Capture-MS,12574115,Passmore LA et al.
+APC9,CDC16,Affinity Capture-MS,10318877,Grossberger R et al.
+APC9,CDC16,Affinity Capture-Western,12887895,Camasses A et al.
+APC9,CDC16,Affinity Capture-Western,12402045,Carroll CW et al.
+APC9,CDC16,Affinity Capture-Western,15649358,Carroll CW et al.
+APC9,CDC16,Affinity Capture-MS,15060174,Schwickart M et al.
+APC9,CDC16,Affinity Capture-MS,9469814,Zachariae W et al.
+APC9,CDC16,Affinity Capture-MS,16429126,Gavin AC et al.
+APC9,CDC16,Affinity Capture-MS,16275330,Passmore LA et al.
+APC9,CDC23,Affinity Capture-MS,9469814,Zachariae W et al.
+APC9,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+APC9,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+APC9,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+APC9,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+APC9,PRE8,Two-hybrid,11283351,Ito T et al.
+APC9,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+APC9,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+APC9,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+APC9,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+BRO1,SNF7,Two-hybrid,15086794,Bowers K et al.
+BRO1,SNF7,Two-hybrid,15086794,Bowers K et al.
+BRO1,SNF7,Affinity Capture-Western,15935782,Kim J et al.
+CDC16,CDC20,Affinity Capture-Western,12887895,Camasses A et al.
+CDC16,CDC23,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC16,CDC23,Affinity Capture-Western,12887895,Camasses A et al.
+CDC16,CDC23,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC16,CDC23,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC16,CDC23,Affinity Capture-Western,7925276,Lamb JR et al.
+CDC16,CDC23,Affinity Capture-Western,12402045,Carroll CW et al.
+CDC16,CDC23,Affinity Capture-Western,15649358,Carroll CW et al.
+CDC16,CDC23,Two-hybrid,7925276,Lamb JR et al.
+CDC16,CDC23,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,CDC23,Affinity Capture-MS,9469814,Zachariae W et al.
+CDC16,CDC23,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC16,CDC23,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC16,CDC23,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC16,CDC23,Affinity Capture-MS,16275330,Passmore LA et al.
+CDC16,CDC23,Affinity Capture-MS,16481473,Thornton BR et al.
+CDC16,CDC26,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC16,CDC26,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC16,CDC26,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC16,CDC26,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC16,CDC26,Affinity Capture-Western,9348530,Hwang LH et al.
+CDC16,CDC26,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,CDC26,Affinity Capture-MS,9469814,Zachariae W et al.
+CDC16,CDC26,Affinity Capture-MS,16275330,Passmore LA et al.
+CDC16,CDC27,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC16,CDC27,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC16,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+CDC16,CDC27,Affinity Capture-Western,12887895,Camasses A et al.
+CDC16,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC16,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC16,CDC27,Affinity Capture-Western,7925276,Lamb JR et al.
+CDC16,CDC27,Affinity Capture-Western,12402045,Carroll CW et al.
+CDC16,CDC27,Affinity Capture-Western,15649358,Carroll CW et al.
+CDC16,CDC27,Two-hybrid,7925276,Lamb JR et al.
+CDC16,CDC27,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,CDC27,Affinity Capture-MS,9469814,Zachariae W et al.
+CDC16,CDC27,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC16,CDC27,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC16,CDC27,Affinity Capture-MS,16275330,Passmore LA et al.
+CDC16,CDH1,Affinity Capture-Western,15916960,Burton JL et al.
+CDC16,DOC1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC16,DOC1,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC16,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC16,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC16,DOC1,Affinity Capture-Western,12887895,Camasses A et al.
+CDC16,DOC1,Affinity Capture-Western,12402045,Carroll CW et al.
+CDC16,DOC1,Affinity Capture-Western,15649358,Carroll CW et al.
+CDC16,DOC1,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,DOC1,Affinity Capture-MS,9469814,Zachariae W et al.
+CDC16,DOC1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC16,DOC1,Affinity Capture-MS,16275330,Passmore LA et al.
+CDC16,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+CDC16,MND2,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC16,MND2,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC16,MND2,Affinity Capture-Western,15649358,Carroll CW et al.
+CDC16,MND2,Affinity Capture-MS,16275330,Passmore LA et al.
+CDC16,RPT1,Affinity Capture-Western,11029046,Verma R et al.
+CDC16,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC16,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC16,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+CDC16,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC16,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC16,SWM1,Affinity Capture-Western,15649358,Carroll CW et al.
+CDC16,SWM1,Affinity Capture-MS,16275330,Passmore LA et al.
+CDC20,CDC23,Affinity Capture-Western,9501986,Lim HH et al.
+CDC20,CDC23,Affinity Capture-Western,9501986,Lim HH et al.
+CDC20,CDC26,Affinity Capture-Western,10871278,Rudner AD et al.
+CDC20,CDC27,Affinity Capture-Western,15916961,Kraft C et al.
+CDC20,CDC27,Co-fractionation,15879521,Poddar A et al.
+CDC23,CDC26,Affinity Capture-Western,10871278,Rudner AD et al.
+CDC23,CDC26,Affinity Capture-Western,9348530,Hwang LH et al.
+CDC23,CDC26,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC23,CDC26,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC23,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+CDC23,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC23,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC23,CDC27,Affinity Capture-Western,7925276,Lamb JR et al.
+CDC23,CDC27,Two-hybrid,7925276,Lamb JR et al.
+CDC23,CDC27,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC23,CDC27,Affinity Capture-MS,16481473,Thornton BR et al.
+CDC23,CDH1,Affinity Capture-Western,9831566,Zachariae W et al.
+CDC23,CDH1,Affinity Capture-Western,11566880,Schwab M et al.
+CDC23,DOC1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC23,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC23,DOC1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC23,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+CDC23,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+CDC23,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC23,RPT1,Affinity Capture-Western,11029046,Verma R et al.
+CDC23,SWM1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC23,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+CDC23,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC23,SWM1,Affinity Capture-Western,12609981,Hall MC et al.
+CDC23,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC23,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC26,CDC27,Affinity Capture-MS,12609981,Hall MC et al.
+CDC26,CDC27,Affinity Capture-Western,9348530,Hwang LH et al.
+CDC26,CDC27,Affinity Capture-Western,8895471,Zachariae W et al.
+CDC26,DOC1,Affinity Capture-Western,9348530,Hwang LH et al.
+CDC26,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC26,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC26,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC26,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC27,CDH1,Affinity Capture-Western,15916961,Kraft C et al.
+CDC27,DOC1,Affinity Capture-MS,12609981,Hall MC et al.
+CDC27,DOC1,Affinity Capture-MS,10318877,Grossberger R et al.
+CDC27,DOC1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC27,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+CDC27,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+CDC27,MND2,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC27,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC27,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+CDC27,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+CDC27,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+CDC27,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+CDC27,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+CDC34,CDC4,Affinity Capture-Western,9461595,Mathias N et al.
+CDC34,CDC4,Affinity Capture-Western,8943317,Mathias N et al.
+CDC34,CDC4,Reconstituted Complex,9346239,Feldman RM et al.
+CDC34,CDC4,Co-fractionation,9461595,Mathias N et al.
+CDC34,CDC53,Affinity Capture-Western,9499404,Patton EE et al.
+CDC34,CDC53,Affinity Capture-Western,9346238,Skowyra D et al.
+CDC34,CDC53,Affinity Capture-Western,10213692,Skowyra D et al.
+CDC34,CDC53,Affinity Capture-Western,8756727,Willems AR et al.
+CDC34,CDC53,Affinity Capture-Western,9461595,Mathias N et al.
+CDC34,CDC53,Affinity Capture-Western,8943317,Mathias N et al.
+CDC34,CDC53,Reconstituted Complex,9346239,Feldman RM et al.
+CDC34,CDC53,Affinity Capture-MS,10582239,Willems AR et al.
+CDC34,CDC53,Co-fractionation,9461595,Mathias N et al.
+CDC34,CDC53,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC34,GRR1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC34,HRT1,Affinity Capture-Western,10385629,Seol JH et al.
+CDC34,MET30,Affinity Capture-Western,9716410,Kaiser P et al.
+CDC34,MET30,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC34,RTT101,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC34,SAF1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC34,SKP1,Reconstituted Complex,9346239,Feldman RM et al.
+CDC34,SKP1,Affinity Capture-Western,9499404,Patton EE et al.
+CDC34,SKP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC4,CDC53,Affinity Capture-Western,10213691,Kamura T et al.
+CDC4,CDC53,Affinity Capture-Western,9499404,Patton EE et al.
+CDC4,CDC53,Affinity Capture-Western,9499404,Patton EE et al.
+CDC4,CDC53,Affinity Capture-Western,9346238,Skowyra D et al.
+CDC4,CDC53,Reconstituted Complex,9346239,Feldman RM et al.
+CDC4,CDC53,Two-hybrid,9499404,Patton EE et al.
+CDC4,CDC53,Reconstituted Complex,14747994,Kus BM et al.
+CDC4,CDC53,Affinity Capture-MS,10582239,Willems AR et al.
+CDC4,CDC53,Affinity Capture-Western,16790494,Kondo-Okamoto N et al.
+CDC4,HRT1,Affinity Capture-Western,10213691,Kamura T et al.
+CDC4,HRT1,Affinity Capture-Western,10213691,Kamura T et al.
+CDC4,HRT1,Affinity Capture-Western,10385629,Seol JH et al.
+CDC4,HRT1,Two-hybrid,10880467,Blondel M et al.
+CDC4,HRT1,Reconstituted Complex,14747994,Kus BM et al.
+CDC4,PRE1,Affinity Capture-Western,15907469,Babbitt SE et al.
+CDC4,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC4,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC4,SKP1,Two-hybrid,10688190,Uetz P et al.
+CDC4,SKP1,Affinity Capture-Western,10213691,Kamura T et al.
+CDC4,SKP1,Affinity Capture-Western,9346238,Skowyra D et al.
+CDC4,SKP1,Reconstituted Complex,9346239,Feldman RM et al.
+CDC4,SKP1,Two-hybrid,11283612,Seol JH et al.
+CDC4,SKP1,Reconstituted Complex,14747994,Kus BM et al.
+CDC4,SKP1,Co-crystal Structure,12553912,Orlicky S et al.
+CDC4,SKP1,Affinity Capture-Western,8706131,Bai C et al.
+CDC4,SKP1,Two-hybrid,12582129,Dixon C et al.
+CDC4,SKP1,Reconstituted Complex,11734846,Nash P et al.
+CDC4,SKP1,Affinity Capture-Western,9499404,Patton EE et al.
+CDC4,SKP1,Affinity Capture-Western,15660125,Barbey R et al.
+CDC4,SKP1,Affinity Capture-MS,16432255,Tagwerker C et al.
+CDC48,CDC53,Affinity Capture-MS,15200949,Archambault V et al.
+CDC48,DER1,Affinity Capture-Western,16619026,Gauss R et al.
+CDC48,DOA1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,DOA1,Affinity Capture-Western,8890162,Ghislain M et al.
+CDC48,DOA1,Two-hybrid,8890162,Ghislain M et al.
+CDC48,DOA1,Two-hybrid,14755638,Decottignies A et al.
+CDC48,DOA1,Two-hybrid,14755638,Decottignies A et al.
+CDC48,DOA1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,DOA1,Reconstituted Complex,16428438,Mullally JE et al.
+CDC48,DOA1,Co-purification,16427015,Rumpf S et al.
+CDC48,DOA1,Affinity Capture-Western,16427015,Rumpf S et al.
+CDC48,DOA1,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,DOA1,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,HRD1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,HRD1,Affinity Capture-Western,16619026,Gauss R et al.
+CDC48,HRD1,Affinity Capture-MS,16873066,Carvalho P et al.
+CDC48,HRD3,Affinity Capture-Western,16619026,Gauss R et al.
+CDC48,NPL4,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,NPL4,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,NPL4,Two-hybrid,11283351,Ito T et al.
+CDC48,NPL4,Affinity Capture-Western,11733065,Rape M et al.
+CDC48,NPL4,Affinity Capture-Western,11598205,Hitchcock AL et al.
+CDC48,NPL4,Affinity Capture-MS,15200949,Archambault V et al.
+CDC48,NPL4,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,NPL4,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC48,NPL4,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC48,NPL4,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,NPL4,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,NPL4,Affinity Capture-Western,16619026,Gauss R et al.
+CDC48,PRE1,Affinity Capture-MS,11029046,Verma R et al.
+CDC48,RAD23,Affinity Capture-Western,15652483,Richly H et al.
+CDC48,RAD23,Affinity Capture-Western,15652483,Richly H et al.
+CDC48,SEL1,Affinity Capture-MS,15200949,Archambault V et al.
+CDC48,SEL1,Two-hybrid,15258615,Schuberth C et al.
+CDC48,SEL1,Affinity Capture-Western,15258615,Schuberth C et al.
+CDC48,SHP1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,SHP1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,SHP1,Two-hybrid,11847109,Braun S et al.
+CDC48,SHP1,Affinity Capture-Western,11847109,Braun S et al.
+CDC48,SHP1,Two-hybrid,15258615,Schuberth C et al.
+CDC48,SHP1,Affinity Capture-Western,15258615,Schuberth C et al.
+CDC48,SHP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,SHP1,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC48,SHP1,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC48,SHP1,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,SHP1,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,SSM4,Affinity Capture-MS,16873066,Carvalho P et al.
+CDC48,UBX4,Two-hybrid,14755638,Decottignies A et al.
+CDC48,UBX4,Affinity Capture-Western,14755638,Decottignies A et al.
+CDC48,UBX4,Two-hybrid,15258615,Schuberth C et al.
+CDC48,UBX4,Affinity Capture-Western,15258615,Schuberth C et al.
+CDC48,UBX4,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,UBX5,Two-hybrid,15258615,Schuberth C et al.
+CDC48,UBX5,Affinity Capture-Western,15258615,Schuberth C et al.
+CDC48,UBX5,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,UBX6,Two-hybrid,14755638,Decottignies A et al.
+CDC48,UBX6,Two-hybrid,15258615,Schuberth C et al.
+CDC48,UBX6,Affinity Capture-Western,15258615,Schuberth C et al.
+CDC48,UBX7,Two-hybrid,14755638,Decottignies A et al.
+CDC48,UBX7,Affinity Capture-Western,14755638,Decottignies A et al.
+CDC48,UBX7,Two-hybrid,15258615,Schuberth C et al.
+CDC48,UBX7,Affinity Capture-Western,15258615,Schuberth C et al.
+CDC48,UBX7,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,UFD1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,UFD1,Affinity Capture-MS,11805826,Gavin AC et al.
+CDC48,UFD1,Affinity Capture-Western,11733065,Rape M et al.
+CDC48,UFD1,Affinity Capture-MS,15200949,Archambault V et al.
+CDC48,UFD1,Affinity Capture-Western,15652483,Richly H et al.
+CDC48,UFD1,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,UFD1,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC48,UFD1,Affinity Capture-MS,16429126,Gavin AC et al.
+CDC48,UFD1,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,UFD1,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,UFD2,Affinity Capture-Western,15652483,Richly H et al.
+CDC48,UFD2,Two-hybrid,15652483,Richly H et al.
+CDC48,UFD2,Affinity Capture-MS,16554755,Krogan NJ et al.
+CDC48,UFD2,Co-purification,16427015,Rumpf S et al.
+CDC48,UFD2,Affinity Capture-Western,16427015,Rumpf S et al.
+CDC48,UFD2,Reconstituted Complex,16427015,Rumpf S et al.
+CDC48,USA1,Affinity Capture-MS,16873066,Carvalho P et al.
+CDC48,YOS9,Affinity Capture-MS,16873065,Denic V et al.
+CDC53,GRR1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,GRR1,Affinity Capture-Western,11259599,Hsiung YG et al.
+CDC53,GRR1,Affinity Capture-Western,10213692,Skowyra D et al.
+CDC53,GRR1,Affinity Capture-Western,9346238,Skowyra D et al.
+CDC53,GRR1,Affinity Capture-Western,9499404,Patton EE et al.
+CDC53,GRR1,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,GRR1,Affinity Capture-MS,10582239,Willems AR et al.
+CDC53,GRR1,Affinity Capture-Western,10582239,Willems AR et al.
+CDC53,HRT1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,HRT1,Affinity Capture-Western,11283612,Seol JH et al.
+CDC53,HRT1,Affinity Capture-Western,11283612,Seol JH et al.
+CDC53,HRT1,Affinity Capture-Western,10385629,Seol JH et al.
+CDC53,HRT1,Affinity Capture-Western,10385629,Seol JH et al.
+CDC53,HRT1,Affinity Capture-Western,10213691,Kamura T et al.
+CDC53,HRT1,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,HRT1,Affinity Capture-Western,10213692,Skowyra D et al.
+CDC53,HRT1,Reconstituted Complex,15988528,Kurz T et al.
+CDC53,HRT3,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,HRT3,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,HRT3,Affinity Capture-MS,10582239,Willems AR et al.
+CDC53,HRT3,Affinity Capture-Western,10582239,Willems AR et al.
+CDC53,MET30,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,MET30,Affinity Capture-Western,9499404,Patton EE et al.
+CDC53,MET30,Affinity Capture-Western,9716410,Kaiser P et al.
+CDC53,MET30,Two-hybrid,9499404,Patton EE et al.
+CDC53,MET30,Affinity Capture-MS,10582239,Willems AR et al.
+CDC53,MET30,Affinity Capture-Western,10582239,Willems AR et al.
+CDC53,PRE1,Affinity Capture-Western,15907469,Babbitt SE et al.
+CDC53,SAF1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,SAF1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,SKP1,Two-hybrid,10688190,Uetz P et al.
+CDC53,SKP1,Affinity Capture-Western,9499404,Patton EE et al.
+CDC53,SKP1,Affinity Capture-Western,9346238,Skowyra D et al.
+CDC53,SKP1,Affinity Capture-Western,11287615,Galan JM et al.
+CDC53,SKP1,Affinity Capture-Western,11283612,Seol JH et al.
+CDC53,SKP1,Reconstituted Complex,9346239,Feldman RM et al.
+CDC53,SKP1,Two-hybrid,11283612,Seol JH et al.
+CDC53,SKP1,Two-hybrid,9499404,Patton EE et al.
+CDC53,SKP1,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,SKP1,Affinity Capture-MS,10582239,Willems AR et al.
+CDC53,SKP1,Two-hybrid,12676951,Michel JJ et al.
+CDC53,SKP1,Affinity Capture-Western,15660125,Barbey R et al.
+CDC53,SKP1,Affinity Capture-Western,15660125,Barbey R et al.
+CDC53,SKP1,Affinity Capture-Western,16790494,Kondo-Okamoto N et al.
+CDC53,SKP1,Affinity Capture-MS,16432255,Tagwerker C et al.
+CDC53,UFO1,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,UFO1,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,UFO1,Two-hybrid,14506225,Kaplun L et al.
+CDC53,UFO1,Affinity Capture-Western,14506225,Kaplun L et al.
+CDC53,UFO1,Affinity Capture-MS,11283612,Seol JH et al.
+CDC53,YDR131C,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,YDR131C,Affinity Capture-MS,10582239,Willems AR et al.
+CDC53,YDR306C,Affinity Capture-MS,11805837,Ho Y et al.
+CDC53,YDR306C,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,YLR224W,Reconstituted Complex,14747994,Kus BM et al.
+CDC53,YNL311C,Reconstituted Complex,14747994,Kus BM et al.
+CUE1,QRI8,Co-purification,9388185,Biederer T et al.
+CUE1,SSM4,Affinity Capture-MS,16873066,Carvalho P et al.
+CUL3,HRT1,Two-hybrid,12676951,Michel JJ et al.
+DDI1,RAD23,Two-hybrid,11805121,Rao H et al.
+DDI1,RAD23,Two-hybrid,11700052,Bertolaet BL et al.
+DDI1,RAD23,Affinity Capture-Western,11700052,Bertolaet BL et al.
+DDI1,RAD23,Co-fractionation,11700052,Bertolaet BL et al.
+DDI1,RAD23,Reconstituted Complex,16405905,Kang Y et al.
+DDI1,RPN1,Affinity Capture-Western,15964793,Kaplun L et al.
+DDI1,RPN12,Affinity Capture-Western,15964793,Kaplun L et al.
+DDI1,UFO1,Two-hybrid,16478980,Ivantsiv Y et al.
+DDI1,UFO1,Affinity Capture-Western,16478980,Ivantsiv Y et al.
+DDI1,UFO1,Reconstituted Complex,16478980,Ivantsiv Y et al.
+DER1,HRD1,Affinity Capture-Western,16619026,Gauss R et al.
+DER1,HRD1,Affinity Capture-MS,16873066,Carvalho P et al.
+DER1,HRD3,Affinity Capture-Western,16619026,Gauss R et al.
+DER1,NPL4,Affinity Capture-Western,16619026,Gauss R et al.
+DER1,USA1,Affinity Capture-MS,16873066,Carvalho P et al.
+DID4,SNF7,Affinity Capture-Western,12194857,Babst M et al.
+DID4,VPS24,Affinity Capture-Western,12194858,Babst M et al.
+DID4,VPS24,Affinity Capture-Western,12194858,Babst M et al.
+DID4,VPS24,Affinity Capture-Western,12194857,Babst M et al.
+DID4,VPS24,Affinity Capture-Western,12194857,Babst M et al.
+DOA1,NPL4,Co-purification,16427015,Rumpf S et al.
+DOA1,NPL4,Affinity Capture-Western,16427015,Rumpf S et al.
+DOA1,SHP1,Affinity Capture-MS,11805826,Gavin AC et al.
+DOA1,SHP1,Co-purification,16427015,Rumpf S et al.
+DOA1,SHP1,Affinity Capture-Western,16427015,Rumpf S et al.
+DOA1,UBX4,Two-hybrid,14755638,Decottignies A et al.
+DOA1,UBX6,Two-hybrid,14755638,Decottignies A et al.
+DOA1,UBX7,Two-hybrid,14755638,Decottignies A et al.
+DOA1,UFD1,Co-purification,16427015,Rumpf S et al.
+DOA1,UFD1,Affinity Capture-Western,16427015,Rumpf S et al.
+DOC1,MND2,Affinity Capture-MS,12609981,Hall MC et al.
+DOC1,MND2,Affinity Capture-MS,12477395,Yoon HJ et al.
+DOC1,MND2,Affinity Capture-MS,16554755,Krogan NJ et al.
+DOC1,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+DOC1,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+DSK2,RAD23,Two-hybrid,11805121,Rao H et al.
+DSK2,RPN9,Affinity Capture-Western,12200120,Saeki Y et al.
+DSK2,RPT1,Affinity Capture-Western,11805328,Funakoshi M et al.
+DSK2,RPT5,Affinity Capture-Western,12200120,Saeki Y et al.
+DSK2,UFD2,Affinity Capture-MS,11805837,Ho Y et al.
+DSK2,UFD2,Affinity Capture-Western,15652483,Richly H et al.
+DSK2,UFD2,Co-purification,16427015,Rumpf S et al.
+DSK2,UFO1,Reconstituted Complex,16478980,Ivantsiv Y et al.
+GRR1,HRT1,Affinity Capture-Western,10213692,Skowyra D et al.
+GRR1,HRT1,Two-hybrid,10880467,Blondel M et al.
+GRR1,HRT1,Two-hybrid,10880467,Blondel M et al.
+GRR1,HRT1,Reconstituted Complex,14747994,Kus BM et al.
+GRR1,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+GRR1,SKP1,Two-hybrid,10688190,Uetz P et al.
+GRR1,SKP1,Affinity Capture-Western,11259599,Hsiung YG et al.
+GRR1,SKP1,Affinity Capture-Western,10213692,Skowyra D et al.
+GRR1,SKP1,Affinity Capture-Western,9346238,Skowyra D et al.
+GRR1,SKP1,Affinity Capture-Western,9312022,Li FN et al.
+GRR1,SKP1,Affinity Capture-Western,11283612,Seol JH et al.
+GRR1,SKP1,Affinity Capture-Western,9819356,Kishi T et al.
+GRR1,SKP1,Reconstituted Complex,9312022,Li FN et al.
+GRR1,SKP1,Reconstituted Complex,9491072,Kishi T et al.
+GRR1,SKP1,Two-hybrid,9312022,Li FN et al.
+GRR1,SKP1,Two-hybrid,11283612,Seol JH et al.
+GRR1,SKP1,Reconstituted Complex,14747994,Kus BM et al.
+GRR1,SKP1,Affinity Capture-Western,10582239,Willems AR et al.
+GRR1,SKP1,Two-hybrid,10430906,Galan JM et al.
+GRR1,SKP1,Affinity Capture-Western,10430906,Galan JM et al.
+GRR1,SKP1,Affinity Capture-Western,9499404,Patton EE et al.
+HRD1,HRD3,Affinity Capture-Western,11018054,Gardner RG et al.
+HRD1,HRD3,Affinity Capture-Western,16619026,Gauss R et al.
+HRD1,HRD3,Affinity Capture-Western,16619026,Gauss R et al.
+HRD1,HRD3,Affinity Capture-MS,16873066,Carvalho P et al.
+HRD1,NPL4,Affinity Capture-Western,16619026,Gauss R et al.
+HRD1,QRI8,Affinity Capture-Western,11139575,Deak PM et al.
+HRD1,SEL1,Affinity Capture-MS,16873066,Carvalho P et al.
+HRD1,USA1,Affinity Capture-MS,16873066,Carvalho P et al.
+HRD1,USA1,Affinity Capture-MS,16873066,Carvalho P et al.
+HRD1,YOS9,Affinity Capture-MS,16873066,Carvalho P et al.
+HRD1,YOS9,Affinity Capture-MS,16873065,Denic V et al.
+HRD3,KAR2,Co-fractionation,10547371,Plemper RK et al.
+HRD3,NPL4,Affinity Capture-Western,16619026,Gauss R et al.
+HRD3,USA1,Affinity Capture-MS,16873066,Carvalho P et al.
+HRD3,YOS9,Affinity Capture-Western,16873066,Carvalho P et al.
+HRD3,YOS9,Affinity Capture-MS,16873065,Denic V et al.
+HRD3,YOS9,Affinity Capture-Western,16873065,Denic V et al.
+HRD3,YOS9,Affinity Capture-Western,16845381,Gauss R et al.
+HRD3,YOS9,Affinity Capture-Western,16845381,Gauss R et al.
+HRT1,HRT3,Reconstituted Complex,14747994,Kus BM et al.
+HRT1,MET30,Affinity Capture-MS,11805837,Ho Y et al.
+HRT1,RPN1,Affinity Capture-MS,11805837,Ho Y et al.
+HRT1,RPN8,Affinity Capture-MS,11805837,Ho Y et al.
+HRT1,RTT101,Affinity Capture-MS,11805837,Ho Y et al.
+HRT1,RTT101,Two-hybrid,12676951,Michel JJ et al.
+HRT1,RTT101,Affinity Capture-Western,12676951,Michel JJ et al.
+HRT1,SKP1,Affinity Capture-Western,10385629,Seol JH et al.
+HRT1,SKP1,Affinity Capture-Western,10213691,Kamura T et al.
+HRT1,SKP1,Affinity Capture-MS,11283612,Seol JH et al.
+HRT1,UFO1,Reconstituted Complex,14747994,Kus BM et al.
+HRT1,YDR131C,Reconstituted Complex,14747994,Kus BM et al.
+HRT1,YDR306C,Reconstituted Complex,14747994,Kus BM et al.
+HRT1,YLR224W,Reconstituted Complex,14747994,Kus BM et al.
+HRT1,YNL311C,Reconstituted Complex,14747994,Kus BM et al.
+HRT3,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+HRT3,SKP1,Two-hybrid,10688190,Uetz P et al.
+HRT3,SKP1,Reconstituted Complex,14747994,Kus BM et al.
+HRT3,SKP1,Affinity Capture-Western,10582239,Willems AR et al.
+HRT3,SKP1,Affinity Capture-MS,11283612,Seol JH et al.
+KAR2,SCJ1,Affinity Capture-MS,16554755,Krogan NJ et al.
+KAR2,SCJ1,Affinity Capture-MS,16429126,Gavin AC et al.
+KAR2,SEC23,Affinity Capture-MS,16429126,Gavin AC et al.
+KAR2,SKP1,Affinity Capture-MS,16432255,Tagwerker C et al.
+KAR2,YOS9,Affinity Capture-MS,16873065,Denic V et al.
+KAR2,YOS9,Affinity Capture-Western,16873065,Denic V et al.
+MET30,MNS1,Two-hybrid,10688190,Uetz P et al.
+MET30,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+MET30,SKP1,Two-hybrid,10688190,Uetz P et al.
+MET30,SKP1,Affinity Capture-Western,10637232,Rouillon A et al.
+MET30,SKP1,Affinity Capture-Western,9716410,Kaiser P et al.
+MET30,SKP1,Two-hybrid,11283612,Seol JH et al.
+MET30,SKP1,Affinity Capture-Western,10582239,Willems AR et al.
+MET30,SKP1,Affinity Capture-Western,14660673,Brunson LE et al.
+MET30,SKP1,Two-hybrid,14660673,Brunson LE et al.
+MET30,SKP1,Two-hybrid,12582129,Dixon C et al.
+MET30,SKP1,Affinity Capture-Western,15660125,Barbey R et al.
+MET30,SKP1,Affinity Capture-Western,15660125,Barbey R et al.
+MFB1,SKP1,Affinity Capture-MS,11805837,Ho Y et al.
+MFB1,SKP1,Affinity Capture-Western,16790494,Kondo-Okamoto N et al.
+MND2,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+MND2,SWM1,Affinity Capture-MS,12609981,Hall MC et al.
+MND2,SWM1,Affinity Capture-MS,12574115,Passmore LA et al.
+MND2,SWM1,Affinity Capture-MS,15060174,Schwickart M et al.
+MND2,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+MND2,SWM1,Affinity Capture-MS,12477395,Yoon HJ et al.
+NAS2,PRE7,Two-hybrid,11595789,Cagney G et al.
+NAS2,RPT5,Two-hybrid,11283351,Ito T et al.
+NAS2,RPT5,Two-hybrid,11283351,Ito T et al.
+NPL4,SSM4,Affinity Capture-MS,16873066,Carvalho P et al.
+NPL4,UFD1,Affinity Capture-MS,11805826,Gavin AC et al.
+NPL4,UFD1,Affinity Capture-MS,11805826,Gavin AC et al.
+NPL4,UFD1,Two-hybrid,11283351,Ito T et al.
+NPL4,UFD1,Two-hybrid,11283351,Ito T et al.
+NPL4,UFD1,Two-hybrid,10688190,Uetz P et al.
+NPL4,UFD1,Affinity Capture-Western,11733065,Rape M et al.
+NPL4,UFD1,Affinity Capture-Western,11598205,Hitchcock AL et al.
+NPL4,UFD1,Affinity Capture-MS,16554755,Krogan NJ et al.
+NPL4,UFD1,Affinity Capture-MS,16429126,Gavin AC et al.
+NPL4,UFD1,Affinity Capture-MS,16429126,Gavin AC et al.
+NPL4,UFD2,Affinity Capture-MS,11805837,Ho Y et al.
+NPL4,UFD2,Co-purification,16427015,Rumpf S et al.
+NPL4,UFD2,Affinity Capture-Western,16427015,Rumpf S et al.
+PRE1,PRE10,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE10,Affinity Capture-Western,15572408,Funakoshi M et al.
+PRE1,PRE10,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE10,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE1,PRE2,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE1,PRE2,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE2,Two-hybrid,11595789,Cagney G et al.
+PRE1,PRE2,Two-hybrid,11595789,Cagney G et al.
+PRE1,PRE2,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE2,Co-purification,8628401,Rubin DM et al.
+PRE1,PRE2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE3,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE3,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE1,PRE4,Two-hybrid,11595789,Cagney G et al.
+PRE1,PRE4,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE4,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE5,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE5,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE5,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE6,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE1,PRE6,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE6,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE6,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE1,PRE7,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE7,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE1,PRE8,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PRE9,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PRE9,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PUP2,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PUP2,Affinity Capture-Western,10848595,Tongaonkar P et al.
+PRE1,PUP2,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,PUP3,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,PUP3,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,RAD23,Affinity Capture-Western,9490418,Schauber C et al.
+PRE1,RAD6,Affinity Capture-Western,10848595,Tongaonkar P et al.
+PRE1,RPN1,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE1,RPN10,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN10,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE1,RPN10,Co-purification,9228276,Rubin DM et al.
+PRE1,RPN10,Co-purification,8887631,van Nocker S et al.
+PRE1,RPN10,Co-purification,15907469,Babbitt SE et al.
+PRE1,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE1,RPN11,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE1,RPN12,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN12,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE1,RPN12,Co-purification,15907469,Babbitt SE et al.
+PRE1,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE1,RPN2,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN3,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN3,Co-purification,15907469,Babbitt SE et al.
+PRE1,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE1,RPN5,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE1,RPN6,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN7,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN8,Affinity Capture-Western,10848595,Tongaonkar P et al.
+PRE1,RPN8,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPN9,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT1,Affinity Capture-Western,10848595,Tongaonkar P et al.
+PRE1,RPT1,Affinity Capture-Western,8628401,Rubin DM et al.
+PRE1,RPT1,Affinity Capture-Western,15572408,Funakoshi M et al.
+PRE1,RPT1,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT1,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE1,RPT1,Affinity Capture-Western,15601860,Chuang SM et al.
+PRE1,RPT1,Co-purification,8887631,van Nocker S et al.
+PRE1,RPT1,Co-purification,15907469,Babbitt SE et al.
+PRE1,RPT1,Affinity Capture-Western,16118187,Chuang SM et al.
+PRE1,RPT2,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT3,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT4,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT5,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT5,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE1,RPT5,Co-purification,15907469,Babbitt SE et al.
+PRE1,RPT6,Affinity Capture-Western,8628401,Rubin DM et al.
+PRE1,RPT6,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,RPT6,Co-purification,8887631,van Nocker S et al.
+PRE1,SCL1,Affinity Capture-MS,11805837,Ho Y et al.
+PRE1,SCL1,Affinity Capture-MS,11029046,Verma R et al.
+PRE1,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE1,SEM1,Affinity Capture-Western,15572408,Funakoshi M et al.
+PRE1,SKP1,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE1,UBC1,Affinity Capture-Western,10848595,Tongaonkar P et al.
+PRE1,UBC4,Co-purification,10848595,Tongaonkar P et al.
+PRE1,UBC4,Affinity Capture-Western,16118187,Chuang SM et al.
+PRE1,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE2,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE10,PRE2,Co-purification,8628401,Rubin DM et al.
+PRE10,PRE2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE2,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE2,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE4,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE4,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE5,Two-hybrid,11595789,Cagney G et al.
+PRE10,PRE5,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE6,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE10,PRE6,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE7,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE10,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PRE9,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PUP2,Two-hybrid,11595789,Cagney G et al.
+PRE10,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,PUP3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,RPN1,Co-purification,9584156,Glickman MH et al.
+PRE10,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE10,SCL1,Two-hybrid,11595789,Cagney G et al.
+PRE10,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE10,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE10,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE3,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE3,Co-crystal Structure,9087403,Groll M et al.
+PRE2,PRE3,Two-hybrid,11595789,Cagney G et al.
+PRE2,PRE3,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PRE4,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE4,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE4,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PRE5,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE5,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE5,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PRE6,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE6,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE6,Affinity Capture-Western,9799224,Enenkel C et al.
+PRE2,PRE6,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE6,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PRE7,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE7,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE7,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE8,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE9,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PRE9,Co-purification,8628401,Rubin DM et al.
+PRE2,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PRE9,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,PUP1,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PUP1,Co-crystal Structure,9087403,Groll M et al.
+PRE2,PUP1,Co-purification,8628401,Rubin DM et al.
+PRE2,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PUP2,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,PUP2,Co-purification,8628401,Rubin DM et al.
+PRE2,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PUP3,Co-crystal Structure,9087403,Groll M et al.
+PRE2,PUP3,Two-hybrid,11595789,Cagney G et al.
+PRE2,PUP3,Co-purification,8628401,Rubin DM et al.
+PRE2,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,PUP3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,RAD6,Co-purification,8628401,Rubin DM et al.
+PRE2,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE2,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE2,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,RPT6,Co-purification,8628401,Rubin DM et al.
+PRE2,SCL1,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE2,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE2,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE2,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE2,UBC1,Co-purification,8628401,Rubin DM et al.
+PRE2,UBC4,Co-purification,8628401,Rubin DM et al.
+PRE2,UMP1,Two-hybrid,11595789,Cagney G et al.
+PRE2,UMP1,Co-purification,8628401,Rubin DM et al.
+PRE3,PRE4,Co-crystal Structure,14722099,Ramos PC et al.
+PRE3,PRE4,Co-crystal Structure,9087403,Groll M et al.
+PRE3,PRE4,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PRE4,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,PRE5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,PRE6,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PRE7,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE3,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PUP1,Co-crystal Structure,9087403,Groll M et al.
+PRE3,PUP1,Two-hybrid,11595789,Cagney G et al.
+PRE3,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,PUP3,Co-crystal Structure,9087403,Groll M et al.
+PRE3,PUP3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,RPN1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,RPN2,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE3,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE3,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE3,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE3,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE4,PRE5,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PRE6,Affinity Capture-Western,9799224,Enenkel C et al.
+PRE4,PRE6,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE4,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PRE8,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE4,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PRE8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE4,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PUP1,Co-crystal Structure,14722099,Ramos PC et al.
+PRE4,PUP1,Co-crystal Structure,9087403,Groll M et al.
+PRE4,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,PUP3,Co-crystal Structure,9087403,Groll M et al.
+PRE4,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE4,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE4,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE4,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE4,RTT101,Two-hybrid,11595789,Cagney G et al.
+PRE4,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE4,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE4,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,PRE6,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE5,PRE6,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,PRE6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE5,PRE8,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE5,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,PRE8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE5,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE5,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE5,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE5,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE5,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE5,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE5,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PRE7,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE6,PRE7,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PRE7,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE6,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE6,PRE8,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE6,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PRE8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,PRE9,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE6,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PRE9,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,PUP3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE6,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN2,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPT1,Co-fractionation,9799224,Enenkel C et al.
+PRE6,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,SCL1,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE6,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE6,SCL1,Affinity Capture-Western,9799224,Enenkel C et al.
+PRE6,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE6,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE6,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE7,PRE8,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE7,PRE8,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE7,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE7,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE7,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE7,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE7,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE7,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE7,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE7,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE8,PRE9,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE8,PRE9,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE8,PRE9,Two-hybrid,11595789,Cagney G et al.
+PRE8,PRE9,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE8,PRE9,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE8,PUP1,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE8,PUP1,Two-hybrid,11595789,Cagney G et al.
+PRE8,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE8,PUP2,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE8,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE8,PUP3,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE8,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE8,PUP3,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE8,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE8,RPN10,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE8,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE8,RPN12,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE8,RPT1,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE8,RPT5,Affinity Capture-Western,15907469,Babbitt SE et al.
+PRE8,SCL1,Affinity Capture-MS,14759368,Krogan NJ et al.
+PRE8,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE8,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE8,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE8,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE8,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE8,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE9,PUP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE9,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE9,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE9,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE9,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE9,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE9,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE9,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PRE9,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PRE9,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PRE9,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PTH2,RPN3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP1,PUP2,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP1,PUP3,Two-hybrid,11283351,Ito T et al.
+PUP1,PUP3,Co-crystal Structure,9087403,Groll M et al.
+PUP1,PUP3,Two-hybrid,11595789,Cagney G et al.
+PUP1,PUP3,Two-hybrid,11595789,Cagney G et al.
+PUP1,PUP3,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP1,RAD23,Affinity Capture-Western,9490418,Schauber C et al.
+PUP1,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP1,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP2,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP2,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP3,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+PUP3,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+PUP3,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+PUP3,SCL1,Affinity Capture-MS,16554755,Krogan NJ et al.
+PUP3,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+PUP3,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+QRI8,SSM4,Affinity Capture-MS,16873066,Carvalho P et al.
+RAD23,RPN1,Reconstituted Complex,12198498,Elsasser S et al.
+RAD23,RPN1,Two-hybrid,11595789,Cagney G et al.
+RAD23,RPN1,Two-hybrid,15121879,Kim I et al.
+RAD23,RPN1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPN10,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPN10,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPN11,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPN2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPN3,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPN9,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPN9,Affinity Capture-Western,12200120,Saeki Y et al.
+RAD23,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPT1,Affinity Capture-Western,9490418,Schauber C et al.
+RAD23,RPT1,Affinity Capture-Western,12589471,Lambertson D et al.
+RAD23,RPT1,Affinity Capture-Western,12200147,Sun L et al.
+RAD23,RPT1,Co-purification,9490418,Schauber C et al.
+RAD23,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPT4,Affinity Capture-Western,10394357,Russell SJ et al.
+RAD23,RPT4,Co-purification,11389845,Ferdous A et al.
+RAD23,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPT5,Affinity Capture-Western,12200120,Saeki Y et al.
+RAD23,RPT5,Co-purification,11389845,Ferdous A et al.
+RAD23,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RAD23,RPT6,Affinity Capture-Western,9490418,Schauber C et al.
+RAD23,RPT6,Affinity Capture-Western,12200147,Sun L et al.
+RAD23,RPT6,Affinity Capture-Western,12589471,Lambertson D et al.
+RAD23,RPT6,Affinity Capture-Western,10394357,Russell SJ et al.
+RAD23,RPT6,Co-purification,11389845,Ferdous A et al.
+RAD23,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,UFD2,Affinity Capture-MS,11805837,Ho Y et al.
+RAD23,UFD2,Two-hybrid,15121879,Kim I et al.
+RAD23,UFD2,Affinity Capture-Western,15121879,Kim I et al.
+RAD23,UFD2,Reconstituted Complex,15121879,Kim I et al.
+RAD23,UFD2,Affinity Capture-Western,15652483,Richly H et al.
+RAD23,UFD2,Two-hybrid,15652483,Richly H et al.
+RAD23,UFD2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RAD23,UFD2,Co-purification,16427015,Rumpf S et al.
+RAD23,UFO1,Reconstituted Complex,16478980,Ivantsiv Y et al.
+RPN1,RPN10,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN10,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN10,Reconstituted Complex,10688918,Xie Y et al.
+RPN1,RPN10,Reconstituted Complex,10688918,Xie Y et al.
+RPN1,RPN10,Co-purification,9741626,Glickman MH et al.
+RPN1,RPN10,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN10,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN10,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN11,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN11,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN11,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN11,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN11,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN12,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN12,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN12,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN14,Affinity Capture-MS,11805837,Ho Y et al.
+RPN1,RPN2,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN2,Co-purification,9741626,Glickman MH et al.
+RPN1,RPN2,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN3,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN3,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN5,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN5,Affinity Capture-MS,11805837,Ho Y et al.
+RPN1,RPN5,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN6,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN1,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN7,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN8,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN9,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPN9,Co-purification,9584156,Glickman MH et al.
+RPN1,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT1,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPT1,Reconstituted Complex,10688918,Xie Y et al.
+RPN1,RPT1,Co-purification,9741626,Glickman MH et al.
+RPN1,RPT1,Co-purification,9584156,Glickman MH et al.
+RPN1,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT2,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPT2,Co-purification,9741626,Glickman MH et al.
+RPN1,RPT2,Co-purification,9584156,Glickman MH et al.
+RPN1,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT3,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN1,RPT3,Co-purification,9741626,Glickman MH et al.
+RPN1,RPT3,Co-purification,9584156,Glickman MH et al.
+RPN1,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT4,Co-purification,9741626,Glickman MH et al.
+RPN1,RPT4,Co-purification,9584156,Glickman MH et al.
+RPN1,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT5,Co-purification,9741626,Glickman MH et al.
+RPN1,RPT5,Co-purification,9584156,Glickman MH et al.
+RPN1,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPT5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN1,RPT6,Reconstituted Complex,10688918,Xie Y et al.
+RPN1,RPT6,Co-purification,9741626,Glickman MH et al.
+RPN1,RPT6,Co-purification,9584156,Glickman MH et al.
+RPN1,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN1,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN1,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN1,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN11,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN11,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN11,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN11,Co-purification,12408819,Leggett DS et al.
+RPN10,RPN11,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN11,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN11,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN12,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN12,Affinity Capture-Western,15907469,Babbitt SE et al.
+RPN10,RPN12,Co-fractionation,9512348,Fujimuro M et al.
+RPN10,RPN12,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN14,Affinity Capture-MS,11805837,Ho Y et al.
+RPN10,RPN2,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN3,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN5,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN6,Co-purification,9741626,Glickman MH et al.
+RPN10,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN10,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN7,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN7,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN9,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPN9,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPN9,Two-hybrid,10490597,Takeuchi J et al.
+RPN10,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPT1,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPT1,Affinity Capture-Western,10490597,Takeuchi J et al.
+RPN10,RPT1,Affinity Capture-Western,15907469,Babbitt SE et al.
+RPN10,RPT1,Co-purification,9228276,Rubin DM et al.
+RPN10,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPT3,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN10,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPT4,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN10,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,RPT6,Co-purification,9228276,Rubin DM et al.
+RPN10,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN10,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN10,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN10,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN10,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPN12,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPN12,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN12,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN14,Affinity Capture-MS,11805837,Ho Y et al.
+RPN11,RPN2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPN3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPN5,Two-hybrid,11742986,Fu H et al.
+RPN11,RPN5,Affinity Capture-MS,15102831,Isono E et al.
+RPN11,RPN5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN11,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPN6,Affinity Capture-MS,15102831,Isono E et al.
+RPN11,RPN6,Co-purification,9741626,Glickman MH et al.
+RPN11,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN11,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPN8,Two-hybrid,10688190,Uetz P et al.
+RPN11,RPN8,Two-hybrid,11595789,Cagney G et al.
+RPN11,RPN8,Two-hybrid,11742986,Fu H et al.
+RPN11,RPN8,Affinity Capture-MS,15102831,Isono E et al.
+RPN11,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN9,Two-hybrid,11742986,Fu H et al.
+RPN11,RPN9,Affinity Capture-MS,15102831,Isono E et al.
+RPN11,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPT1,Co-purification,12408819,Leggett DS et al.
+RPN11,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN11,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPT5,Affinity Capture-Western,15973433,Kalies KU et al.
+RPN11,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN11,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN11,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN11,SEM1,Affinity Capture-Western,15117943,Sone T et al.
+RPN11,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN11,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN11,STS1,Two-hybrid,10913188,Tabb MM et al.
+RPN12,RPN2,Affinity Capture-Western,15572408,Funakoshi M et al.
+RPN12,RPN2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN3,Two-hybrid,10675611,Tone Y et al.
+RPN12,RPN3,Two-hybrid,11742986,Fu H et al.
+RPN12,RPN3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN5,Affinity Capture-MS,11805837,Ho Y et al.
+RPN12,RPN5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN6,Co-purification,9741626,Glickman MH et al.
+RPN12,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN12,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN7,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN7,Affinity Capture-Western,15572408,Funakoshi M et al.
+RPN12,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN12,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN8,Two-hybrid,11595789,Cagney G et al.
+RPN12,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN9,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPT1,Affinity Capture-Western,10675611,Tone Y et al.
+RPN12,RPT1,Affinity Capture-Western,10490597,Takeuchi J et al.
+RPN12,RPT1,Co-purification,10675611,Tone Y et al.
+RPN12,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN12,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT4,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPT5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN12,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN12,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN12,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN12,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN12,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN14,RPN3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPN5,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPN6,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPN7,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPN8,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPN9,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT1,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT2,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT4,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT5,Affinity Capture-MS,11805837,Ho Y et al.
+RPN14,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN2,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN2,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,RPT1,Co-purification,7565784,DeMarini DJ et al.
+RPN2,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN2,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN2,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN2,SEM1,Affinity Capture-Western,15572408,Funakoshi M et al.
+RPN2,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPN5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN3,RPN5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPN5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN3,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN3,RPN6,Co-purification,9741626,Glickman MH et al.
+RPN3,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN3,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN3,RPN7,Two-hybrid,11283351,Ito T et al.
+RPN3,RPN7,Two-hybrid,11742986,Fu H et al.
+RPN3,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN3,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN3,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN3,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN3,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN3,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN3,RPT3,Co-purification,9724628,Rubin DM et al.
+RPN3,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN3,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN3,SNF8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPN6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN5,RPN6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPN6,Affinity Capture-MS,11805837,Ho Y et al.
+RPN5,RPN6,Two-hybrid,11742986,Fu H et al.
+RPN5,RPN6,Affinity Capture-MS,15102831,Isono E et al.
+RPN5,RPN6,Two-hybrid,15611133,Isono E et al.
+RPN5,RPN6,Co-purification,9741626,Glickman MH et al.
+RPN5,RPN6,Co-purification,10873636,Saeki Y et al.
+RPN5,RPN6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPN6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPN7,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPN8,Affinity Capture-MS,11805837,Ho Y et al.
+RPN5,RPN8,Two-hybrid,11742986,Fu H et al.
+RPN5,RPN8,Affinity Capture-MS,15102831,Isono E et al.
+RPN5,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPN9,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPN9,Affinity Capture-MS,11805837,Ho Y et al.
+RPN5,RPN9,Two-hybrid,11742986,Fu H et al.
+RPN5,RPN9,Affinity Capture-MS,15102831,Isono E et al.
+RPN5,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPT1,Affinity Capture-MS,11805837,Ho Y et al.
+RPN5,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPT2,Affinity Capture-MS,11805837,Ho Y et al.
+RPN5,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN5,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT4,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPT5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN5,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN5,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,SCL1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN5,SCL1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN5,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN5,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPN7,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPN7,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPN7,Co-purification,9741626,Glickman MH et al.
+RPN6,RPN7,Co-purification,10873636,Saeki Y et al.
+RPN6,RPN7,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPN7,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPN8,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPN8,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPN8,Affinity Capture-MS,15102831,Isono E et al.
+RPN6,RPN8,Co-purification,9741626,Glickman MH et al.
+RPN6,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPN9,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPN9,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPN9,Affinity Capture-MS,15102831,Isono E et al.
+RPN6,RPN9,Co-purification,9741626,Glickman MH et al.
+RPN6,RPN9,Co-purification,10873636,Saeki Y et al.
+RPN6,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT1,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN6,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT4,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPT5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN6,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN6,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN6,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN6,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN6,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPN8,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPN8,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN7,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN7,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN7,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN7,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN7,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN7,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN7,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN7,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN7,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN7,SEM1,Affinity Capture-Western,15572408,Funakoshi M et al.
+RPN7,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPN9,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN8,RPN9,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN8,RPN9,Two-hybrid,11742986,Fu H et al.
+RPN8,RPN9,Affinity Capture-MS,15102831,Isono E et al.
+RPN8,RPN9,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN8,RPN9,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN8,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN8,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN8,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN8,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN8,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN8,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN8,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT1,Affinity Capture-MS,11805826,Gavin AC et al.
+RPN9,RPT1,Affinity Capture-Western,10490597,Takeuchi J et al.
+RPN9,RPT1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,RPT1,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPN9,RPT3,Two-hybrid,11595789,Cagney G et al.
+RPN9,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPN9,RPT6,Affinity Capture-Western,15117943,Sone T et al.
+RPN9,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPN9,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPN9,SEM1,Affinity Capture-Western,15117943,Sone T et al.
+RPN9,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPN9,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT1,RPT2,Affinity Capture-MS,11805826,Gavin AC et al.
+RPT1,RPT2,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT1,RPT2,Affinity Capture-MS,16429126,Gavin AC et al.
+RPT1,RPT3,Affinity Capture-MS,11805826,Gavin AC et al.
+RPT1,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPT1,RPT3,Co-purification,9724628,Rubin DM et al.
+RPT1,RPT3,Co-fractionation,15135049,Takeuchi J et al.
+RPT1,RPT3,Affinity Capture-MS,16429126,Gavin AC et al.
+RPT1,RPT4,Affinity Capture-MS,11805826,Gavin AC et al.
+RPT1,RPT4,Affinity Capture-MS,16429126,Gavin AC et al.
+RPT1,RPT5,Affinity Capture-MS,11805826,Gavin AC et al.
+RPT1,RPT5,Affinity Capture-MS,16429126,Gavin AC et al.
+RPT1,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPT1,RPT6,Affinity Capture-MS,11805826,Gavin AC et al.
+RPT1,RPT6,Co-purification,8628401,Rubin DM et al.
+RPT1,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT1,RPT6,Affinity Capture-MS,16429126,Gavin AC et al.
+RPT1,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPT1,SEM1,Affinity Capture-Western,15572408,Funakoshi M et al.
+RPT1,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT2,RPT3,Affinity Capture-MS,11805837,Ho Y et al.
+RPT2,RPT3,Co-purification,9724628,Rubin DM et al.
+RPT2,RPT3,Co-fractionation,15135049,Takeuchi J et al.
+RPT2,RPT3,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT2,RPT4,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT2,RPT5,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT2,RPT6,Affinity Capture-MS,14759368,Krogan NJ et al.
+RPT2,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT2,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPT2,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT2,YNL311C,Affinity Capture-MS,11805837,Ho Y et al.
+RPT3,RPT4,Affinity Capture-MS,11805837,Ho Y et al.
+RPT3,RPT4,Two-hybrid,10688190,Uetz P et al.
+RPT3,RPT4,Two-hybrid,11595789,Cagney G et al.
+RPT3,RPT4,Co-purification,9724628,Rubin DM et al.
+RPT3,RPT4,Co-fractionation,15135049,Takeuchi J et al.
+RPT3,RPT5,Affinity Capture-MS,11805837,Ho Y et al.
+RPT3,RPT5,Two-hybrid,11283351,Ito T et al.
+RPT3,RPT5,Two-hybrid,10688190,Uetz P et al.
+RPT3,RPT5,Two-hybrid,11742986,Fu H et al.
+RPT3,RPT5,Two-hybrid,11595789,Cagney G et al.
+RPT3,RPT5,Co-purification,9724628,Rubin DM et al.
+RPT3,RPT5,Co-fractionation,15135049,Takeuchi J et al.
+RPT3,RPT6,Two-hybrid,11742986,Fu H et al.
+RPT3,RPT6,Two-hybrid,11595789,Cagney G et al.
+RPT3,RPT6,Two-hybrid,11595789,Cagney G et al.
+RPT3,RPT6,Co-fractionation,15135049,Takeuchi J et al.
+RPT3,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT3,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPT3,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT4,RPT5,Two-hybrid,11283351,Ito T et al.
+RPT4,RPT5,Two-hybrid,11742986,Fu H et al.
+RPT4,RPT6,Two-hybrid,8955118,Russell SJ et al.
+RPT4,RPT6,Co-fractionation,8955118,Russell SJ et al.
+RPT4,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT4,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPT4,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT4,YNL311C,Affinity Capture-MS,11805837,Ho Y et al.
+RPT5,RPT6,Affinity Capture-Western,15117943,Sone T et al.
+RPT5,RPT6,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT5,SEM1,Affinity Capture-Western,15117943,Sone T et al.
+RPT5,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPT5,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT6,SEM1,Affinity Capture-MS,15117943,Sone T et al.
+RPT6,SEM1,Affinity Capture-MS,16554755,Krogan NJ et al.
+RPT6,UMP1,Co-fractionation,12973301,Fehlker M et al.
+SAF1,SKP1,Affinity Capture-MS,11283612,Seol JH et al.
+SCL1,UMP1,Two-hybrid,11595789,Cagney G et al.
+SCL1,UMP1,Affinity Capture-MS,16554755,Krogan NJ et al.
+SCL1,URH1,Affinity Capture-MS,16554755,Krogan NJ et al.
+SEC13,SEC23,Reconstituted Complex,8004676,Barlowe C et al.
+SEC13,SEC23,Co-fractionation,10720463,Matsuoka K et al.
+SEC13,SEC23,Affinity Capture-MS,16429126,Gavin AC et al.
+SEC23,SKP1,Affinity Capture-MS,16432255,Tagwerker C et al.
+SEL1,SSM4,Affinity Capture-MS,16873066,Carvalho P et al.
+SEL1,USA1,Affinity Capture-MS,16873066,Carvalho P et al.
+SEL1,YOS9,Affinity Capture-MS,16873065,Denic V et al.
+SEL1,YOS9,Affinity Capture-Western,16873065,Denic V et al.
+SHP1,UFD2,Affinity Capture-MS,11805837,Ho Y et al.
+SHP1,UFD2,Co-purification,16427015,Rumpf S et al.
+SHP1,UFD2,Affinity Capture-Western,16427015,Rumpf S et al.
+SKP1,UFO1,Affinity Capture-MS,11805837,Ho Y et al.
+SKP1,UFO1,Affinity Capture-MS,11805837,Ho Y et al.
+SKP1,UFO1,Two-hybrid,10688190,Uetz P et al.
+SKP1,UFO1,Reconstituted Complex,14747994,Kus BM et al.
+SKP1,UFO1,Two-hybrid,14506225,Kaplun L et al.
+SKP1,UFO1,Affinity Capture-Western,14506225,Kaplun L et al.
+SKP1,UFO1,Affinity Capture-MS,16432255,Tagwerker C et al.
+SKP1,YDR131C,Affinity Capture-MS,11805837,Ho Y et al.
+SKP1,YDR131C,Affinity Capture-MS,11805837,Ho Y et al.
+SKP1,YDR131C,Reconstituted Complex,14747994,Kus BM et al.
+SKP1,YDR306C,Affinity Capture-MS,11805837,Ho Y et al.
+SKP1,YDR306C,Reconstituted Complex,14747994,Kus BM et al.
+SKP1,YLR224W,Two-hybrid,10688190,Uetz P et al.
+SKP1,YLR224W,Reconstituted Complex,14747994,Kus BM et al.
+SKP1,YNL311C,Affinity Capture-MS,11805837,Ho Y et al.
+SKP1,YNL311C,Two-hybrid,11283351,Ito T et al.
+SKP1,YNL311C,Reconstituted Complex,14747994,Kus BM et al.
+SKP1,YNL311C,Affinity Capture-MS,16432255,Tagwerker C et al.
+SNF7,SNF8,Affinity Capture-Western,12194858,Babst M et al.
+SNF7,VPS20,Affinity Capture-Western,12194858,Babst M et al.
+SNF7,VPS20,Affinity Capture-Western,12194857,Babst M et al.
+SNF7,VPS20,Two-hybrid,15086794,Bowers K et al.
+SNF7,VPS24,Two-hybrid,15086794,Bowers K et al.
+SNF7,VPS24,Affinity Capture-MS,16554755,Krogan NJ et al.
+SNF8,SRN2,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS20,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS20,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS20,Affinity Capture-Western,15086794,Bowers K et al.
+SNF8,VPS24,Affinity Capture-Western,12194858,Babst M et al.
+SNF8,VPS24,Affinity Capture-Western,12194858,Babst M et al.
+SNF8,VPS25,Two-hybrid,11283351,Ito T et al.
+SNF8,VPS25,Two-hybrid,11283351,Ito T et al.
+SNF8,VPS25,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS25,Co-crystal Structure,15329733,Hierro A et al.
+SNF8,VPS25,Co-crystal Structure,15329733,Hierro A et al.
+SNF8,VPS25,Co-crystal Structure,15469844,Teo H et al.
+SNF8,VPS25,Affinity Capture-MS,16554755,Krogan NJ et al.
+SNF8,VPS28,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS28,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS28,Affinity Capture-Western,15086794,Bowers K et al.
+SNF8,VPS28,Affinity Capture-Western,16615894,Kostelansky MS et al.
+SNF8,VPS36,Two-hybrid,11283351,Ito T et al.
+SNF8,VPS36,Two-hybrid,10688190,Uetz P et al.
+SNF8,VPS36,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS36,Two-hybrid,15086794,Bowers K et al.
+SNF8,VPS36,Co-crystal Structure,15329733,Hierro A et al.
+SNF8,VPS36,Co-crystal Structure,15329733,Hierro A et al.
+SNF8,VPS36,Co-crystal Structure,15469844,Teo H et al.
+SNF8,VPS36,Affinity Capture-MS,16554755,Krogan NJ et al.
+SRN2,STP22,Affinity Capture-Western,11511343,Katzmann DJ et al.
+SRN2,STP22,Affinity Capture-MS,16554755,Krogan NJ et al.
+SRN2,STP22,Co-crystal Structure,16615894,Kostelansky MS et al.
+SRN2,STP22,Co-purification,16615894,Kostelansky MS et al.
+SRN2,VPS20,Two-hybrid,15086794,Bowers K et al.
+SRN2,VPS28,Two-hybrid,15086794,Bowers K et al.
+SRN2,VPS28,Two-hybrid,15086794,Bowers K et al.
+SRN2,VPS28,Affinity Capture-MS,16554755,Krogan NJ et al.
+SRN2,VPS28,Co-crystal Structure,16615894,Kostelansky MS et al.
+SRN2,VPS28,Co-purification,16615894,Kostelansky MS et al.
+SRN2,VPS36,Two-hybrid,15086794,Bowers K et al.
+STP22,VPS28,Affinity Capture-Western,11511343,Katzmann DJ et al.
+STP22,VPS28,Co-fractionation,11511343,Katzmann DJ et al.
+STP22,VPS28,Co-fractionation,11208108,Babst M et al.
+STP22,VPS28,Co-crystal Structure,16615894,Kostelansky MS et al.
+STP22,VPS28,Co-purification,16615894,Kostelansky MS et al.
+TUL1,UBC4,Affinity Capture-Western,11788821,Reggiori F et al.
+TUL1,UBC4,Two-hybrid,11788821,Reggiori F et al.
+UBX6,UBX7,Two-hybrid,14755638,Decottignies A et al.
+UFD1,UFD2,Co-purification,16427015,Rumpf S et al.
+UFD1,UFD2,Affinity Capture-Western,16427015,Rumpf S et al.
+USA1,YOS9,Affinity Capture-MS,16873066,Carvalho P et al.
+USA1,YOS9,Affinity Capture-MS,16873065,Denic V et al.
+VID28,VID30,Affinity Capture-MS,16554755,Krogan NJ et al.
+VID28,VID30,Affinity Capture-MS,16872538,Pitre S et al.
+VPS20,VPS24,Affinity Capture-Western,12194858,Babst M et al.
+VPS20,VPS24,Affinity Capture-Western,12194858,Babst M et al.
+VPS20,VPS24,Affinity Capture-Western,12194857,Babst M et al.
+VPS20,VPS24,Affinity Capture-Western,12194857,Babst M et al.
+VPS20,VPS25,Two-hybrid,11283351,Ito T et al.
+VPS20,VPS25,Two-hybrid,15086794,Bowers K et al.
+VPS20,VPS25,Reconstituted Complex,15469844,Teo H et al.
+VPS20,VPS28,Two-hybrid,15086794,Bowers K et al.
+VPS20,VPS28,Two-hybrid,15086794,Bowers K et al.
+VPS20,VPS28,Affinity Capture-Western,15086794,Bowers K et al.
+VPS20,VPS28,Affinity Capture-Western,16749904,Pineda-Molina E et al.
+VPS20,VPS36,Two-hybrid,11283351,Ito T et al.
+VPS20,VPS36,Two-hybrid,15086794,Bowers K et al.
+VPS20,VPS36,Two-hybrid,15086794,Bowers K et al.
+VPS25,VPS28,Two-hybrid,15086794,Bowers K et al.
+VPS25,VPS28,Affinity Capture-Western,16615894,Kostelansky MS et al.
+VPS25,VPS36,Two-hybrid,11283351,Ito T et al.
+VPS25,VPS36,Two-hybrid,15086794,Bowers K et al.
+VPS25,VPS36,Co-crystal Structure,15329733,Hierro A et al.
+VPS25,VPS36,Co-crystal Structure,15329733,Hierro A et al.
+VPS25,VPS36,Co-crystal Structure,15469844,Teo H et al.
+VPS28,VPS36,Two-hybrid,15086794,Bowers K et al.
+VPS28,VPS36,Two-hybrid,15086794,Bowers K et al.
+VPS28,VPS36,Co-purification,16615893,Teo H et al.
+VPS28,VPS36,Affinity Capture-Western,16615894,Kostelansky MS et al.

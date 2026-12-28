@@ -1,0 +1,11 @@
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.o
+*.dSYM/
+/examples/proteasome/updated.json
+/gae_scores.csv
+/ncn_scores.csv

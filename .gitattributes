@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.csv -text
+*.gz binary
+docs/index.html linguist-generated=true
+results/** linguist-generated=true
+data/**/*.json linguist-generated=true

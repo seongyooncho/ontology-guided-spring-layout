@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontology-Guided Spring Layout · Seongyoon Cho</title>
+<meta name="description" content="Explore a 3D network of 140 yeast proteins. A 2026 reconstruction of Seongyoon Cho’s 2006 thesis, with a five-fold link recovery benchmark.">
+<style>__THEME__
+.brand{font-size:17px;letter-spacing:-.35px}.brand svg{flex-shrink:0}.brand div{line-height:1.18}.brand b{display:block;font-size:15px;font-weight:500}.preview canvas{aspect-ratio:600/415}.method-list a{font-weight:600}@media(max-width:930px){.brand b{display:inline}.brand svg{width:29px;height:29px}.brand{font-size:16px}}@media(max-width:540px){.tabs{flex-wrap:wrap;gap:0 17px}.tabs a{padding:9px 0 6px}.tabs a:nth-child(5){margin-right:6px}}
+</style></head><body>
+<header><div class="wrap bar">
+<a class="brand" href="#overview" aria-label="Ontology-Guided Spring Layout home">
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#85ebcd" stroke-width="1.4" aria-hidden="true"><ellipse cx="20" cy="11" rx="12" ry="4"/><ellipse cx="20" cy="21" rx="17" ry="5.5"/><ellipse cx="20" cy="31" rx="9" ry="3"/><path d="M10 13L31 25 15 33" opacity=".7"/><g fill="#ffdc93" stroke="#15343b"><circle cx="10" cy="13" r="3.1"/><circle cx="31" cy="25" r="3.1"/><circle cx="15" cy="33" r="3.1"/></g></svg>
+<div>Ontology-Guided <b>Spring Layout</b></div></a>
+<nav class="tabs" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#explorer">3D Explorer</a><a href="#benchmark">Benchmark</a><a href="#pairs">Pair Rankings</a><a href="#methods">Methods</a></nav></div></header>
+<main>
+<section id="overview" class="wrap">
+<div class="intro"><div><div class="eyebrow">2006 thesis &nbsp; / &nbsp; 2026 reconstruction</div>
+<h1>Can distance reveal a missing link?</h1>
+<p>In 2006, Seongyoon Cho proposed placing proteins in 3D using springs and a hierarchy of biological concepts. Twenty years later, we tested whether nearby proteins could reveal interactions hidden from the network.</p>
+<div class="row"><a class="btn primary" href="#explorer">Explore in 3D ↗</a><a href="#benchmark" class="btn">See the benchmark →</a></div>
+<div class="credit"><strong>Seongyoon Cho</strong> &nbsp;·&nbsp; 140 yeast proteins &nbsp;·&nbsp; 1,051 recorded links</div></div>
+<figure class="preview"><canvas width="1200" height="830" id="preview" tabindex="0" aria-label="Projection of the 2026 layout. Drag horizontally or use the arrow keys to rotate. RPN10 and RPT3 are highlighted."></canvas><figcaption><span class="key"><span>■ Proteins</span><span>● Selected pair</span></span><span>Drag to rotate ↔</span></figcaption></figure></div>
+<div class="results surface"><div><div class="eyebrow">2026 · Five-fold cross-validation</div>
+<h2>50.8 hidden links in the top 100</h2>
+<p>Across five runs, the 3D layout recovered <strong>56.4% of NCN’s top-100 hit count</strong>. Each run hid about one fifth of the recorded links. The test measures how well each method recovers known interactions.</p></div>
+<div class="scale-list"><div class="smallcap">Mean hits per 100 candidates</div><div id="comparison" class="scale-list"></div><a class="small" href="#benchmark">Compare all 11 methods →</a></div></div>
+<div class="story"><h2>How the layout works</h2><div class="story-grid">
+<article><span class="eyebrow">01 &nbsp; Hierarchy</span><h3>Give each term an orbit</h3><p>Gene Ontology describes what proteins do and where they act. Each term moves on a horizontal circle. Its height follows the hierarchy, and its position in the layer sets the radius.</p></article>
+<article><span class="eyebrow">02 &nbsp; Motion</span><h3>Let the springs settle</h3><p>Springs connect interacting proteins and link each protein to its annotations. As the proteins move, they pull terms around their orbits, much like a hanging mobile.</p></article>
+<article><span class="eyebrow">03 &nbsp; Distance</span><h3>Look for close pairs</h3><p>Hide a set of interactions, recompute the layout and rank unconnected pairs by their average normalized distance. A short distance gives a pair a high rank.</p></article>
+</div></div></section>
+<section id="explorer" hidden><iframe id="screen" title="Interactive 3D model of yeast proteins and Gene Ontology terms"></iframe></section>
+<section id="benchmark" class="wrap" hidden>
+<div class="lead"><span class="eyebrow">2026 network &nbsp; / &nbsp; 11 methods</span><h1>Recovering hidden interactions</h1><p>We split 1,051 links into five groups. Each model ranked the same 210 or 211 hidden links alongside 8,679 pairs with no record in the 2026 snapshot. Each link was hidden once.</p></div>
+<div class="controls"><label><span>Test split</span><select id="foldNo"><option value="avg">Five-fold mean ± SD</option><option value="0">Fold 1</option><option value="1">Fold 2</option><option value="2">Fold 3</option><option value="3">Fold 4</option><option value="4">Fold 5</option></select></label>
+<label><span>Order by</span><select id="foldBy"><option value="hits">Shortlist hits</option><option value="ap">Average precision</option><option value="auc">Rank AUC</option></select></label>
+<label><span>Shortlist size</span><select id="cut"><option>20</option><option>50</option><option selected>100</option><option>500</option></select></label><button id="scoreCSV">Export fold scores ↓</button></div>
+<div class="surface"><div class="metrics" id="cvStat" aria-live="polite"></div><div class="scroll"><table id="performance"><thead><tr><th>Method</th><th id="foldLabel"></th><th>AP</th><th>Rank AUC</th><th id="top"></th></tr></thead><tbody id="foldScores"></tbody></table></div>
+<div class="note">Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP and AUC, or to the maximum possible hit count for the shortlist.</div></div>
+<div class="duo"><article><h3>What did the ontology contribute?</h3><p>With the same spring settings, the network alone recovered 64.0 links in the first 100 on average. Adding the ontology reduced that count to 50.8. The layout makes functional context visible, but that context did not improve recovery in this test.</p></article>
+<article><h3>What can this test establish?</h3><p>Annotations stayed fixed and may reflect the hidden studies. A high score can also reflect membership in the same protein complex. These results apply to this panel and these implementations. <a href="#methods">Read the methods →</a></p></article></div></section>
+<section id="pairs" class="wrap" hidden><div class="lead"><span class="eyebrow">Full network &nbsp; / &nbsp; 2026</span><h1>Pair rankings</h1><p>These 8,673 pairs have no recorded interaction in any of the three snapshots used here. A rank of 1 means the model places that pair first. Choose a pair to inspect its position in 3D. The rankings are hypotheses awaiting evidence.</p></div>
+<div class="controls"><label><span>Search proteins</span><input id="find" type="search" placeholder="Name, ORF or pair"></label><label><span>Order by method</span><select id="sort"></select></label><button id="save">Export matching ranks ↓</button></div>
+<div class="surface"><div class="scroll"><table><thead id="pairHead"></thead><tbody id="pairRows"></tbody></table></div><div id="paging" class="page" aria-live="polite"></div></div>
+<p class="small" style="margin-top:16px">Equal scores share the average rank. The 3D explorer shows one layout, while the full-network ranking averages 32 runs. Six pairs with older records were omitted from this list. <a href="#methods">Selection rules →</a></p></section>
+<section class="wrap prose" id="methods" hidden>
+<div class="lead"><span class="eyebrow">Background &nbsp; / &nbsp; Data &nbsp; / &nbsp; Evaluation</span><h1>Methods and sources</h1></div>
+<h2>From the 2006 thesis to this reconstruction</h2>
+<p>Seongyoon Cho’s 2006 master’s thesis, <cite>A Visualization Method for Ontology Based Verification of Relation Network</cite>, describes a modified spring embedder in §3.3 and a four-protein experiment in §4.2. <strong>Ontology-Guided Spring Layout</strong> is the name used for this reconstruction. The original source code and Ubiquitination Information System snapshot were unavailable.</p>
+<p>Related publication by Seongyoon Cho and Jinah Park, <a href="https://doi.org/10.1117/12.704782"><cite>A visualization method for ontology based distance measure on relation network</cite></a> (SPIE, 2007).</p>
+<h2>Data and scope</h2>
+<p>The panel contains 140 yeast proteins annotated to GO:0006511 or its descendants in December 2006. We matched systematic ORF identifiers across snapshots and kept the original display names. The 2026 graph has 1,051 unique physical associations, 1,351 ontology terms including ancestors, and 2,031 protein–term links.</p>
+<ul><li><a href="https://release.geneontology.org/">Gene Ontology Consortium and SGD</a>, releases 2006-12-01, 2021-12-15 and 2026-01-23. We excluded NOT qualifiers and ND evidence, deduplicated direct terms and followed <i>is_a</i> and <i>part_of</i> links. Data adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The separate 32-protein example uses adapted UniProtKB records and simplified mappings.</li>
+<li><a href="https://downloads.thebiogrid.org/BioGRID/Release-Archive/">BioGRID</a> 2.0.23, 4.4.204 and 5.0.264, with November 2026 interactions in the latest panel. We excluded self-links, genetic interactions, RNA assays and simple co-localization. Co-complex evidence can be indirect. See <a href="https://pubmed.ncbi.nlm.nih.gov/16381927/">Stark et al. (2006)</a> and the original contributing studies.</li></ul>
+<h2>The model</h2>
+<p>We fixed each term’s height by its hierarchy level and its radius by the order within that level. Protein positions move freely. After each update, we project each term back onto its orbit. The solver uses logarithmic springs, inverse-square repulsion and 600 updates. The constants, initialization and normalization are reconstruction choices.</p>
+<p>We divide each Euclidean distance by the largest protein–protein distance in that run. Shorter mean distances rank higher. The five-fold benchmark uses eight layouts per fold. The pair list uses 32 layouts of the full graph. The explorer shows one of these layouts. Its separate four-protein test follows the thesis design and does not change the benchmark.</p>
+<h2>Five-fold evaluation</h2>
+<p>We randomly partitioned undirected links with seed 1402026. Each model used 840 or 841 observed links per fold when applicable. No negative pairs were sampled for evaluation. We treated the 8,679 unreported pairs as background. Some may interact. The full-network list also removes six pairs recorded in an older snapshot.</p>
+<p><strong>Average precision (AP)</strong> sums precision weighted by recall gains at distinct thresholds. <strong>Rank AUC</strong> measures how often a hidden link outranks an unreported pair, awarding half credit to ties. <strong>Top K</strong> counts hidden links in the first K positions with proportional credit at ties. The random expectation is K times the fraction of hidden links.</p>
+<p>Each fold has equal weight. Error values are sample standard deviations across folds. GO annotations may include evidence from the same studies as the hidden interactions. This experiment does not measure future discovery or direct molecular binding.</p>
+<h2>Comparison methods</h2><ul class="method-list"><li><strong>Spring controls</strong> use only interaction links, only ontology annotations, or both after dropping terms supported solely by the IPI evidence code. The shared-neighbor and GO-overlap methods count common partners or measure Jaccard similarity of direct terms.</li>
+__REFERENCES__
+<p>These are local implementations. The settings and scores are specific to this panel. The comparison covers graph-based methods and does not include pretrained protein language models.</p></section>
+</main>
+<footer class="wrap"><div class="headerline"><span>Seongyoon Cho &nbsp; · &nbsp; 2006 thesis / 2026 reconstruction</span><span><a href="#methods">Methods</a> &nbsp; · &nbsp; <a href="https://github.com/seongyooncho/ontology-guided-spring-layout">Code and data on GitHub ↗</a></span></div></footer>
+<script>__APP__</script></body></html>
