@@ -48,6 +48,29 @@ The internal key `Mobile` preserves compatibility with earlier score files. The 
 
 The structural classifier uses common neighbors, neighbor Jaccard similarity, Adamic–Adar, the endpoint degree product and the two sorted endpoint degrees. Each positive training example excludes its own edge from its features. We average ten fits with balanced sampling during training. The autoencoders average ten fits and NCN averages eight. These are local implementations. No pretrained sequence or structure models are included.
 
+### Study controls
+
+The three starred rows are local comparisons, with no separate publication for the exact configuration.
+
+- **GO overlap** uses the Jaccard similarity of directly assigned GO terms. Every term counts equally. In this panel, 7,849 of 8,679 unreported pairs share at least one direct term. [Background on GO similarity](https://pmc.ncbi.nlm.nih.gov/articles/PMC2712090/)
+- **Spring layout without IPI** keeps all training PPI edges and drops 151 of 2,031 direct annotations that rely solely on physical interaction evidence. At matched 100% GO strength, the original combined layout recovers 50.8 links and this control recovers 34.8 per 100. Comparing directly with the tuned 67.4 also changes the coefficient. [GO evidence codes](https://www.geneontology.org/docs/guide-go-evidence-codes/)
+- **GO springs** omits all PPI springs and uses the 100% annotation strength. It measures how well distances based on the annotation layout alone recover observed links. [Related combined layout](https://doi.org/10.1117/12.704782)
+
+### Common neighbors
+
+We count the number of distinct proteins adjacent to both endpoints using only the links retained in each training fold. The cited [2003 social-network paper](https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf#page=5) describes the scoring rule. The [audit](../scripts/neighbor_profile.py) independently reconstructs the training neighborhoods, verifies each score, and groups candidate appearances across the five folds.
+
+| Shared partners | Candidate appearances | Hidden links | Hidden fraction |
+| --- | ---: | ---: | ---: |
+| 0 | 30,438 | 68 | 0.22% |
+| 1–4 | 12,323 | 220 | 1.79% |
+| 5–9 | 697 | 135 | 19.37% |
+| 10–14 | 297 | 80 | 26.94% |
+| 15–19 | 370 | 244 | 65.95% |
+| 20+ | 321 | 304 | 94.70% |
+
+Every observed edge is hidden once. Each unreported pair appears in five candidate pools. For 295 of the 304 hidden links in the last row, the evidence for the target and both links to at least one shared partner includes a common PubMed ID. We check this only after scoring. The diagnostic highlights publication overlap and cannot quantify its causal effect. The panel includes co-complex associations. Different results are possible for direct binding or unseen proteins. [Kovács et al. (2019)](https://www.nature.com/articles/s41467-019-09177-y) discuss why similar interaction profiles may fail to predict direct interactions.
+
 ## Metrics and files
 
 - **Average precision** sums the precision at each distinct score threshold multiplied by the gain in recall.

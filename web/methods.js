@@ -22,3 +22,18 @@ function methodOption(id) {
   const m = methods[id];
   return '<option value="' + id + '">' + m.name + ' (' + m.year + (m.control ? ', control' : '') + ')</option>';
 }
+
+const paperLinks = __PAPERS__
+function methodLink(id) {
+  const m = methods[id]
+  if (m.control) {
+    return '<button type="button" class="method-link control-link" aria-haspopup="dialog" onclick="explainControl(\''+id+'\')" title="View study control">'+m.name+'</button>'
+  }
+  const description = id==='Mobile' ? 'Related SPIE paper (2007)' : m.source
+  return '<a class="method-link paper-link" href="'+paperLinks[id]+'" target="_blank" rel="noopener noreferrer" title="'+description+' · opens in a new tab">'+m.name+'</a>'
+}
+function explainControl(id) {
+  if (!methods[id]?.control) return
+  document.getElementById('controlText').innerHTML=document.getElementById('ref-'+id).innerHTML
+  document.getElementById('controlNote').showModal()
+}

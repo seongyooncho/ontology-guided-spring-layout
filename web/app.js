@@ -41,7 +41,7 @@ function renderFold(){
   '<strong>'+pct+'%</strong>'+(pct===0?'<small>PPI only</small>':'')+'</li>'
  ).join('')
  q('cvStat').innerHTML=[['Hidden links',num(a.h)],['Candidate pairs',num(a.n)],['Our layout hits',num(a[top])+' <small>/ '+k+'</small>'],['Random expectation',(a.h*k/a.n).toFixed(2)]].map(([l,v])=>'<div><span class="smallcap">'+l+'</span><b>'+v+'</b></div>').join('')
- q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
+ q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+methodLink(m)+'</td><td>'+methodYear(m)+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
 }
 for(let key of ['foldNo','foldBy','cut'])q(key).onchange=renderFold
 // These are separate experiments with the same evaluation pairs in each fold.

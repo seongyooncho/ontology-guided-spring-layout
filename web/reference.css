@@ -1,0 +1,11 @@
+.method-link{display:inline-block;color:inherit;text-decoration:underline;text-decoration-color:#8eb7b0;text-underline-offset:3px;font:inherit}
+button.control-link{border:0;background:transparent;border-radius:0;padding:0;text-decoration-style:dotted;text-align:inherit}
+.method-link:hover,.method-link:focus-visible{color:#006a60;text-decoration-color:currentColor}
+.method-link::after{display:inline-block;font-size:.86em;color:#177268;margin-left:.35em}
+.paper-link::after{content:"↗"}
+.control-link::after{content:"ⓘ"}
+.method-list li{margin-block:12px}
+#controlNote{margin:auto;width:min(460px,92vw);color:var(--ink,#132f37);border:1px solid #c6d9d4;border-radius:14px;padding:24px;line-height:1.6;box-shadow:0 14px 48px #0d323525}
+#controlNote::backdrop{background:#0c293777}
+#controlNote form{text-align:right;margin-top:18px}
+#controlNote h2{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#00665b;margin:0 0 14px}

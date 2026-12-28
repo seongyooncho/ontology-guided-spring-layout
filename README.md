@@ -49,25 +49,29 @@ We hid each of 1,051 physical associations once in five folds. For each test fol
 
 | Method | Year | AP | Rank AUC | Hits at 100 |
 | --- | ---: | ---: | ---: | ---: |
-| NCN | 2024 | 0.736 | 0.952 | 90.0 ± 2.5 |
-| Structural LR | 2026 | 0.700 | 0.944 | 88.6 ± 0.9 |
-| Common neighbors | 2003 | 0.650 | 0.934 | 87.5 ± 2.5 |
-| GAE | 2016 | 0.643 | 0.931 | 80.0 ± 3.2 |
-| L3N′ | 2023 | 0.631 | 0.934 | 84.2 ± 4.3 |
-| GAE + GO | 2016 | 0.619 | 0.928 | 77.8 ± 6.0 |
-| **Spring layout (ours)** | **2006** | **0.510** | **0.940** | **67.4 ± 5.9** |
-| PPI springs | 1984 | 0.484 | 0.935 | 64.0 ± 2.8 |
-| GO overlap | 2026\* | 0.328 | 0.864 | 53.7 ± 3.1 |
-| Spring layout without IPI | 2026\* | 0.238 | 0.902 | 34.8 ± 6.9 |
-| GO springs | 2026\* | 0.134 | 0.733 | 26.2 ± 4.1 |
+| [NCN](https://proceedings.iclr.cc/paper_files/paper/2024/file/3efb4bdc6bfe13e1ff95b4407c37961d-Paper-Conference.pdf) | 2024 | 0.736 | 0.952 | 90.0 ± 2.5 |
+| [Structural LR](https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1966469/full) | 2026 | 0.700 | 0.944 | 88.6 ± 0.9 |
+| [Common neighbors](https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf#page=5) | 2003 | 0.650 | 0.934 | 87.5 ± 2.5 |
+| [GAE](https://arxiv.org/pdf/1611.07308) | 2016 | 0.643 | 0.931 | 80.0 ± 3.2 |
+| [L3N′](https://pmc.ncbi.nlm.nih.gov/articles/PMC9945744/) | 2023 | 0.631 | 0.934 | 84.2 ± 4.3 |
+| [GAE + GO](https://arxiv.org/pdf/1611.07308) | 2016 | 0.619 | 0.928 | 77.8 ± 6.0 |
+| [**Spring layout (ours)**](https://doi.org/10.1117/12.704782) | **2006** | **0.510** | **0.940** | **67.4 ± 5.9** |
+| [PPI springs](https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf) | 1984 | 0.484 | 0.935 | 64.0 ± 2.8 |
+| [GO overlap](research/protocol.md#study-controls) | 2026\* | 0.328 | 0.864 | 53.7 ± 3.1 |
+| [Spring layout without IPI](research/protocol.md#study-controls) | 2026\* | 0.238 | 0.902 | 34.8 ± 6.9 |
+| [GO springs](research/protocol.md#study-controls) | 2026\* | 0.134 | 0.733 | 26.2 ± 4.1 |
 
-Years refer to the [cited methods](research/protocol.md#methods). Our date comes from the 2006 thesis. An asterisk marks controls defined for this 2026 comparison.
+Years refer to the [cited methods](research/protocol.md#methods). Our date comes from the 2006 thesis. Its table entry links to the related SPIE paper. [Read the conference abstract on PDF page 109](https://www.imaging.org/common/uploaded%20files/pdfs/Conferences/ElectronicImaging/Abstracts/ei07%20final-abstract%20L.pdf#page=109). An asterisk marks controls defined for this 2026 comparison.
 
 The [selected weights](results/go_weight/selection.csv) were 10%, 2.5%, 1%, 10% and 25%. They recovered 75, 64, 65, 72 and 61 hidden links in the first 100, respectively. The layout beat PPI springs in three of five folds and averaged 3.4 additional hits. The original reconstruction at 100% GO averaged 50.8. We also explored fixed weights on this panel before the nested analysis. The best fixed weight, 10%, averaged 67.8. Only the nested estimate enters the leaderboard.
 
 The benchmark measures recovery of masked associations. GO annotations stay fixed and can reflect the same studies as the hidden links. The 8,679 pairs without a 2026 record are unlabeled. Physical associations can include indirect membership in a protein complex. The results apply to these implementations and this selected panel.
 
 The [historical tests](research/protocol.md#historical-tests) ask a separate question about later reports. Run `python3 run.py build` and open `build/cached/Ontology-Guided-Spring-Layout-Archive.html` for both time windows and the GO sensitivity analysis.
+
+### Why does common-neighbor counting work here?
+
+In the third test fold, RPN1 and RPN10 still shared 31 recorded partners after their connection was hidden. The median number of shared partners was 15 for hidden links and zero for unreported pairs across the five folds. Of 321 candidate appearances with at least 20 shared partners, 304 were hidden links. In 295 of those 304 cases a single paper reported all three links in at least one triangle. The split separates edges and allows papers to contribute to multiple folds. See the [candidate counts and interpretation](research/protocol.md#common-neighbors) and the [reproducible calculation](scripts/neighbor_profile.py).
 
 ## Repository map
 

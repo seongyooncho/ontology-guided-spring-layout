@@ -35,3 +35,12 @@
  .sweep th:nth-child(2){width:40%}
  .sweep-hits{gap:4px;grid-template-columns:minmax(0,1fr) 2.6em}
 }
+.cn-note{padding:17px 22px;margin-top:22px}
+.cn-note summary{font-weight:650;cursor:pointer;color:var(--sea)}
+.cn-note p{margin:12px 0;font-size:14px;max-width:86ch}
+.cn-note p.small{font-size:13px;margin-bottom:0}
+.cn-note .scroll table{min-width:390px;max-width:860px;font-variant-numeric:tabular-nums}
+.cn-note .scroll td,.cn-note .scroll th{padding:6px 8px}
+.cn-note td:last-child{width:42%}
+.cn-bar{float:left;width:calc(100% - 68px);background:linear-gradient(to right,#137e70 var(--amount),#e4ece9 var(--amount));height:9px;border-radius:2px;margin-top:6px}
+@media(max-width:540px){.cn-note{padding:14px}.cn-note .scroll table{min-width:0;font-size:12px}.cn-note .scroll td,.cn-note .scroll th{padding:6px 3px}.cn-note td:last-child{width:auto}.cn-bar{display:none}}

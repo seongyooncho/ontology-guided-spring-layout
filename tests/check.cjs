@@ -17,6 +17,18 @@ assert.equal(q('meanHits').textContent,meanOurs.toFixed(1))
 assert.equal(q('ncnRatio').textContent,(100*meanOurs/meanOfFolds('NCN')).toFixed(1)+'%')
 assert(q('comparison').innerHTML.includes('<strong>'+meanOurs.toFixed(1)+'</strong>'))
 assert.equal(cv.selected.length,5)
+assert(html.includes('304</td>')&&html.includes('94.70%')&&html.includes('295 had a paper'))
+assert(html.includes('RPN1 and RPN10')&&html.includes('31 shared partners'))
+assert.equal(Object.keys(paperLinks).length,8)
+assert.equal(new Set(Object.values(paperLinks)).size,7)
+assert.equal(paperLinks.GAE,paperLinks.GAE_GO)
+for(const id of ['NoIPI','Ontology','JaccardGO']){
+ let opened=false
+ q('ref-'+id).innerHTML=id
+ q('controlNote').showModal=()=>{opened=true}
+ explainControl(id)
+ assert(opened && q('controlText').innerHTML===id)
+}
 assert(cv.selected.every(pct=>sweep.some(row=>row.ppi_pct===100&&row.go_pct===pct)))
 assert(html.includes('§4.4')&&html.includes('four inner folds'))
 assert(q('foldScores').innerHTML.includes('Spring layout (ours)'))
@@ -81,12 +93,18 @@ for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits'])for(le
  const scoreRows=q('foldScores').innerHTML.split('<tr').slice(1)
  assert.equal(scoreRows.length,11)
  const scored=f==='avg'?cv.stats.Mobile:cv.byfold.Mobile[+f]
- const oursRow=scoreRows.find(row=>row.includes('<td>'+names.Mobile+'</td>'))
+ const oursRow=scoreRows.find(row=>row.includes('<td>'+methodLink('Mobile')+'</td>'))
  assert(oursRow.includes('<td>'+scored['k'+n].toFixed(1)+(f==='avg'?' ± ':'</td>')))
  assert.equal(scoreRows.filter(row=>row.includes('<sup>*</sup>')).length,3)
  for(const [method,year] of Object.entries({Mobile:2006,NCN:2024,GAE:2016,GAE_GO:2016,L3N:2023,CN:2003,PPI:1984,LR:2026,Ontology:2026,NoIPI:2026,JaccardGO:2026})){
-   const row=scoreRows.find(row=>row.includes('<td>'+names[method]+'</td>'))
+   const row=scoreRows.find(row=>row.includes('<td>'+methodLink(method)+'</td>'))
    assert(row && row.split('</td>')[1].includes('>'+year+'<'),method)
+     if(methods[method].control){
+       assert(row.includes('aria-haspopup="dialog"')&&html.includes('id="ref-'+method+'"'))
+     }else{
+       assert(row.includes('href="'+paperLinks[method]+'"')&&paperLinks[method].startsWith('https://')&&row.includes('target="_blank"'))
+       assert(html.split('<script>')[0].includes('href="'+paperLinks[method]+'"'))
+     }
  }
  assert(!/NaN|undefined|Infinity/.test(q('foldScores').innerHTML+q('cvStat').innerHTML))
 }

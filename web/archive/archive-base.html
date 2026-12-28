@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ontology-Guided Spring Layout · Research archive · Historical prediction tests</title>
 <style>__THEME__
+__REF_STYLE__
 .ref-head{text-align:center}
 .ref-year{display:inline-block;position:relative;font:500 .88em/1.2 ui-monospace,monospace;letter-spacing:.015em;color:#536c73}
 .ref-year sup{position:absolute;left:100%;top:0;font-size:.95em;line-height:1}
@@ -72,12 +73,13 @@
 <p>Section 4.4 of the thesis suggested adjusting weights to the number of inputs. For this reconstruction, we chose a weight separately at each cutoff using five-fold cross-validation on the links already known by that date. We ranked weights by mean Hits@100, breaking ties by higher mean AP and then the smaller weight. We used the selected weight for all historical rankings and evaluation filters at that cutoff. Later reports entered only the evaluation.</p>
 <p id="historicalWeights"></p>
 <p>The original 100% weight gives each protein–GO spring a coefficient of 0.067. At 0% the layout uses only protein–protein interaction (PPI) springs, so it shares the PPI baseline’s results. The other controls keep their original settings. Both the GO-only and IPI-exclusion controls use 100% GO weight. The GO sensitivity table keeps that same weight for the four source-year combinations.</p>
-<h2>Models and inputs</h2><ul>
+<h2>Method papers and implementations</h2><ul class="method-list">
 <li><strong>Layout settings</strong> · We averaged normalized 3D distances over 32 seeds with 600 updates per seed. The interactive four-protein preview is a separate demonstration. <a href="https://doi.org/10.1117/12.704782">Related SPIE paper</a>.</li>
 __REFERENCES__</ul>
 <p>We used local implementations and fitted each model with data available at its cutoff. Published benchmark scores may differ. We did not evaluate pretrained protein embeddings or structure prediction systems.</p>
 <h2>Study dependence</h2><p>One screen by <a href="https://pubmed.ncbi.nlm.nih.gov/37968396/">Michaelis et al. (2023)</a> is the sole source of 153 later reports. The corresponding filter removes those pairs. Many pairs share proteins, papers or complexes. A larger hit count in this study may reflect how that screen sampled the network.</p>
 </section></main>
 <footer class="wrap">Ontology-Guided Spring Layout · Research archive &nbsp; / &nbsp; 2006–2026 &nbsp; · &nbsp; <button class="link" onclick="show('methods')">Sources and evaluation design</button></footer>
+<dialog id="controlNote" aria-labelledby="controlTitle"><h2 id="controlTitle">Study control · 2026*</h2><div id="controlText"></div><form method="dialog"><button autofocus>Close</button></form></dialog>
 <script>__METHODS__
 __APP__</script></body></html>

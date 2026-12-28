@@ -39,7 +39,7 @@ function render(){
  for(let [id,yr] of [['early','2006'],['late','2021']])q(id).setAttribute('aria-pressed',y===yr&&f==='All'&&N===100?'true':'false')
  q('metrics').innerHTML=[['Candidate pairs',num(a.n)],['Later reports',num(a.h)],['Our layout hits',num(a[h])+' <span>/ '+N+'</span>'],['Random expectation',base.toFixed(2)]].map(([k,v])=>'<div><span class="key">'+k+'</span><b>'+v+'</b></div>').join('')
  q('axis').textContent=metric;q('barName').textContent='Relative score';q('limit').textContent='Top '+N
- q('scores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td><div class="meter"><i style="display:block;width:'+100*r[m][sort]/scale+'%"></i></div></td><td>'+fmt(r[m].ap)+'</td><td>'+fmt(r[m].auc)+'</td><td>'+num(r[m][h])+'</td></tr>').join('')
+ q('scores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+methodLink(m)+'</td><td>'+methodYear(m)+'</td><td><div class="meter"><i style="display:block;width:'+100*r[m][sort]/scale+'%"></i></div></td><td>'+fmt(r[m].ap)+'</td><td>'+fmt(r[m].auc)+'</td><td>'+num(r[m][h])+'</td></tr>').join('')
  const rank=1+list.filter(k=>r[k][sort]>a[sort]).length
  const tied=list.filter(k=>k!=='Mobile'&&r[k][sort]===a[sort]).map(k=>names[k])
  const leaders=list.filter(k=>r[k][sort]===r[lead][sort]).map(k=>names[k])

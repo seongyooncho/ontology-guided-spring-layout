@@ -39,6 +39,27 @@
  .sweep th:nth-child(2){width:40%}
  .sweep-hits{gap:4px;grid-template-columns:minmax(0,1fr) 2.6em}
 }
+.cn-note{padding:17px 22px;margin-top:22px}
+.cn-note summary{font-weight:650;cursor:pointer;color:var(--sea)}
+.cn-note p{margin:12px 0;font-size:14px;max-width:86ch}
+.cn-note p.small{font-size:13px;margin-bottom:0}
+.cn-note .scroll table{min-width:390px;max-width:860px;font-variant-numeric:tabular-nums}
+.cn-note .scroll td,.cn-note .scroll th{padding:6px 8px}
+.cn-note td:last-child{width:42%}
+.cn-bar{float:left;width:calc(100% - 68px);background:linear-gradient(to right,#137e70 var(--amount),#e4ece9 var(--amount));height:9px;border-radius:2px;margin-top:6px}
+@media(max-width:540px){.cn-note{padding:14px}.cn-note .scroll table{min-width:0;font-size:12px}.cn-note .scroll td,.cn-note .scroll th{padding:6px 3px}.cn-note td:last-child{width:auto}.cn-bar{display:none}}
+
+.method-link{display:inline-block;color:inherit;text-decoration:underline;text-decoration-color:#8eb7b0;text-underline-offset:3px;font:inherit}
+button.control-link{border:0;background:transparent;border-radius:0;padding:0;text-decoration-style:dotted;text-align:inherit}
+.method-link:hover,.method-link:focus-visible{color:#006a60;text-decoration-color:currentColor}
+.method-link::after{display:inline-block;font-size:.86em;color:#177268;margin-left:.35em}
+.paper-link::after{content:"↗"}
+.control-link::after{content:"ⓘ"}
+.method-list li{margin-block:12px}
+#controlNote{margin:auto;width:min(460px,92vw);color:var(--ink,#132f37);border:1px solid #c6d9d4;border-radius:14px;padding:24px;line-height:1.6;box-shadow:0 14px 48px #0d323525}
+#controlNote::backdrop{background:#0c293777}
+#controlNote form{text-align:right;margin-top:18px}
+#controlNote h2{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#00665b;margin:0 0 14px}
 
 .ref-head{text-align:center}
 .ref-year{display:inline-block;position:relative;font:500 .88em/1.2 ui-monospace,monospace;letter-spacing:.015em;color:#536c73}
@@ -81,7 +102,16 @@
 <div><h3>GO weight by outer test fold</h3><p>Our layout chose the weight with the highest mean Hits@100 across four inner folds of the training links. Ties favored higher average precision, then the smaller weight. A weight of 0% uses PPI springs alone.</p></div>
 <ol id="foldWeights" aria-label="Selected GO weights" aria-live="polite"></ol>
 </div>
-<div class="note"><span class="year-key">Years refer to the cited methods. Our date comes from the 2006 thesis. An asterisk marks a control defined for this 2026 comparison.</span>Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP and AUC, or to the maximum possible hit count for the shortlist.</div></div>
+<div class="note"><span class="year-key">Select a method to open its paper ↗ or a study control to view its definition ⓘ. Years identify references. Our 2006 thesis links to the related 2007 SPIE paper. An asterisk marks a control defined for this comparison.</span>Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP and AUC, or to the maximum possible hit count for the shortlist.</div></div>
+<details class="surface cn-note">
+<summary>Why does counting common neighbors work so well here?</summary>
+<p>Each partner shared by two proteins adds one point. In fold 3, the link between <b>RPN1 and RPN10</b> was hidden. They still had 31 shared partners in training. Across the five folds, the median was <b>15</b> for hidden links and <b>0</b> for unreported pairs.</p>
+<div class="scroll"><table aria-label="Common partners across five test folds">
+<thead><tr><th>Partners</th><th>Candidates</th><th>Hidden links</th><th>Hit rate</th></tr></thead>
+<tbody><tr><td>0</td><td>30,438</td><td>68</td><td><span class="cn-bar" style="--amount:0.223%"></span>0.22%</td></tr><tr><td>1–4</td><td>12,323</td><td>220</td><td><span class="cn-bar" style="--amount:1.785%"></span>1.79%</td></tr><tr><td>5–9</td><td>697</td><td>135</td><td><span class="cn-bar" style="--amount:19.369%"></span>19.37%</td></tr><tr><td>10–14</td><td>297</td><td>80</td><td><span class="cn-bar" style="--amount:26.936%"></span>26.94%</td></tr><tr><td>15–19</td><td>370</td><td>244</td><td><span class="cn-bar" style="--amount:65.946%"></span>65.95%</td></tr><tr><td>20+</td><td>321</td><td>304</td><td><span class="cn-bar" style="--amount:94.704%"></span>94.70%</td></tr></tbody></table></div>
+<p>Among the 304 hidden links with 20 or more shared partners, 295 had a paper that also reported both links to at least one such partner. For RPN1 and RPN10, that happened for 25 of their 31 partners. Papers often report groups of related associations, so a random link split can leave strong clues in training.</p>
+<p class="small">These are pooled candidate appearances across all five folds, independent of the shortlist. Each hidden link appears once and each unreported pair appears five times. Only training links enter the score. Publication IDs were checked afterward. The test measures recovery of recorded associations, including co-complex evidence. <a href="https://www.nature.com/articles/s41467-019-09177-y" target="_blank" rel="noopener noreferrer">When shared partners can mislead ↗</a></p>
+</details>
 <section class="sweep surface" aria-labelledby="sweepTitle">
 <div class="sweep-intro">
 <span class="eyebrow">Exploratory analysis · Fixed weights</span>
@@ -124,19 +154,26 @@
 <h2>Fixed weights and full-network rankings</h2>
 <p>We explored fixed weights on this same panel before running nested validation. The exploratory table compares 32 combinations of GO weight and training size. We retained 10%, 25%, 50% or 100% of the training links using nested subsets of the same shuffled list in each fold. Discarded training links never enter the test set. We kept the eight initial layouts and evaluation pairs fixed across settings.</p>
 <p>For the separate pair rankings, we used all five folds of the 2026 network to select a single GO weight of 10%. We then ranked unreported pairs by mean normalized distance across 32 random starts using all 1,051 known links. The 2026 explorer starts at this weight. These rankings are hypotheses for future testing.</p>
-<h2>Comparison methods</h2><ul class="method-list">
-<li><strong>PPI springs (1984)</strong> use the spring model from <a href="https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf">Eades</a>. We apply it to protein associations alone.</li>
-<li><strong>Common neighbors (2003)</strong> counts shared partners using the link prediction score described by <a href="https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf">Liben-Nowell and Kleinberg</a>.</li>
-<li><strong>Spring layout (ours, 2006)</strong> uses the ontology constraints from Cho’s master’s thesis. Section 4.4 discusses optimizing weights as the input size changes. The benchmark selects the GO spring coefficient using training folds. The related SPIE paper appeared in 2007.</li>
-<li><strong>GAE and GAE + GO (2016)</strong> use the deterministic graph autoencoder from <a href="https://arxiv.org/abs/1611.07308">Kipf and Welling</a>. We used identity or binary GO features and averaged ten runs.</li>
-<li><strong>L3N′ (2023)</strong> scores normalized length-three paths using variant f₁ from <a href="https://doi.org/10.1186/s12859-023-05178-3">Yuen and Jansson</a>.</li>
-<li><strong>NCN (2024)</strong> follows the base Neural Common Neighbor model from <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/3efb4bdc6bfe13e1ff95b4407c37961d-Abstract-Conference.html">Wang et al., ICLR 2024</a>. We masked target edges and averaged eight training seeds. We omitted the completion extension.</li>
-<li><strong>Structural LR (2026)</strong> fits logistic regression with six features adapted from <a href="https://doi.org/10.3389/fbinf.2026.1966469">BioGraphBench-PPI</a>. We removed each training link before computing its own features.</li>
-<li><strong>Study controls (2026*)</strong> isolate specific inputs. Spring layout without IPI drops annotations supported only by IPI evidence. GO springs keeps only annotation springs. GO overlap measures the Jaccard similarity of direct annotations. The date identifies these configurations in this benchmark.</li>
+<h2>Method papers and implementations</h2><ul class="method-list">
+<li><strong>NCN · 2024</strong> — Wang, Yang and Zhang, <a href="https://proceedings.iclr.cc/paper_files/paper/2024/file/3efb4bdc6bfe13e1ff95b4407c37961d-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">Neural Common Neighbor with Completion for Link Prediction</a> (ICLR, PDF). We used the base NCN model with target masking and eight training seeds. The paper also describes NCNC, which adds completion.</li>
+<li><strong>Common neighbors · 2003</strong> — Liben-Nowell and Kleinberg, <a href="https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf#page=5" target="_blank" rel="noopener noreferrer">The Link Prediction Problem for Social Networks</a> (PDF, §3). Each shared interaction partner in the training graph contributes one point. The date identifies this reference.</li>
+<li><strong>L3N′ · 2023</strong> — Yuen and Jansson, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9945744/" target="_blank" rel="noopener noreferrer">Normalized L3-based link prediction in protein–protein interaction networks</a>. We used the f₁ variant to score paths of length three.</li>
+<li><strong>Structural LR · 2026</strong> — <a href="https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1966469/full" target="_blank" rel="noopener noreferrer">BioGraphBench-PPI</a>. We adapted six structural features for logistic regression. We removed each positive training link before computing its features.</li>
+<li><strong>GAE and GAE + GO · 2016</strong> — Kipf and Welling, <a href="https://arxiv.org/pdf/1611.07308" target="_blank" rel="noopener noreferrer">Variational Graph Auto-Encoders</a> (PDF). Both rows use the deterministic GAE described in the paper. The GO row uses direct annotations as features in this study. Each row averages ten fits.</li>
+<li><strong>PPI springs · 1984</strong> — Eades, <a href="https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf" target="_blank" rel="noopener noreferrer">A heuristic for graph drawing</a> (PDF). The original goal was a readable layout. Here we rank pairs by the distances that emerge using observed protein interactions alone.</li>
+<li><strong>Spring layout (ours) · 2006</strong> — Cho’s master’s thesis, <cite>A Visualization Method for Ontology Based Verification of Relation Network</cite>, §§3.3 and 4.4. The table links to Cho and Park’s <a href="https://doi.org/10.1117/12.704782" target="_blank" rel="noopener noreferrer">related SPIE paper (2007)</a>. The <a href="https://www.imaging.org/common/uploaded%20files/pdfs/Conferences/ElectronicImaging/Abstracts/ei07%20final-abstract%20L.pdf#page=109" target="_blank" rel="noopener noreferrer">conference abstract</a> is freely available on PDF page 109.</li>
+</ul>
+<h2>Study controls · 2026*</h2>
+<p>These three rows test which inputs contribute to recovery. We defined them for this comparison. The links below provide background on their ingredients.</p>
+<ul class="method-list">
+<li id="ref-JaccardGO"><strong>GO overlap.</strong> We divide the number of shared direct annotations by the number of distinct annotations on either protein. Common terms and rare terms count equally. We use no training interactions. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2712090/" target="_blank" rel="noopener noreferrer">Jaccard similarity in biomedical ontologies</a>.</li>
+<li id="ref-NoIPI"><strong>Spring layout without IPI.</strong> We keep the training interactions and remove only annotations supported solely by physical interaction evidence. We keep GO strength at 100%. To isolate the effect of filtering, compare with the combined layout at 100% as well. See the <a href="https://www.geneontology.org/docs/guide-go-evidence-codes/" target="_blank" rel="noopener noreferrer">GO evidence code guide</a>.</li>
+<li id="ref-Ontology"><strong>GO springs.</strong> We remove all protein–protein springs, keeping orbital constraints and annotation springs at 100%. The score measures which proteins end up close based on their annotations alone. The <a href="https://doi.org/10.1117/12.704782" target="_blank" rel="noopener noreferrer">related SPIE paper</a> describes the combined layout.</li>
 </ul>
 <p>These are local implementations. The settings and scores are specific to this panel. The comparison covers graph-based methods and does not include pretrained protein language models.</p></section>
 </main>
 <footer class="wrap"><div class="headerline"><span>Seongyoon Cho &nbsp; · &nbsp; 2006 thesis / 2026 reconstruction</span><span><a href="#methods">Methods</a> &nbsp; · &nbsp; <a href="https://github.com/seongyooncho/ontology-guided-spring-layout">Code and data on GitHub ↗</a></span></div></footer>
+<dialog id="controlNote" aria-labelledby="controlTitle"><h2 id="controlTitle">Study control · 2026*</h2><div id="controlText"></div><form method="dialog"><button autofocus>Close</button></form></dialog>
 <script>// The dates belong to method references, independent of the data cutoff.
 // A local control has no separate paper for the exact configuration tested.
 const methods = {
@@ -160,6 +197,21 @@ function methodYear(id) {
 function methodOption(id) {
   const m = methods[id];
   return '<option value="' + id + '">' + m.name + ' (' + m.year + (m.control ? ', control' : '') + ')</option>';
+}
+
+const paperLinks = {"CN":"https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf#page=5","NCN":"https://proceedings.iclr.cc/paper_files/paper/2024/file/3efb4bdc6bfe13e1ff95b4407c37961d-Paper-Conference.pdf","L3N":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9945744/","GAE":"https://arxiv.org/pdf/1611.07308","LR":"https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1966469/full","PPI":"https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf","Mobile":"https://doi.org/10.1117/12.704782","GAE_GO":"https://arxiv.org/pdf/1611.07308"}
+function methodLink(id) {
+  const m = methods[id]
+  if (m.control) {
+    return '<button type="button" class="method-link control-link" aria-haspopup="dialog" onclick="explainControl(\''+id+'\')" title="View study control">'+m.name+'</button>'
+  }
+  const description = id==='Mobile' ? 'Related SPIE paper (2007)' : m.source
+  return '<a class="method-link paper-link" href="'+paperLinks[id]+'" target="_blank" rel="noopener noreferrer" title="'+description+' · opens in a new tab">'+m.name+'</a>'
+}
+function explainControl(id) {
+  if (!methods[id]?.control) return
+  document.getElementById('controlText').innerHTML=document.getElementById('ref-'+id).innerHTML
+  document.getElementById('controlNote').showModal()
 }
 
 
@@ -205,7 +257,7 @@ function renderFold(){
   '<strong>'+pct+'%</strong>'+(pct===0?'<small>PPI only</small>':'')+'</li>'
  ).join('')
  q('cvStat').innerHTML=[['Hidden links',num(a.h)],['Candidate pairs',num(a.n)],['Our layout hits',num(a[top])+' <small>/ '+k+'</small>'],['Random expectation',(a.h*k/a.n).toFixed(2)]].map(([l,v])=>'<div><span class="smallcap">'+l+'</span><b>'+v+'</b></div>').join('')
- q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
+ q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+methodLink(m)+'</td><td>'+methodYear(m)+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
 }
 for(let key of ['foldNo','foldBy','cut'])q(key).onchange=renderFold
 // These are separate experiments with the same evaluation pairs in each fold.

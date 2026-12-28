@@ -4,6 +4,18 @@ import json
 import math
 from pathlib import Path
 
+from scripts.neighbor_profile import panel as neighbor_panel
+
+PAPERS = {
+    "CN": "https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf#page=5",
+    "NCN": "https://proceedings.iclr.cc/paper_files/paper/2024/file/3efb4bdc6bfe13e1ff95b4407c37961d-Paper-Conference.pdf",
+    "L3N": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945744/",
+    "GAE": "https://arxiv.org/pdf/1611.07308",
+    "LR": "https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1966469/full",
+    "PPI": "https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf",
+    "Mobile": "https://doi.org/10.1117/12.704782",
+}
+
 WEB = Path(__file__).resolve().parents[1] / "web"
 RELEASES = {
     "2006": ("2006-12-01", "2.0.23"),
@@ -121,16 +133,21 @@ def render(folder, weights=WEB.parent / "results/go_weight"):
         pairs=[p[:2] + p[5:] for p in latest["pairs"]],
     )
     common = {
-        "METHODS": template("methods.js"),
-        "REFERENCES": template("references.html"),
-        "YEAR_NOTE": "Years refer to the cited methods. Our date comes from the 2006 thesis. "
-        "An asterisk marks a control defined for this 2026 comparison.",
+        "METHODS": template(
+            "methods.js", PAPERS=script_value(PAPERS | {"GAE_GO": PAPERS["GAE"]})
+        ),
+        "REF_STYLE": template("reference.css"),
+        "REFERENCES": template("references.html", **PAPERS),
+        "YEAR_NOTE": "Select a method to open its paper ↗ or a study control to view its definition ⓘ. "
+        "Years identify references. Our 2006 thesis links to the related 2007 SPIE paper. "
+        "An asterisk marks a control defined for this comparison.",
     }
     main = template(
         "dashboard.html",
         APP=template("app.js"),
         FOLDS=script_value(cv),
         SWEEP=script_value(weight_sweep(weights)),
+        NEIGHBOR_PROFILE=neighbor_panel(folder),
         DATA=script_value(candidates),
         FRAME=script_value(explorer),
         THEME=template("main.css"),

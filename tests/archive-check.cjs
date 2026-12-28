@@ -55,8 +55,14 @@ try{
    assert.equal(scoreRows.length,11)
    assert.equal(scoreRows.filter(row=>row.includes('<sup>*</sup>')).length,3)
    for(const [method,year] of Object.entries({Mobile:2006,NCN:2024,GAE:2016,GAE_GO:2016,L3N:2023,CN:2003,PPI:1984,LR:2026,Ontology:2026,NoIPI:2026,JaccardGO:2026})){
-     const row=scoreRows.find(row=>row.includes('<td>'+names[method]+'</td>'))
+     const row=scoreRows.find(row=>row.includes('<td>'+methodLink(method)+'</td>'))
      assert(row && row.split('</td>')[1].includes('>'+year+'<'),method)
+     if(methods[method].control){
+       assert(row.includes('aria-haspopup="dialog"')&&html.includes('id="ref-'+method+'"'))
+     }else{
+       assert(row.includes('href="'+paperLinks[method]+'"')&&paperLinks[method].startsWith('https://')&&row.includes('target="_blank"'))
+       assert(html.split('<script>')[0].includes('href="'+paperLinks[method]+'"'))
+     }
      if(report[method][key]===best)assert(summary.split('<h3>Leading score</h3>')[1].includes(names[method]))
    }
    for(let id of ['metrics','scores','reason','explain','swaps'])assert(!/undefined|NaN|Infinity/.test(q(id).innerHTML),id)
