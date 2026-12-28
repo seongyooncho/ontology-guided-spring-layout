@@ -111,6 +111,58 @@ def compare_fit(folder):
         )
 
 
+def paper_benchmark(cached=True, resume=False):
+    """Audit saved predictions or train all models with publication-level splits."""
+    directory = ROOT / "experiments/by_paper"
+    if not cached:
+        flags = ["--resume"] if resume else []
+        call(ROOT, sys.executable, directory / "fit.py", *flags)
+        call(ROOT, sys.executable, directory / "baselines.py")
+        call(ROOT, sys.executable, directory / "score_papers.py")
+    output = (RESULTS if cached else BUILD) / "by_paper"
+    for script in ["report.py", "matched.py"]:
+        call(
+            ROOT, sys.executable, directory / script, *(["--cached"] if cached else [])
+        )
+    call(ROOT, sys.executable, directory / "audit.py", output)
+    return output
+
+
+def partner_benchmark(cached=True, reuse_first=False):
+    """Evaluate the same hidden partners under three whole-paper assignments."""
+    directory = ROOT / "experiments/balanced"
+    if not cached:
+        if reuse_first:
+            for seed in (1402026, 1402027, 1402028):
+                flags = ["--already-fitted"] if seed == 1402026 else []
+                call(
+                    ROOT,
+                    sys.executable,
+                    directory / "train.py",
+                    "--seed",
+                    str(seed),
+                    *flags,
+                )
+            call(ROOT, sys.executable, directory / "train.py", "--combine-only")
+        else:
+            call(ROOT, sys.executable, directory / "train.py")
+    output = (RESULTS if cached else BUILD) / "balanced"
+    call(
+        ROOT,
+        sys.executable,
+        directory / "evaluate.py",
+        *(["--cached"] if cached else []),
+    )
+    call(ROOT, sys.executable, directory / "audit.py", output)
+    call(
+        ROOT,
+        sys.executable,
+        directory / "influence.py",
+        *(["--cached"] if cached else []),
+    )
+    return output
+
+
 def refit_strengths(resume=False):
     experiment = ROOT / "experiments/go_weight"
     for name in (
@@ -206,6 +258,8 @@ def main():
             "sources",
             "test",
             "weights",
+            "papers",
+            "partners",
         ],
         nargs="?",
         default="check",
@@ -243,6 +297,12 @@ def main():
         return
     if args.inputs:
         parser.error("unexpected extra arguments")
+    if action == "partners":
+        print("Partner ranking:", partner_benchmark(cached=False))
+        return
+    if action == "papers":
+        print("Paper holdout results:", paper_benchmark(cached=False, resume=True))
+        return
     if action == "weights":
         refit_strengths(resume=True)
         print("Rebuilt weight experiment under build/go_weight.")
@@ -269,7 +329,9 @@ def main():
             require_same(
                 folder / (name + ".csv"), RESULTS / "selected" / (name + ".csv")
             )
-    render(folder, weights)
+    papers = paper_benchmark(cached=cached)
+    balanced = partner_benchmark(cached=cached, reuse_first=True)
+    render(folder, weights, papers, balanced)
     if action in ("check", "full", "site"):
         test(folder)
     if action == "site":

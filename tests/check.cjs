@@ -1,22 +1,82 @@
 const fs=require('fs'),vm=require('node:vm'),assert=require('node:assert/strict'),html=fs.readFileSync('Ontology-Guided-Spring-Layout.html','utf8')
 const code=html.split('<script>')[1].split('</script>')[0]
-const vals={foldNo:'avg',foldBy:'hits',cut:'100',sort:'Mobile',find:''}
+const vals={split:'balanced',foldNo:'avg',foldBy:'hits',cut:'100',sort:'Mobile',find:''}
 const nodes={},calls=[],exportsList=[]
 const ctx=new Proxy({},{get:(o,k)=>o[k]||(()=>{})})
 const document={body:{dataset:{}},getElementById:k=>nodes[k]??={value:vals[k]??'',contentWindow:{postMessage(m){calls.push(m)}},getContext:()=>ctx},querySelectorAll:()=>[],createElement(){return {click(){exportsList.push(this.download)}}}}
-const location={hash:''},window={scrollTo(){},addEventListener(){}}
+const location={hash:''},window={scrollTo(){},addEventListener(){},history:{replaceState(a,b,hash){location.hash=hash}}}
 try{
 new Function(code)
 eval(code+`
 assert(!/[가-힣]/.test(src+html))
 assert(!/Mobile GO|MobileGO|GO sensitivity|Temporal test/i.test(html))
 assert.equal(document.body.dataset.page,'overview')
+assert(html.includes('<option value="balanced" selected>Equal weight per paper</option>'))
+assert(html.includes('href="#benchmark-papers"'))
+location.hash='#benchmark';route()
+assert.equal(q('split').value,'balanced')
+assert(!q('balancedView').hidden&&q('foldView').hidden)
+assert.equal(q('overviewScore').textContent,(100*balanced.models.Mobile.matched).toFixed(1)+'%')
+assert.equal(q('matchedScore').textContent,q('overviewScore').textContent)
+assert.equal(q('matchedRows').innerHTML.split('<tr').length,12)
+assert(q('degreeControl').innerHTML.includes('Degree control')&&!q('degreeControl').innerHTML.includes('href=')&&!q('degreeControl').innerHTML.includes('ref-year'))
+assert.equal(q('repeatScores').innerHTML.split('<tr').length,13)
+assert.equal(q('pairedRows').innerHTML.split('<tr').length,5)
+assert.equal(q('balancedWeights').innerHTML.split('<tr').length,4)
+assert.equal(balanced.weights.length,3)
+assert(balanced.weights.every(w=>w.length===5))
+const [balancedHeader,...balancedRows]=exportBalanced()
+assert.equal(balancedRows.length,12)
+let previousScore=1
+for(const row of balancedRows){
+ assert.equal(row.length,balancedHeader.length)
+ const key=Object.keys(balanced.models).find(m=>modelLabel(m)===row[0])
+ const v=balanced.models[key]
+ assert.equal(row[1],v.matched)
+ assert.deepEqual(row.slice(6,9),v.seeds)
+ assert.equal(v.seeds.length,3)
+ assert.equal(row[9],balanced.deltas[key]?.diff??'')
+ if(key==='Degree')continue
+ assert(v.matched<=previousScore)
+ previousScore=v.matched
+ const scoreRow=q('matchedRows').innerHTML.split('<tr').find(r=>r.includes(methodLink(key)))
+ assert(scoreRow.includes(methodYear(key))&&scoreRow.includes(pct(v.matched))&&scoreRow.includes(interval(v)))
+}
+for(const k of ['matchedRows','degreeControl','pairedRows','repeatScores','balancedWeights','balancedPreview']){
+ assert(!/NaN|undefined|Infinity/.test(q(k).innerHTML))
+}
+q('balancedCSV').onclick()
+assert.equal(exportsList.pop(),'partner-ranking.csv')
+location.hash='#benchmark-papers';route()
+assert(q('balancedView').hidden&&!q('foldView').hidden)
+assert.equal(q('split').value,'papers')
 const meanOfFolds=id=>cv.byfold[id].reduce((sum,row)=>sum+row.k100,0)/5
 const meanOurs=meanOfFolds('Mobile')
 assert.equal(q('meanHits').textContent,meanOurs.toFixed(1))
 assert.equal(q('ncnRatio').textContent,(100*meanOurs/meanOfFolds('NCN')).toFixed(1)+'%')
 assert(q('comparison').innerHTML.includes('<strong>'+meanOurs.toFixed(1)+'</strong>'))
 assert.equal(cv.selected.length,5)
+assert.equal(currentStudy(),paperCV)
+assert.equal(paperCV.selected.length,5)
+assert(q('paperPooled').textContent.includes('46 of 391 (11.8%)'))
+assert(q('paperPooled').textContent.includes('76 of 391 (19.4%)'))
+assert(html.includes('NCN recovered 50 and our layout recovered 18')&&html.includes('NCN recovered 26 and our layout recovered 28'))
+assert(html.includes('37968396')&&html.includes('66 targets had at least 20 shared partners'))
+assert.deepEqual(paperCV.meta.map(m=>m.hidden),[26,26,51,70,218])
+assert.equal(paperCV.meta.reduce((s,m)=>s+m.papers,0),497)
+paperCV.meta.forEach((m,j)=>{
+ assert.equal(m.hidden+m.train,1051)
+ assert.equal(m.removed+m.annotations,2031)
+ assert.equal(m.hidden,paperCV.byfold.Mobile[j].h)
+ assert.equal(8679+m.hidden,paperCV.byfold.Mobile[j].n)
+})
+assert(html.includes('href="#benchmark-links"'))
+assert(q('paperProfile').hidden===false&&q('linkDiagnostics').hidden)
+location.hash='#benchmark-links';route()
+assert.equal(currentStudy(),cv)
+assert.equal(document.body.dataset.page,'benchmark')
+assert(q('paperProfile').hidden&&!q('linkDiagnostics').hidden)
+
 assert(html.includes('304</td>')&&html.includes('94.70%')&&html.includes('295 had a paper'))
 assert(html.includes('RPN1 and RPN10')&&html.includes('31 shared partners'))
 assert.equal(Object.keys(paperLinks).length,8)
@@ -80,11 +140,32 @@ for(let m of Object.keys(names)){
 q('find').value='GGA1 GGA2';search();assert.equal(found.length,1)
 q('save').onclick();q('scoreCSV').onclick();assert.equal(exportsList.length,2)
 q('find').value='no-match';search();assert(q('save').disabled)
-for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits'])for(let n of [20,50,100,500]){
+for(let split of ['papers','links']){
+ const study=split==='papers'?paperCV:cv
+ q('split').value=split;q('split').onchange()
+ assert.equal(location.hash,split==='papers'?'#benchmark-papers':'#benchmark-links')
+ assert.equal(currentStudy(),study)
+ assert.equal(q('paperProfile').hidden,split==='links')
+ assert.equal(q('linkDiagnostics').hidden,split==='papers')
+ q('scoreCSV').onclick()
+ assert.equal(exportsList.at(-1),split==='papers'?'paper-holdout.csv':'link-recovery.csv')
+ const [header,...exportRows]=exportFolds()
+ assert.equal(exportRows.length,55)
+ for(const row of exportRows){
+  assert.equal(row.length,header.length)
+  const id=Object.keys(names).find(m=>names[m]===row[1]),j=row[0]-1
+  const stats=study.byfold[id][j]
+  assert.equal(row[header.indexOf('split')],split)
+  assert.equal(row[header.indexOf('hidden')],stats.h)
+  assert.equal(row[header.indexOf('recall100')],stats.k100/stats.h)
+  assert.equal(row[header.indexOf('selected_go_pct')],id==='Mobile'?study.selected[j]:'')
+  assert.equal(row[header.indexOf('go_links_removed')],split==='papers'?study.meta[j].removed:0)
+ }
+for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits','recall'])for(let n of [20,50,100,500]){
  q('foldNo').value=f;q('foldBy').value=k;q('cut').value=n;renderFold()
  const shownWeights=q('foldWeights').innerHTML.split('<li').slice(1)
  assert.equal(shownWeights.length,5)
- cv.selected.forEach((pct,i)=>{
+ study.selected.forEach((pct,i)=>{
   const item=shownWeights[i]
   assert(item.includes('Fold '+(i+1)+'</span><strong>'+pct+'%</strong>'))
   assert.equal(item.includes('PPI only'),pct===0)
@@ -92,13 +173,26 @@ for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits'])for(le
  })
  const scoreRows=q('foldScores').innerHTML.split('<tr').slice(1)
  assert.equal(scoreRows.length,11)
- const scored=f==='avg'?cv.stats.Mobile:cv.byfold.Mobile[+f]
+ const scored=f==='avg'?study.stats.Mobile:study.byfold.Mobile[+f]
+ const assessed=f==='avg'?study.byfold.Mobile:[scored]
+ const exp=assessed.reduce((s,v)=>s+v.h*n/v.n,0)/assessed.length
+ assert(q('cvStat').innerHTML.includes(exp.toFixed(2)))
+ assert.equal(q('splitScores').innerHTML.split('<tr').length,12)
+ assert(!/NaN|undefined|Infinity/.test(q('splitScores').innerHTML))
+ if(split==='papers'){
+  assert.equal(q('paperRows').innerHTML.split('<tr').length,6)
+  assert.equal(q('paperRows').innerHTML.includes('class="hl"'),f!=='avg')
+  assert(!/NaN|undefined|Infinity/.test(q('paperRows').innerHTML))
+ }
  const oursRow=scoreRows.find(row=>row.includes('<td>'+methodLink('Mobile')+'</td>'))
  assert(oursRow.includes('<td>'+scored['k'+n].toFixed(1)+(f==='avg'?' ± ':'</td>')))
  assert.equal(scoreRows.filter(row=>row.includes('<sup>*</sup>')).length,3)
  for(const [method,year] of Object.entries({Mobile:2006,NCN:2024,GAE:2016,GAE_GO:2016,L3N:2023,CN:2003,PPI:1984,LR:2026,Ontology:2026,NoIPI:2026,JaccardGO:2026})){
    const row=scoreRows.find(row=>row.includes('<td>'+methodLink(method)+'</td>'))
    assert(row && row.split('</td>')[1].includes('>'+year+'<'),method)
+     const assessedRows=f==='avg'?study.byfold[method]:[study.byfold[method][+f]]
+     const expectedRecall=assessedRows.reduce((s,v)=>s+100*v['k'+n]/v.h,0)/assessedRows.length
+     assert(row.includes('<td>'+expectedRecall.toFixed(1)+(f==='avg'?' ± ':'</td>')))
      if(methods[method].control){
        assert(row.includes('aria-haspopup="dialog"')&&html.includes('id="ref-'+method+'"'))
      }else{
@@ -108,8 +202,12 @@ for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits'])for(le
  }
  assert(!/NaN|undefined|Infinity/.test(q('foldScores').innerHTML+q('cvStat').innerHTML))
 }
+}
 assert(q('screen').srcdoc===src)
-console.log('Five sections, 72 benchmark states, 11 sorts, search, exports, preview, pair navigation passed')
+q('split').value='balanced';q('split').onchange()
+assert.equal(location.hash,'#benchmark')
+assert(!q('balancedView').hidden&&q('foldView').hidden)
+console.log('Five sections, 12 partner scores, 192 benchmark states and both splits, 11 sorts, search, exports, preview, pair navigation passed')
 `)
 const sc=nodes.screen.srcdoc.split('<script>')[1].split('</script>')[0]
 new Function(sc)

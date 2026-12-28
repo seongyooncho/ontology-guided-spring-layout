@@ -43,6 +43,42 @@ def template(name, **parts):
     return page
 
 
+def publication_diagnostics(folder):
+    """Report matched targets and the influence of the largest paper at fixed K."""
+
+    def rows(name):
+        with (folder / name).open(newline="") as src:
+            return list(csv.DictReader(src))
+
+    reduced = {r["model"]: float(r["hits100"]) for r in rows("without_37968396.csv")}
+    study = {r["model"]: r for r in rows("study_hits.csv")}
+
+    def contribution(model, key):
+        return f"{float(study[model][key]):g}"
+
+    common = rows("matched_cn.csv")
+    counts = [sum(int(r[k]) >= 20 for r in common) for k in ("links", "papers")]
+    auc = {
+        r["split"]: float(r["auc"])
+        for r in rows("matched_auc.csv")
+        if r["model"] == "CN"
+    }
+    return (
+        f'<p><strong>Original top 100 in each fold.</strong> Among the 153 pairs supported only by one paper, NCN recovered {contribution("NCN","only_37968396")} and our layout recovered {contribution("Mobile","only_37968396")}. '
+        f'Among the other 238 targets, NCN recovered {contribution("NCN","other_targets")} and our layout recovered {contribution("Mobile","other_targets")}. These counts partition the same five shortlists.</p>'
+        "<p><strong>After reranking.</strong> We removed the 153 pairs reported only by "
+        '<a href="https://pubmed.ncbi.nlm.nih.gov/37968396/">PMID 37968396</a> from evaluation and ranked the remaining candidates using the same fitted scores. '
+        f'Across the 238 remaining targets, mean hits per 100 were {reduced["CN"]:.1f} for common neighbors, '
+        f'{reduced["NCN"]:.1f} for NCN, {reduced["Mobile"]:.1f} for our layout and {reduced["PPI"]:.1f} for PPI springs. '
+        "This exploratory check leaves every training graph unchanged.</p>"
+        "<p><strong>Same 391 targets across both splits.</strong> "
+        f"With random links, {counts[0]} targets had at least 20 shared partners. With whole papers, {counts[1]} did. "
+        "For each target we compared its score to the same 8,679 unreported pairs in its test fold. "
+        f'Giving every target equal weight, the rank AUC for common neighbors changed from {auc["links"]:.3f} to {auc["papers"]:.3f}. '
+        "The training graphs still differ between the splits.</p>"
+    )
+
+
 def preview(graph, coordinates):
     """Index GO parents in the same depth-first order as the layout solver."""
     proteins = graph["p"]
@@ -95,7 +131,22 @@ def weight_sweep(directory):
     return rows
 
 
-def render(folder, weights=WEB.parent / "results/go_weight"):
+def influence_note(balanced):
+    with (balanced / "influence.csv").open(newline="") as f:
+        r = next(row for row in csv.DictReader(f) if row["model"] == "Mobile")
+    return (
+        f'When we omitted each of the 83 papers in turn, our matched win rate ranged from {float(r["minimum"]):.1%} to {float(r["maximum"]):.1%}. '
+        f'Leaving out the paper with 153 targets gave {float(r["without_37968396"]):.1%}. '
+        "We kept the fitted scores fixed. This check measures the influence of each paper on the reported average. A study can still affect training in other folds."
+    )
+
+
+def render(
+    folder,
+    weights=WEB.parent / "results/go_weight",
+    papers=WEB.parent / "results/by_paper",
+    balanced=WEB.parent / "results/balanced",
+):
     def read(name):
         return json.loads((folder / f"{name}.json").read_text())
 
@@ -144,10 +195,16 @@ def render(folder, weights=WEB.parent / "results/go_weight"):
     }
     main = template(
         "dashboard.html",
-        APP=template("app.js"),
+        APP=template(
+            "app.js",
+            BALANCED=script_value(json.loads((balanced / "balanced.json").read_text())),
+            PAPER_CV=script_value(json.loads((papers / "paper.json").read_text())),
+        ),
         FOLDS=script_value(cv),
+        INFLUENCE=influence_note(balanced),
         SWEEP=script_value(weight_sweep(weights)),
         NEIGHBOR_PROFILE=neighbor_panel(folder),
+        PAPER_DETAIL=publication_diagnostics(papers),
         DATA=script_value(candidates),
         FRAME=script_value(explorer),
         THEME=template("main.css"),

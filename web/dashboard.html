@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ontology-Guided Spring Layout · Seongyoon Cho</title>
-<meta name="description" content="Explore a 3D network of 140 yeast proteins. A 2026 reconstruction of Seongyoon Cho’s 2006 thesis, with a five-fold link recovery benchmark.">
+<meta name="description" content="Explore a 3D network of 140 yeast proteins. A 2026 reconstruction of Seongyoon Cho’s 2006 thesis, with a partner ranking benchmark that gives each paper equal weight.">
 <style>__THEME__
 __REF_STYLE__
 .ref-head{text-align:center}
@@ -21,14 +21,14 @@ __REF_STYLE__
 <section id="overview" class="wrap">
 <div class="intro"><div><div class="eyebrow">2006 thesis &nbsp; / &nbsp; 2026 reconstruction</div>
 <h1>Can distance reveal a missing link?</h1>
-<p>In 2006, Seongyoon Cho proposed placing proteins in 3D using springs and a hierarchy of biological concepts. Twenty years later, we tested whether nearby proteins could reveal interactions hidden from the network.</p>
+<p>In 2006, Seongyoon Cho proposed placing proteins in 3D using springs and a hierarchy of biological concepts. Twenty years later, we tested whether distance reveals a missing interaction when two possible partners have similar numbers of known links.</p>
 <div class="row"><a class="btn primary" href="#explorer">Explore in 3D ↗</a><a href="#benchmark" class="btn">See the benchmark →</a></div>
 <div class="credit"><strong>Seongyoon Cho</strong> &nbsp;·&nbsp; 140 yeast proteins &nbsp;·&nbsp; 1,051 recorded links</div></div>
 <figure class="preview"><canvas width="1200" height="830" id="preview" tabindex="0" aria-label="Projection of the 2026 layout. Drag horizontally or use the arrow keys to rotate. RPN10 and RPT3 are highlighted."></canvas><figcaption><span class="key"><span>■ Proteins</span><span>● Selected pair</span></span><span>Drag to rotate ↔</span></figcaption></figure></div>
-<div class="results surface"><div><div class="eyebrow">2026 · Nested cross-validation</div>
-<h2><span id="meanHits"></span> hidden links in the top 100</h2>
-<p>Across five test folds, the layout averaged <strong><span id="ncnRatio"></span> of NCN’s top-100 hit count</strong>. We held out one fifth of the links at a time and chose the Gene Ontology (GO) weight using only the remaining links.</p></div>
-<div class="scale-list"><div class="smallcap">Mean hits per 100 candidates</div><div id="comparison" class="scale-list"></div><a class="small" href="#benchmark">Compare all 11 methods →</a></div></div>
+<div class="results surface"><div><div class="eyebrow">2026 · Equal weight per paper</div>
+<h2>Our layout ranks the hidden partner higher <span id="overviewScore"></span> of the time</h2>
+<p>We hid entire papers and asked each model to choose between a reported partner and an unreported alternative with a similar number of known partners. Each of the 83 papers counted equally. Random ranking scores 50%.</p></div>
+<div class="scale-list"><div class="smallcap">Win rate against a matched alternative</div><div id="balancedPreview" class="scale-list"></div><div class="split-links"><a href="#benchmark">All methods and intervals →</a><a href="#benchmark-papers">Whole papers by fold →</a><a href="#benchmark-links">Random links →</a></div></div></div>
 <div class="story"><h2>How the layout works</h2><div class="story-grid">
 <article><span class="eyebrow">01 &nbsp; Hierarchy</span><h3>Give each term an orbit</h3><p>Gene Ontology describes what proteins do and where they act. Each term moves on a horizontal circle. Its height follows the hierarchy, and its position in the layer sets the radius.</p></article>
 <article><span class="eyebrow">02 &nbsp; Motion</span><h3>Let the springs settle</h3><p>Springs connect interacting proteins and link each protein to its annotations. As the proteins move, they pull terms around their orbits, much like a hanging mobile.</p></article>
@@ -36,20 +36,93 @@ __REF_STYLE__
 </div></div></section>
 <section id="explorer" hidden><iframe id="screen" title="Interactive 3D model of yeast proteins and Gene Ontology terms"></iframe></section>
 <section id="benchmark" class="wrap" hidden>
-<div class="lead"><span class="eyebrow">2026 network &nbsp; / &nbsp; 11 methods</span><h1>Recovering hidden interactions</h1><p>We split 1,051 links into five groups. Each model ranked the same 210 or 211 hidden links alongside 8,679 pairs with no record in the 2026 snapshot. Each link was hidden once.</p></div>
-<div class="controls"><label><span>Outer test fold</span><select id="foldNo"><option value="avg">Five-fold mean ± SD</option><option value="0">Fold 1</option><option value="1">Fold 2</option><option value="2">Fold 3</option><option value="3">Fold 4</option><option value="4">Fold 5</option></select></label>
-<label><span>Order by</span><select id="foldBy"><option value="hits">Shortlist hits</option><option value="ap">Average precision</option><option value="auc">Rank AUC</option></select></label>
+<div class="lead bench-heading"><span class="eyebrow">2026 network &nbsp; / &nbsp; 140 yeast proteins</span><h1>Recovering hidden interactions</h1></div>
+<div class="study-switch"><label><span>Evaluation</span><select id="split" aria-controls="balancedView foldView"><option value="balanced" selected>Equal weight per paper</option><option value="papers">Whole papers by fold</option><option value="links">Random links by fold</option></select></label>
+<p id="studyQuestion" aria-live="polite"></p></div>
+<section id="balancedView" aria-label="Equal weight per paper">
+<div class="balanced-intro"><p>We held out entire papers and their Gene Ontology evidence. For each protein we compared its hidden partner with unreported alternatives in the same degree band. Each paper counts equally, whether it reports one interaction or many. A random ranking wins 50% of comparisons.</p>
+<button id="balancedCSV">Export scores ↓</button></div>
+<div class="surface">
+<div class="metrics">
+<div><span class="smallcap">Source papers</span><b>83</b></div>
+<div><span class="smallcap">Matched pairs</span><b>350 <small>/ 352</small></b></div>
+<div><span class="smallcap">Ours · matched</span><b id="matchedScore"></b></div>
+<div><span class="smallcap">95% interval</span><b id="matchedRange"></b></div>
+</div>
+<div class="scroll"><table id="matchedTable" aria-label="Partner ranking. Methods ordered by matched win rate">
+<thead><tr><th>Method</th><th class="ref-head">Year</th><th>Matched</th><th class="range-head"><span>0%</span><span>50% chance</span><span>100%</span></th><th>95% interval</th><th>All partners</th><th>Top 5</th></tr></thead>
+<tbody id="matchedRows"></tbody><tfoot id="degreeControl"></tfoot>
+</table></div>
+<p class="metric-note"><strong>Matched</strong> shows the chance of outranking a partner with a similar training degree. <span class="range-help">The dots mark estimates and the lines show 95% intervals.</span> The degree control scores a pair by multiplying its two training degrees.</p>
+<div class="note"><span class="year-key">Select a method to read its paper or a control to see its definition. Years refer to the original methods. The 2006 layout links to the 2007 SPIE paper. An asterisk marks a local control.</span><strong>All partners</strong> includes every unreported alternative for the same protein. <strong>Top 5</strong> counts how often the hidden partner ranks among the first five against those alternatives. Higher scores are better. We give tied predictions fractional credit.</div>
+</div>
+<div class="surface delta-panel"><div class="profile-intro">
+<span class="eyebrow">Paired comparison</span><h2>How far apart are the scores?</h2>
+<p>We subtract each method’s matched win rate from ours. A positive gap favors our layout. An interval spanning zero leaves the direction uncertain.</p></div>
+<div class="scroll"><table aria-label="Matched win rate differences in percentage points"><thead><tr><th>Ours minus</th><th>Gap in points</th><th>95% interval</th></tr></thead><tbody id="pairedRows"></tbody></table></div>
+<div class="note">We drew 10,000 bootstrap samples of the 83 papers and used the same draws for all models. These intervals describe variation across papers in one yeast panel. They omit uncertainty from refitting the models.</div>
+<div class="profile-intro"><h3>Does one paper drive the result?</h3><p>__INFLUENCE__</p></div>
+</div>
+<details class="surface splits-side repeats">
+<summary>Three paper partitions and the selected GO weights</summary>
+<p>We divided 497 papers into five groups three times. For each test group, the other four groups determined the GO weight. A weight of 0% uses protein interactions alone.</p>
+<div class="scroll"><table><thead><tr><th>Partition seed</th><th>Fold 1</th><th>Fold 2</th><th>Fold 3</th><th>Fold 4</th><th>Fold 5</th></tr></thead><tbody id="balancedWeights"></tbody></table></div>
+<p>Matched win rates across the three partitions</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>1402026</th><th>1402027</th><th>1402028</th></tr></thead><tbody id="repeatScores"></tbody></table></div>
+</details>
+<div class="duo"><article><h3>Which comparisons qualify?</h3><p>We tested 352 interactions reported by one paper each, taking each protein in turn as the starting point. Of 704 directions, 669 had a match in every partition. All partners and Top 5 use all 704 directions.</p></article>
+<article><h3>How does this differ from a shortlist?</h3><p>The comparison here holds one protein fixed. The two other evaluations rank pairs across the entire network. Their results depend on how many links each paper contributes. <a href="#methods">Read the evaluation rules →</a></p></article></div>
+</section>
+<div id="foldView" hidden>
+<p id="splitIntro"></p>
+<div class="controls">
+<label><span>Outer test fold</span><select id="foldNo"><option value="avg">Five-fold mean ± SD</option><option value="0">Fold 1</option><option value="1">Fold 2</option><option value="2">Fold 3</option><option value="3">Fold 4</option><option value="4">Fold 5</option></select></label>
+<label><span>Order by</span><select id="foldBy"><option value="hits">Shortlist hits</option><option value="recall">Shortlist recall</option><option value="ap">Average precision</option><option value="auc">Rank AUC</option></select></label>
 <label><span>Shortlist size</span><select id="cut"><option>20</option><option>50</option><option selected>100</option><option>500</option></select></label><button id="scoreCSV">Export fold scores ↓</button></div>
-<div class="surface"><div class="metrics" id="cvStat" aria-live="polite"></div><div class="scroll"><table id="performance"><thead><tr><th>Method</th><th class="ref-head">Year</th><th id="foldLabel"></th><th>AP</th><th>Rank AUC</th><th id="top"></th></tr></thead><tbody id="foldScores"></tbody></table></div>
+<div class="surface"><div class="metrics" id="cvStat" aria-live="polite"></div><div class="scroll"><table id="performance"><thead><tr><th>Method</th><th class="ref-head">Year</th><th id="foldLabel"></th><th>AP</th><th>Rank AUC</th><th id="top"></th><th id="recallHead"></th></tr></thead><tbody id="foldScores"></tbody></table></div>
+<p class="metric-note" id="metricNote"></p>
 <div class="selection">
-<div><h3>GO weight by outer test fold</h3><p>Our layout chose the weight with the highest mean Hits@100 across four inner folds of the training links. Ties favored higher average precision, then the smaller weight. A weight of 0% uses PPI springs alone.</p></div>
+<div><h3>GO weight by outer test fold</h3><p>Our layout chose the weight with the highest mean Hits@100 across four inner folds of the training set. Ties favored higher average precision, then the smaller weight. A weight of 0% uses PPI springs alone.</p></div>
 <ol id="foldWeights" aria-label="Selected GO weights" aria-live="polite"></ol>
 </div>
-<div class="note"><span class="year-key">__YEAR_NOTE__</span>Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP and AUC, or to the maximum possible hit count for the shortlist.</div></div>
+<div class="note"><span class="year-key">__YEAR_NOTE__</span>Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP, rank AUC and recall. For hit counts, the scale ends at the maximum possible hits for each fold, averaged in the summary view.</div></div>
+<section class="surface paper-profile" id="paperProfile" aria-labelledby="paperTitle">
+<div class="profile-intro">
+<span class="eyebrow">Whole papers &nbsp; / &nbsp; Five test folds</span>
+<h2 id="paperTitle">What each fold can recover</h2>
+<p id="paperSummary"></p>
+</div>
+<div class="scroll">
+<table aria-label="Paper holdout by test fold">
+<thead><tr><th>Test fold</th><th>Test papers</th><th>Training links</th><th>Already known</th><th>Hidden links</th><th>GO links kept</th><th id="paperOurs"></th><th id="paperCN"></th><th id="paperNCN"></th></tr></thead>
+<tbody id="paperRows"></tbody>
+</table>
+</div>
+<div class="note">“Already known” counts pairs reported in both training and test papers. These pairs stay in training. The last three columns count recovered links for our layout, common neighbors and NCN. All 11 methods used the same pairs within a fold. <a href="#methods">How we handled GO evidence →</a></div>
+<div class="profile-intro"><h3>What if each hidden link counts equally?</h3><p id="paperPooled"></p></div>
+<details class="splits-side">
+<summary>How much can one paper change the results?</summary>
+__PAPER_DETAIL__
+</details>
+</section>
+<details class="surface splits-side">
+<summary>Compare both splits across all 11 methods</summary>
+<p id="compareNote"></p>
+<div class="scroll"><table aria-label="Mean recall and rank AUC by split">
+<thead><tr><th>Method</th><th id="linkRecall"></th><th id="paperRecall"></th><th>Links · AUC</th><th>Papers · AUC</th></tr></thead>
+<tbody id="splitScores"></tbody>
+</table></div>
+</details>
+<div id="linkDiagnostics" hidden>
+<div class="results surface"><div><div class="eyebrow">2026 · Random links · Nested cross-validation</div>
+<h2><span id="meanHits"></span> hidden links in the top 100</h2>
+<p>Across five test folds, the layout averaged <strong><span id="ncnRatio"></span> of NCN’s top-100 hit count</strong>. We held out one fifth of the links at a time and chose the Gene Ontology (GO) weight using only the remaining links.</p></div>
+<div class="scale-list"><div class="smallcap">Mean hits per 100 candidates</div><div id="comparison" class="scale-list"></div></div></div>
+
 __NEIGHBOR_PROFILE__
 <section class="sweep surface" aria-labelledby="sweepTitle">
 <div class="sweep-intro">
-<span class="eyebrow">Exploratory analysis · Fixed weights</span>
+<span class="eyebrow">Random links · Fixed weights</span>
 <h2 id="sweepTitle">How much should GO influence the layout?</h2>
 <p>Choose how many protein–protein interaction (PPI) links to keep in training. Each row applies one GO weight across all five folds and shows mean scores on the same test pairs.</p>
 <label><span>Training PPI links retained</span><select id="retention" aria-controls="sweepRows sweepSummary"></select></label>
@@ -63,7 +136,7 @@ __NEIGHBOR_PROFILE__
 </div>
 </section>
 <div class="duo"><article><h3>How do I read the weights?</h3><p>At 10% we keep all 2,031 protein–GO links and reduce each spring coefficient from 0.067 to 0.0067. PPI springs stay at 0.09. The 0% row uses PPI alone. The 100% row uses the original reconstruction settings.</p></article>
-<article><h3>What can this test establish?</h3><p>Green marks the highest mean Hits@100 in this exploratory table. Comparing settings on the same test folds can overstate the best score. The main comparison above chooses weights within each training set. GO annotations may reflect the hidden studies. <a href="#methods">Read the methods →</a></p></article></div></section>
+<article><h3>What can this test establish?</h3><p>Green marks the highest mean Hits@100 in this exploratory table. Comparing settings on the same test folds can overstate the best score. The main comparison above chooses weights within each training set. GO annotations may reflect the hidden studies. <a href="#methods">Read the methods →</a></p></article></div></div></div></section>
 <section id="pairs" class="wrap" hidden><div class="lead"><span class="eyebrow">Full network &nbsp; / &nbsp; 2026</span><h1>Pair rankings</h1><p>These 8,673 pairs have no recorded interaction in any of the three snapshots used here. A rank of 1 means the model places that pair first. Choose a pair to inspect its position in 3D. The rankings are hypotheses awaiting evidence.</p></div>
 <div class="controls"><label><span>Search proteins</span><input id="find" type="search" placeholder="Name, ORF or pair"></label><label><span>Order by method</span><select id="sort"></select></label><button id="save">Export matching ranks ↓</button></div>
 <div class="surface"><div class="scroll"><table><thead id="pairHead"></thead><tbody id="pairRows"></tbody></table></div><div id="paging" class="page" aria-live="polite"></div></div>
@@ -80,15 +153,23 @@ __NEIGHBOR_PROFILE__
 <h2>The model</h2>
 <p>We fixed each term’s height by its hierarchy level and its radius by the order within that level. Protein positions move freely. After each update, we project each term back onto its orbit. The solver uses logarithmic springs, inverse-square repulsion and 600 updates. The constants, initialization and normalization are reconstruction choices.</p>
 <p>We divide each Euclidean distance by the largest protein–protein distance in that run. Shorter mean distances rank higher. The benchmark uses eight layouts per outer test fold. The explorer’s separate four-protein test follows the thesis design and does not change the benchmark.</p>
-<h2>Nested cross-validation</h2>
+<h2>Equal weight per paper</h2>
+<p>We partitioned 497 publications into five groups using seeds 1402026, 1402027 and 1402028. For each test group we withheld its interaction records and all GO evidence citing its papers. Other papers could still support the same annotation or interaction. We fixed the targets across repeats by selecting the 352 links reported in exactly one paper each. These links come from 83 papers.</p>
+<p>For each direction of a target pair we held the starting protein fixed. We compared its hidden partner with each unreported alternative in the same training degree band. Degree counts known partners in the training graph. Bands are 0, 1, 2–3, 4–7, 8–15 and so on. A win earns one point and a tie earns half. We retained the 669 directions with an eligible alternative in all three partitions, covering 350 pairs and all 83 papers.</p>
+<p>The two secondary scores use all 704 directions. All partners measures the win rate over all unreported alternatives for the starting protein. Top 5 ranks just one target against those alternatives and shares credit at the cutoff. An unreported pair may still interact.</p>
+<p>We average directions within each pair, pairs within each paper and then papers and repeats equally. For each outer test we choose the GO weight on four inner folds using the matched score with equal weight per paper. Ties favor a smaller weight, including zero. The paired 95% intervals use 10,000 bootstrap samples of the 83 papers after averaging repeats. These retrospective results describe this panel. Indirect dependencies can remain even after filtering named publications.</p>
+<h2>Secondary comparisons by fold</h2>
 <p>The GO spring strength is a parameter of the 2006 layout. In §4.4 of the thesis, Cho discusses optimizing weights as the number of input links changes. The results here come from a retrospective evaluation of the reconstructed model.</p>
-<p>We randomly partitioned undirected links with seed 1402026. Each model used 840 or 841 observed links per fold when applicable. No negative pairs were sampled for evaluation. We treated the 8,679 unreported pairs as background. Some may interact. The full-network list also removes six pairs recorded in an older snapshot.</p>
-<p>For each of five outer folds, we set aside its test links and split the remaining links into four inner folds. For our layout, we chose the GO spring multiplier with the highest mean Hits@100 on the inner folds. Ties went to the higher mean AP and then the smaller multiplier. Zero was eligible and uses only PPI springs. We evaluated the chosen weight on the outer fold using all the remaining training links. The other ten methods kept their previous settings. Both the GO-only and IPI-exclusion controls use the 100% coefficient. The shortlist and sorting controls change only the displayed results.</p>
-<p><strong>Average precision (AP)</strong> sums precision weighted by recall gains at distinct thresholds. <strong>Rank AUC</strong> measures how often a hidden link outranks an unreported pair, awarding half credit to ties. <strong>Top K</strong> counts hidden links in the first K positions with proportional credit at ties. The random expectation is K times the fraction of hidden links.</p>
-<p>Each fold has equal weight. Error values are sample standard deviations across folds. GO annotations may include evidence from the same studies as the hidden interactions. This experiment does not measure future discovery or direct molecular binding.</p>
+<p><strong>Whole papers.</strong> We sorted the 497 PubMed IDs numerically, shuffled them with seed 1402026 and assigned them to five groups in rotation. Each test fold withholds one group. If several papers report a pair, it remains a training link whenever at least one training paper reports it. A pair qualifies as a target only if all its reports are in the held-out group. This yields 391 distinct targets across the five folds.</p>
+<p>For every training graph, we removed GO evidence records citing withheld papers. A protein keeps a term if other evidence still supports it. We rebuilt the GO hierarchy from the surviving annotations and their ancestors. This filter addresses explicit publication overlap. Indirect dependencies between studies or annotations may remain.</p>
+<p><strong>Random links.</strong> We shuffled the 1,051 undirected links with seed 1402026 and divided them into five groups. We retained 840 or 841 training links per fold. Each link was a test target once. This split keeps all GO annotations and permits the same study to contribute links to both training and evaluation.</p>
+<p>In both designs all 8,679 unreported pairs enter evaluation as background. Some may interact. The separate full-network list also removes six pairs recorded in an older snapshot.</p>
+<p>For each outer test fold, we used the other four groups as four inner folds. In the paper split, each inner fit also excludes the validation papers and their GO evidence. For our layout, we chose the GO spring multiplier with the highest mean Hits@100 on the inner folds. Ties went to the higher mean AP and then the smaller multiplier. Zero was eligible and uses only PPI springs. We evaluated the chosen weight on the outer fold using all the remaining training links. The other ten methods used the same settings for both splits. Both the GO-only and IPI-exclusion controls use the 100% coefficient. The shortlist and sorting controls change only the displayed results.</p>
+<p><strong>Average precision (AP)</strong> sums precision weighted by recall gains at distinct thresholds. <strong>Rank AUC</strong> measures how often a hidden link outranks an unreported pair, awarding half credit to ties. <strong>Top K</strong> counts hidden links in the first K positions with proportional credit at ties. Recall at K divides the top-K hits by the number of hidden links in that fold. The random expectation is K times the fraction of hidden links. We compute each metric within a fold before averaging.</p>
+<p>Each fold has equal weight. Error values are sample standard deviations across folds. The folds have overlapping training graphs. This experiment does not measure future discovery or direct molecular binding.</p>
 <h2>Fixed weights and full-network rankings</h2>
-<p>We explored fixed weights on this same panel before running nested validation. The exploratory table compares 32 combinations of GO weight and training size. We retained 10%, 25%, 50% or 100% of the training links using nested subsets of the same shuffled list in each fold. Discarded training links never enter the test set. We kept the eight initial layouts and evaluation pairs fixed across settings.</p>
-<p>For the separate pair rankings, we used all five folds of the 2026 network to select a single GO weight of 10%. We then ranked unreported pairs by mean normalized distance across 32 random starts using all 1,051 known links. The 2026 explorer starts at this weight. These rankings are hypotheses for future testing.</p>
+<p>We explored fixed weights on the random-link split before running nested validation. The exploratory table compares 32 combinations of GO weight and training size. We retained 10%, 25%, 50% or 100% of the training links using nested subsets of the same shuffled list in each fold. Discarded training links never enter the test set. We kept the eight initial layouts and evaluation pairs fixed across settings.</p>
+<p>For the separate pair rankings, we used the five random-link folds of the 2026 network to select a single GO weight of 10%. We then ranked unreported pairs by mean normalized distance across 32 random starts using all 1,051 known links. The 2026 explorer starts at this weight. These rankings are hypotheses for future testing.</p>
 <h2>Method papers and implementations</h2><ul class="method-list">
 __REFERENCES__</ul>
 <p>These are local implementations. The settings and scores are specific to this panel. The comparison covers graph-based methods and does not include pretrained protein language models.</p></section>

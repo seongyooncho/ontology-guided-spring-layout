@@ -4,6 +4,8 @@ These studies explain how the analysis developed. Each has its own inputs and in
 
 | Study | Question | Command from the repository root |
 | --- | --- | --- |
+| [Partner ranking](balanced) | Can each hidden partner outrank an alternative with comparable training degree? | `python3 run.py partners` |
+| [Whole papers](by_paper) | Can the models recover links supported only by unseen publications? | `python3 run.py papers` |
 | [GO spring strength](go_weight) | Which strength does each training graph select? | `python3 run.py weights` |
 | [17-protein pilot](pilot) | How do simplified subcomplex categories affect distances? | `node experiments/pilot/run.cjs` |
 | [32-protein example](../examples/proteasome) | What happens to the four cross-pair distances when annotation springs are added? | `node examples/proteasome/compare.cjs` |

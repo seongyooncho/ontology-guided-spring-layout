@@ -2,13 +2,21 @@
 
 The reconstruction asks whether a distance derived from a graph drawing can rank hidden associations. It uses a fixed [140-protein yeast panel](../data/README.md). Each training graph supplies the same set of nodes and the same observed links to methods that use them. The inputs, training objectives, number of runs and computational budgets differ across models.
 
-## Five-fold recovery
+## Ranking a partner within a paper
+
+The [primary benchmark](../experiments/balanced/README.md) fixes each query protein and matches alternatives on the training degree of the hidden partner. It uses three publication partitions and gives each of 83 eligible studies equal weight. We compare the spring layout and PPI-only control on paired scores. See the [scoring plan](../experiments/balanced/DESIGN.md) and [matched results](../results/balanced/summary.csv).
+
+## Whole-paper recovery
+
+The earlier whole-paper benchmark groups all evidence by publication. [Paper holdout methods and limitations](../experiments/by_paper/README.md) describe the 497 PMIDs, the removal of GO evidence, nested weight selection and the 391 links eligible for testing. The [per-fold tables](../results/by_paper) include both pooled and mean recall. The original edge split remains available in the same benchmark.
+
+## Random-link recovery
 
 The [split generator](../src/data/split.py) shuffles the indices of all 1,051 undirected 2026 edges using seed 1402026 and deals them round-robin into five groups. For each fold, the training graph contains 840 or 841 links. A model scores the 210 or 211 withheld edges and all 8,679 pairs missing from the 2026 graph. Evaluation uses the entire candidate set. Each recorded edge is a target once.
 
 The 2026 GO annotations remain fixed. Functional annotations can draw on the same evidence as the hidden edges. Removing annotations supported solely by interaction evidence (IPI) is one sensitivity check. Indirect overlap may remain. Testing new proteins or strictly future discoveries would require different splits.
 
-## Choosing the GO spring strength
+## Choosing the GO spring strength on random links
 
 Section 4.4 of the 2006 thesis discusses varying weights with the number of interactions. We treat GO strength as one parameter of the spring layout. Percentages multiply the reconstruction’s protein–term coefficient of 0.067. Protein–protein springs retain a coefficient of 0.09. For every nonzero value, all annotations and the orbital constraints remain in place. The 0% endpoint uses PPI springs alone.
 
