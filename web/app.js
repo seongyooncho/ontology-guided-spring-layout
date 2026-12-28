@@ -1,6 +1,6 @@
 
 const cv=__FOLDS__,data=__DATA__,src=__FRAME__,map=__MAP__,q=id=>document.getElementById(id)
-const names={Mobile:'Spring layout (ours)',PPI:'PPI springs',NoIPI:'Spring layout without IPI',Ontology:'GO springs',JaccardGO:'GO overlap',GAE:'GAE',GAE_GO:'GAE + GO',L3N:'L3N′',NCN:'NCN',CN:'Common neighbors',LR:'Structural LR'}
+
 const num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),metric=(x,k)=>x.toFixed(k==='ap'||k==='auc'?3:1)
 const tabs=['overview','explorer','benchmark','pairs','methods']
 let loaded=false,request=null,ready=false
@@ -21,7 +21,12 @@ function download(name,rows){
  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 const track=x=>'<div class="track"><i style="width:'+x+'%"></i></div>'
-q('comparison').innerHTML=[['NCN',cv.stats.NCN.k100],['PPI springs',cv.stats.PPI.k100],['Ours',cv.stats.Mobile.k100],['Random',cv.stats.Mobile.h*100/cv.stats.Mobile.n]].map(([m,x])=>'<div class="measure '+(m==='Ours'?'mainline':'')+'"><span>'+m+'</span>'+track(x)+'<strong>'+x.toFixed(1)+'</strong></div>').join('')
+q('comparison').innerHTML=['NCN','PPI','Mobile','Random'].map(id=>{
+ const random=id==='Random', ours=id==='Mobile'
+ const x=random?cv.stats.Mobile.h*100/cv.stats.Mobile.n:cv.stats[id].k100
+ const label=random?'Random':(ours?'Ours':names[id])+' '+methodYear(id)
+ return '<div class="measure '+(ours?'mainline':'')+'"><span>'+label+'</span>'+track(x)+'<strong>'+x.toFixed(1)+'</strong></div>'
+}).join('')
 function renderFold(){
  let f=q('foldNo').value,avg=f==='avg',k=+q('cut').value,top='k'+k,by=q('foldBy').value==='hits'?top:q('foldBy').value
  let r=avg?cv.stats:Object.fromEntries(Object.entries(cv.byfold).map(([m,t])=>[m,t[+f]])),a=r.Mobile
@@ -30,12 +35,12 @@ function renderFold(){
  q('foldLabel').textContent=by===top?'Shortlist recovery':by==='ap'?'Average precision':'Pairwise ranking'
  q('top').textContent='Top '+k
  q('cvStat').innerHTML=[['Hidden links',num(a.h)],['Candidate pairs',num(a.n)],['Our layout hits',num(a[top])+' <small>/ '+k+'</small>'],['Random expectation',(a.h*k/a.n).toFixed(2)]].map(([l,v])=>'<div><span class="smallcap">'+l+'</span><b>'+v+'</b></div>').join('')
- q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
+ q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
 }
 for(let key of ['foldNo','foldBy','cut'])q(key).onchange=renderFold
 q('scoreCSV').onclick=()=>download('link-recovery.csv',[['fold','model','candidates','hidden','AP','AUC','top20','top50','top100','top500'],...Object.entries(cv.byfold).flatMap(([m,t])=>t.map((r,i)=>[i+1,names[m],r.n,r.h,r.ap,r.auc,r.k20,r.k50,r.k100,r.k500]))])
 let found=[],pg=0
-q('sort').innerHTML=Object.keys(names).map(m=>'<option value="'+m+'">'+names[m]+'</option>').join('')
+q('sort').innerHTML=Object.keys(names).map(methodOption).join('')
 const rows=data.pairs,index=m=>2+data.models.indexOf(m)
 function search(){
  let s=q('find').value.trim().toUpperCase().split(/[\s,;/–↔]+/).filter(Boolean),j=index(q('sort').value)

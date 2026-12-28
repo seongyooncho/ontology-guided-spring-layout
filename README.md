@@ -40,19 +40,21 @@ This command starts from the panel snapshots and annotation evidence, fits the m
 
 We hid each of 1,051 physical associations once in five folds. Each method ranked the same pairs within a fold. Values are fold means, sorted by average precision (AP). The last column gives the mean and sample standard deviation of hits in the first 100 positions.
 
-| Method | AP | Rank AUC | Hits at 100 |
-| --- | ---: | ---: | ---: |
-| NCN | 0.736 | 0.952 | 90.0 ± 2.5 |
-| Structural LR | 0.700 | 0.944 | 88.6 ± 0.9 |
-| Common neighbors | 0.650 | 0.934 | 87.5 ± 2.5 |
-| GAE | 0.643 | 0.931 | 80.0 ± 3.2 |
-| L3N′ | 0.631 | 0.934 | 84.2 ± 4.3 |
-| GAE + GO | 0.619 | 0.928 | 77.8 ± 6.0 |
-| PPI springs | 0.484 | 0.935 | 64.0 ± 2.8 |
-| **Spring layout (ours)** | **0.346** | **0.916** | **50.8 ± 2.2** |
-| GO overlap | 0.328 | 0.864 | 53.7 ± 3.1 |
-| Spring layout without IPI | 0.238 | 0.902 | 34.8 ± 6.9 |
-| GO springs | 0.134 | 0.733 | 26.2 ± 4.1 |
+| Method | Year | AP | Rank AUC | Hits at 100 |
+| --- | ---: | ---: | ---: | ---: |
+| NCN | 2024 | 0.736 | 0.952 | 90.0 ± 2.5 |
+| Structural LR | 2026 | 0.700 | 0.944 | 88.6 ± 0.9 |
+| Common neighbors | 2003 | 0.650 | 0.934 | 87.5 ± 2.5 |
+| GAE | 2016 | 0.643 | 0.931 | 80.0 ± 3.2 |
+| L3N′ | 2023 | 0.631 | 0.934 | 84.2 ± 4.3 |
+| GAE + GO | 2016 | 0.619 | 0.928 | 77.8 ± 6.0 |
+| PPI springs | 1984 | 0.484 | 0.935 | 64.0 ± 2.8 |
+| **Spring layout (ours)** | **2006** | **0.346** | **0.916** | **50.8 ± 2.2** |
+| GO overlap | 2026\* | 0.328 | 0.864 | 53.7 ± 3.1 |
+| Spring layout without IPI | 2026\* | 0.238 | 0.902 | 34.8 ± 6.9 |
+| GO springs | 2026\* | 0.134 | 0.733 | 26.2 ± 4.1 |
+
+Years refer to the [cited methods](research/protocol.md#methods). Our date comes from the 2006 thesis. An asterisk marks controls defined for this 2026 comparison.
 
 The benchmark measures recovery of masked associations. GO annotations stay fixed and can reflect the same studies as the hidden links. The 8,679 pairs without a 2026 record are unlabeled. Physical associations can include indirect membership in a protein complex. The results apply to these implementations and this selected panel.
 

@@ -35,7 +35,13 @@ q('save').onclick();q('scoreCSV').onclick();assert.equal(exportsList.length,2)
 q('find').value='no-match';search();assert(q('save').disabled)
 for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits'])for(let n of [20,50,100,500]){
  q('foldNo').value=f;q('foldBy').value=k;q('cut').value=n;renderFold()
- assert.equal(q('foldScores').innerHTML.split('<tr').length,12)
+ const scoreRows=q('foldScores').innerHTML.split('<tr').slice(1)
+ assert.equal(scoreRows.length,11)
+ assert.equal(scoreRows.filter(row=>row.includes('<sup>*</sup>')).length,3)
+ for(const [method,year] of Object.entries({Mobile:2006,NCN:2024,GAE:2016,GAE_GO:2016,L3N:2023,CN:2003,PPI:1984,LR:2026,Ontology:2026,NoIPI:2026,JaccardGO:2026})){
+   const row=scoreRows.find(row=>row.includes('<td>'+names[method]+'</td>'))
+   assert(row && row.split('</td>')[1].includes('>'+year+'<'),method)
+ }
  assert(!/NaN|undefined|Infinity/.test(q('foldScores').innerHTML+q('cvStat').innerHTML))
 }
 assert(q('screen').srcdoc===src)

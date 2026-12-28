@@ -3,6 +3,12 @@
 <title>Ontology-Guided Spring Layout · Seongyoon Cho</title>
 <meta name="description" content="Explore a 3D network of 140 yeast proteins. A 2026 reconstruction of Seongyoon Cho’s 2006 thesis, with a five-fold link recovery benchmark.">
 <style>__THEME__
+.ref-head{text-align:center}
+.ref-year{display:inline-block;position:relative;font:500 .88em/1.2 ui-monospace,monospace;letter-spacing:.015em;color:#536c73}
+.ref-year sup{position:absolute;left:100%;top:0;font-size:.95em;line-height:1}
+.hl .ref-year,.mainline .ref-year{font-weight:700;color:#00665b}
+#performance td:nth-child(2),#rankings td:nth-child(2){width:4.7em;text-align:center}
+.year-key{display:block;margin-bottom:4px}
 .brand{font-size:17px;letter-spacing:-.35px}.brand svg{flex-shrink:0}.brand div{line-height:1.18}.brand b{display:block;font-size:15px;font-weight:500}.preview canvas{aspect-ratio:600/415}.method-list a{font-weight:600}@media(max-width:930px){.brand b{display:inline}.brand svg{width:29px;height:29px}.brand{font-size:16px}}@media(max-width:540px){.tabs{flex-wrap:wrap;gap:0 17px}.tabs a{padding:9px 0 6px}.tabs a:nth-child(5){margin-right:6px}}
 </style></head><body>
 <header><div class="wrap bar">
@@ -33,8 +39,8 @@
 <div class="controls"><label><span>Test split</span><select id="foldNo"><option value="avg">Five-fold mean ± SD</option><option value="0">Fold 1</option><option value="1">Fold 2</option><option value="2">Fold 3</option><option value="3">Fold 4</option><option value="4">Fold 5</option></select></label>
 <label><span>Order by</span><select id="foldBy"><option value="hits">Shortlist hits</option><option value="ap">Average precision</option><option value="auc">Rank AUC</option></select></label>
 <label><span>Shortlist size</span><select id="cut"><option>20</option><option>50</option><option selected>100</option><option>500</option></select></label><button id="scoreCSV">Export fold scores ↓</button></div>
-<div class="surface"><div class="metrics" id="cvStat" aria-live="polite"></div><div class="scroll"><table id="performance"><thead><tr><th>Method</th><th id="foldLabel"></th><th>AP</th><th>Rank AUC</th><th id="top"></th></tr></thead><tbody id="foldScores"></tbody></table></div>
-<div class="note">Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP and AUC, or to the maximum possible hit count for the shortlist.</div></div>
+<div class="surface"><div class="metrics" id="cvStat" aria-live="polite"></div><div class="scroll"><table id="performance"><thead><tr><th>Method</th><th class="ref-head">Year</th><th id="foldLabel"></th><th>AP</th><th>Rank AUC</th><th id="top"></th></tr></thead><tbody id="foldScores"></tbody></table></div>
+<div class="note"><span class="year-key">__YEAR_NOTE__</span>Higher values are better. SD shows variation across folds, whose training sets overlap. Tied scores receive proportional credit at the cutoff. The bars run from zero to one for AP and AUC, or to the maximum possible hit count for the shortlist.</div></div>
 <div class="duo"><article><h3>What did the ontology contribute?</h3><p>With the same spring settings, the network alone recovered 64.0 links in the first 100 on average. Adding the ontology reduced that count to 50.8. The layout makes functional context visible, but that context did not improve recovery in this test.</p></article>
 <article><h3>What can this test establish?</h3><p>Annotations stayed fixed and may reflect the hidden studies. A high score can also reflect membership in the same protein complex. These results apply to this panel and these implementations. <a href="#methods">Read the methods →</a></p></article></div></section>
 <section id="pairs" class="wrap" hidden><div class="lead"><span class="eyebrow">Full network &nbsp; / &nbsp; 2026</span><h1>Pair rankings</h1><p>These 8,673 pairs have no recorded interaction in any of the three snapshots used here. A rank of 1 means the model places that pair first. Choose a pair to inspect its position in 3D. The rankings are hypotheses awaiting evidence.</p></div>
@@ -57,9 +63,10 @@
 <p>We randomly partitioned undirected links with seed 1402026. Each model used 840 or 841 observed links per fold when applicable. No negative pairs were sampled for evaluation. We treated the 8,679 unreported pairs as background. Some may interact. The full-network list also removes six pairs recorded in an older snapshot.</p>
 <p><strong>Average precision (AP)</strong> sums precision weighted by recall gains at distinct thresholds. <strong>Rank AUC</strong> measures how often a hidden link outranks an unreported pair, awarding half credit to ties. <strong>Top K</strong> counts hidden links in the first K positions with proportional credit at ties. The random expectation is K times the fraction of hidden links.</p>
 <p>Each fold has equal weight. Error values are sample standard deviations across folds. GO annotations may include evidence from the same studies as the hidden interactions. This experiment does not measure future discovery or direct molecular binding.</p>
-<h2>Comparison methods</h2><ul class="method-list"><li><strong>Spring controls</strong> use only interaction links, only ontology annotations, or both after dropping terms supported solely by the IPI evidence code. The shared-neighbor and GO-overlap methods count common partners or measure Jaccard similarity of direct terms.</li>
-__REFERENCES__
+<h2>Comparison methods</h2><ul class="method-list">
+__REFERENCES__</ul>
 <p>These are local implementations. The settings and scores are specific to this panel. The comparison covers graph-based methods and does not include pretrained protein language models.</p></section>
 </main>
 <footer class="wrap"><div class="headerline"><span>Seongyoon Cho &nbsp; · &nbsp; 2006 thesis / 2026 reconstruction</span><span><a href="#methods">Methods</a> &nbsp; · &nbsp; <a href="https://github.com/seongyooncho/ontology-guided-spring-layout">Code and data on GitHub ↗</a></span></div></footer>
-<script>__APP__</script></body></html>
+<script>__METHODS__
+__APP__</script></body></html>

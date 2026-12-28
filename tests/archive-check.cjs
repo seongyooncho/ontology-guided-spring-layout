@@ -27,7 +27,13 @@ try{
   assert.equal(q(y==='2006'?'early':'late')['aria-pressed'],'true')
   for(let f of ['All','Cold','Connected','TwoPapers','Frozen','Without2023'])for(let m of ['ap','auc','k'])for(let k of [20,50,100,500]){
    q('filter').value=f;q('metric').value=m;q('count').value=String(k);render()
-   assert.equal(q('scores').innerHTML.split('<tr').length,12)
+   const scoreRows=q('scores').innerHTML.split('<tr').slice(1)
+   assert.equal(scoreRows.length,11)
+   assert.equal(scoreRows.filter(row=>row.includes('<sup>*</sup>')).length,3)
+   for(const [method,year] of Object.entries({Mobile:2006,NCN:2024,GAE:2016,GAE_GO:2016,L3N:2023,CN:2003,PPI:1984,LR:2026,Ontology:2026,NoIPI:2026,JaccardGO:2026})){
+     const row=scoreRows.find(row=>row.includes('<td>'+names[method]+'</td>'))
+     assert(row && row.split('</td>')[1].includes('>'+year+'<'),method)
+   }
    for(let id of ['metrics','scores','reason','explain','swaps'])assert(!/undefined|NaN|Infinity/.test(q(id).innerHTML),id)
   }
   for(let m of Object.keys(names)){

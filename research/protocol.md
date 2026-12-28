@@ -10,6 +10,8 @@ The 2026 GO annotations remain fixed. Functional annotations can draw on the sam
 
 ## Methods
 
+The benchmark gives the year of the cited method. For the combined layout, 2006 refers to Cho’s thesis. For both GAE configurations, 2016 refers to the shared encoder architecture. The benchmark marks three local controls with an asterisk. Their year records when we defined these comparisons here. The underlying operations, including Jaccard similarity, are older.
+
 ### Spring layout
 
 [Graph construction](../src/layout/model.cjs) visits the ancestors of annotated terms, assigns each term a layer from its longest path to a root and uses adjacent swaps to reduce crossings with the previous layer. Term order sets the orbit radius. The [solver](../src/layout/solver.cpp) applies inverse-square repulsion within each node type and logarithmic springs along protein associations and direct annotation links. Proteins can move freely. After each update, each term projects back to its original circle.
@@ -19,7 +21,7 @@ For each pair, take its Euclidean distance after 600 steps and divide by the lar
 | CSV key | Display name | Inputs |
 | --- | --- | --- |
 | `Mobile` | Spring layout (ours) | PPI springs and annotation springs with orbital GO constraints |
-| `PPI` | PPI springs | Protein associations alone |
+| `PPI` | PPI springs | Protein associations alone, using the spring model of [Eades (1984)](https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf) |
 | `Ontology` | GO springs | Annotation springs and orbital constraints alone |
 | `NoIPI` | Spring layout without IPI | Combined layout after removing protein–term links supported only by IPI records |
 
@@ -29,7 +31,7 @@ The internal key `Mobile` preserves compatibility with earlier score files. The 
 
 | CSV key | Implementation |
 | --- | --- |
-| `CN` | Number of shared neighbors in the training graph |
+| `CN` | Number of shared neighbors in the training graph, as in [Liben-Nowell and Kleinberg (2003)](https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf) |
 | `JaccardGO` | Jaccard overlap between the two sets of direct GO identifiers |
 | `LR` | [Structural logistic regression](../src/evaluation/scorer.py) with L2 regularization, adapted from [BioGraphBench-PPI](https://doi.org/10.3389/fbinf.2026.1966469) |
 | `L3N` | [Normalized length-three paths](../src/models/l3n.py), variant L3N′ with f₁ from [Yuen and Jansson (2023)](https://doi.org/10.1186/s12859-023-05178-3) |

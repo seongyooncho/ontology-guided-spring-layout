@@ -1,5 +1,5 @@
 
-const data=__DATA__,src=__FRAME__,swaps=__SWAP__,q=id=>document.getElementById(id),names={Mobile:'Spring layout (ours)',PPI:'PPI springs',NoIPI:'Spring layout without IPI',Ontology:'GO springs',JaccardGO:'GO overlap',GAE:'GAE',GAE_GO:'GAE + GO',L3N:'L3N′',NCN:'NCN',CN:'Common neighbors',LR:'Structural LR'},num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),fmt=x=>x.toFixed(3)
+const data=__DATA__,src=__FRAME__,swaps=__SWAP__,q=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),fmt=x=>x.toFixed(3)
 let load=false,found=[],pg=0
 function show(id,y,a,b){
  for(let t of ['benchmark','pairs','swap','viz','methods'])q(t).hidden=t!==id
@@ -22,14 +22,14 @@ function render(){
  for(let [id,yr] of [['early','2006'],['late','2021']])q(id).setAttribute('aria-pressed',y===yr&&f==='All'&&N===100?'true':'false')
  q('metrics').innerHTML=[['Candidate pairs',num(a.n)],['Later reports',num(a.h)],['Our layout hits',num(a[h])+' <span>/ '+N+'</span>'],['Random expectation',base.toFixed(2)]].map(([k,v])=>'<div><span class="key">'+k+'</span><b>'+v+'</b></div>').join('')
  q('axis').textContent=metric;q('barName').textContent='Relative score';q('limit').textContent='Top '+N
- q('scores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td><div class="meter"><i style="display:block;width:'+100*r[m][sort]/scale+'%"></i></div></td><td>'+fmt(r[m].ap)+'</td><td>'+fmt(r[m].auc)+'</td><td>'+num(r[m][h])+'</td></tr>').join('')
+ q('scores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td><div class="meter"><i style="display:block;width:'+100*r[m][sort]/scale+'%"></i></div></td><td>'+fmt(r[m].ap)+'</td><td>'+fmt(r[m].auc)+'</td><td>'+num(r[m][h])+'</td></tr>').join('')
  q('explain').innerHTML='<span class="big">'+(1+list.filter(k=>r[k][sort]>a[sort]).length)+' of '+list.length+'</span><p>Ontology-Guided Spring Layout ranks here by '+metric.toLowerCase()+'. It finds '+num(a[h])+' later reports in '+N+' candidates, or '+(a[h]/base).toFixed(1)+'× the random expectation.</p><h3>Leading score</h3><p>'+names[lead]+' · '+(sort===h?num(r[lead][sort])+' hits':fmt(r[lead][sort]))+'. The models share one evaluation set. Their inputs differ.</p>'
  q('filterName').textContent=y+' snapshot · '+num(data[y].edges)+' links'
  q('reason').innerHTML=reasons[f]+(a.h<25?'<br><strong>Only '+a.h+' reports qualify. Comparisons are unstable.</strong>':'')+'<br><br><button class="link" onclick="show(\'pairs\','+y+')">View all '+y+' test hits →</button>'
 }
 for(let k of ['year','filter','metric','count'])q(k).onchange=render
 q('swaps').innerHTML=swaps.map(([x,y,a,p,h],i)=>'<tr class="'+(i===3?'hl':'')+'"><td>'+x+'</td><td>'+(y==='Scaled'?'2021 · scaled':y)+'</td><td>'+fmt(+a)+'</td><td>'+fmt(+p)+'</td><td>'+h+'</td></tr>').join('')
-q('sort').innerHTML=Object.keys(names).map(m=>'<option value="'+m+'">'+names[m]+'</option>').join('')
+q('sort').innerHTML=Object.keys(names).map(methodOption).join('')
 function search(){
  let y=q('pairYear').value,D=data[y],s=q('find').value.trim().toUpperCase(),j=5+D.models.indexOf(q('sort').value)
  q('caption').textContent='The '+num(D.hits)+' pairs below had later evidence in the 2026 archive. Each rank is out of '+num(D.n)+' eligible pairs at the '+y+' cutoff.'

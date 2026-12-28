@@ -104,6 +104,12 @@ def render(folder):
         models=latest["models"],
         pairs=[p[:2] + p[5:] for p in latest["pairs"]],
     )
+    common = {
+        "METHODS": template("methods.js"),
+        "REFERENCES": template("references.html"),
+        "YEAR_NOTE": "Years refer to the cited methods. Our date comes from the 2006 thesis. "
+        "An asterisk marks a control defined for this 2026 comparison.",
+    }
     main = template(
         "dashboard.html",
         APP=template("app.js"),
@@ -113,7 +119,7 @@ def render(folder):
         THEME=template("main.css"),
         MAP=script_value(preview(graph, scenes["2026"])),
         PREVIEW=template("preview.js"),
-        REFERENCES=template("references.html"),
+        **common,
     )
     for entry in by_year.values():
         for table in entry["report"].values():
@@ -128,6 +134,7 @@ def render(folder):
         FRAME=script_value(explorer),
         THEME=template("archive/theme.css"),
         SWAP=script_value(swap),
+        **common,
     )
     (folder / MAIN).write_text(main, encoding="utf-8")
     (folder / ARCHIVE).write_text(archive, encoding="utf-8")
