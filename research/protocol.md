@@ -8,6 +8,14 @@ The [split generator](../src/data/split.py) shuffles the indices of all 1,051 un
 
 The 2026 GO annotations remain fixed. Functional annotations can draw on the same evidence as the hidden edges. Removing annotations supported solely by interaction evidence (IPI) is one sensitivity check. Indirect overlap may remain. Testing new proteins or strictly future discoveries would require different splits.
 
+## Choosing the GO spring strength
+
+Section 4.4 of the 2006 thesis discusses varying weights with the number of interactions. We treat GO strength as one parameter of the spring layout. Percentages multiply the reconstruction’s protein–term coefficient of 0.067. Protein–protein springs retain a coefficient of 0.09. For every nonzero value, all annotations and the orbital constraints remain in place. The 0% endpoint uses PPI springs alone.
+
+The [nested selection code](../experiments/go_weight/select_weights.py) compares 0%, 1%, 2.5%, 5%, 10%, 25%, 50% and 100% inside each of the five outer training sets. The four remaining folds take turns as validation labels. Each inner fit sees 630 or 631 links and ranks every other pair. Outer targets are indistinguishable from unreported pairs here. Only the inner validation labels receive credit. We maximize mean Hits@100, then mean AP, then prefer the smaller weight. We use the selected weight with all 840 or 841 outer training links to recover the withheld links. Changing the displayed metric or shortlist length never changes the choice.
+
+The benchmark uses the original settings and scores for the other ten methods, including the 100% GO-only and IPI-exclusion controls. Only the main combined layout receives this search. Earlier fixed-weight comparisons on these same folds informed the analysis, so the results are retrospective. [Experiment details](../experiments/go_weight/README.md) include the separate fixed-weight measurements.
+
 ## Methods
 
 The benchmark gives the year of the cited method. For the combined layout, 2006 refers to Cho’s thesis. For both GAE configurations, 2016 refers to the shared encoder architecture. The benchmark marks three local controls with an asterisk. Their year records when we defined these comparisons here. The underlying operations, including Jaccard similarity, are older.
@@ -45,19 +53,21 @@ The structural classifier uses common neighbors, neighbor Jaccard similarity, Ad
 - **Average precision** sums the precision at each distinct score threshold multiplied by the gain in recall.
 - **Rank AUC** gives the probability that a recorded target outranks an unlabeled pair, with half credit for equal scores.
 - **Hits at K** counts targets in the first 20, 50, 100 or 500 positions. A tie that crosses the boundary contributes in proportion to the available slots. The random expectation is K times the fraction of targets in the pool.
-- The [fold table](../results/metrics/fold_metrics.csv) reports one row per method per fold. We give every fold equal weight. Fold variability is a sample standard deviation across overlapping training sets.
-- [Raw scores](../results/reference) rank larger values first. [Rank tables](../results/rankings) use smaller numbers for better positions and average ranks for ties. The fold ranking table lists withheld links. The full candidate scores for fold 0, for example, are in `scoresf0.csv.gz`.
+- The [fold table](../results/selected/fold_metrics.csv) reports one row per method per fold. We give every fold equal weight. Fold variability is a sample standard deviation across overlapping training sets.
+- The [selected spring scores](../results/go_weight/chosen_scores.csv.gz) replace the Mobile column of the [fixed-weight scores](../results/reference). Larger scores rank first. [Rank tables](../results/selected) use smaller numbers for better positions and average ranks for ties. The fold ranking table lists withheld links. The full candidate scores for fold 0, for example, are in `build/cached/scoresf0.csv` after running `python3 run.py check`. The earlier 100% results remain in `results/metrics` and `results/rankings`.
 
 ## Historical tests
 
 [Historical evaluation](../src/evaluation/bench.py) fits each model using the chosen snapshot. Eligibility filters are applied after prediction. We discard observed links, earlier snapshot records and backfilled records with publication years at or before the cutoff. Publication years come from the BioGRID author field. We use 2006 for PMIDs [17085444](https://pubmed.ncbi.nlm.nih.gov/17085444/) and [17178718](https://pubmed.ncbi.nlm.nih.gov/17178718/) because they appeared online that year. These labels describe later indexed reports. We cannot establish first discovery dates from these snapshots alone.
 
-| Training snapshot | Eligible pairs | Later reports | Spring layout hits at 100 |
-| --- | ---: | ---: | ---: |
-| 2006 | 9,083 | 410 | 39 |
-| 2021 | 8,875 | 202 | 9 |
+We selected the strength separately within each historical training snapshot by five-fold cross-validation on its own links, using the same objective and tie rules. Each final ranking averages 32 layouts. The later reports enter only when scoring the frozen ranking. The full 2026 network uses 10% for its unlabeled candidate list.
 
-These windows share evidence and cover different follow-up durations. In the 2021 test, 153 pairs were supported only by [one 2023 study](https://pubmed.ncbi.nlm.nih.gov/37968396/). Excluding those pairs changed the top-100 counts from 9 to 1 for the combined spring layout, 68 to 12 for NCN and 83 to 7 for L3N′. The [summary](../results/metrics/summary.csv) includes these and other filters. The 2026 candidate list excludes six pairs present in earlier snapshots, leaving 8,673 hypotheses without subsequent outcome labels.
+| Training snapshot | Eligible pairs | Later reports | Selected GO weight | Hits at 100 | PPI only | Fixed 100% GO |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2006 | 9,083 | 410 | 10% | 58 | 55 | 39 |
+| 2021 | 8,875 | 202 | 5% | 37 | 37 | 9 |
+
+These windows share evidence and cover different follow-up durations. In the 2021 test, 153 pairs were supported only by [one 2023 study](https://pubmed.ncbi.nlm.nih.gov/37968396/). Excluding those pairs changed the top-100 counts from 37 to 10 for the combined spring layout, 68 to 12 for NCN and 83 to 7 for L3N′. The [summary](../results/selected/summary.csv) includes these and other filters. The 2026 candidate list excludes six pairs present in earlier snapshots, leaving 8,673 hypotheses without subsequent outcome labels.
 
 The [GO sensitivity analysis](../results/metrics/cross.csv) fixes the 2021 candidate pool and varies the years of the PPI and GO inputs. One exploratory run rescales the annotation coefficient by 781/1,900, the ratio of direct annotation counts. The same labels informed this diagnostic. The year swaps also change the composition and geometry of the GO graph.
 

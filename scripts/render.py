@@ -71,18 +71,34 @@ def preview(graph, coordinates):
     )
 
 
-def render(folder):
+def weight_sweep(directory):
+    """Use the separately reproducible GO experiment for the exploratory panel."""
+    keys = ("ppi_pct", "go_pct", "links", "ap", "auc", "k100")
+    with (directory / "summary.csv").open(newline="") as f:
+        rows = [{key: float(row[key]) for key in keys} for row in csv.DictReader(f)]
+    assert len(rows) == 32
+    assert {(r["ppi_pct"], r["go_pct"]) for r in rows} == {
+        (p, w) for p in (10, 25, 50, 100) for w in (0, 1, 2.5, 5, 10, 25, 50, 100)
+    }
+    return rows
+
+
+def render(folder, weights=WEB.parent / "results/go_weight"):
     def read(name):
         return json.loads((folder / f"{name}.json").read_text())
 
+    tuning = read("strengths")
+    cv = read("folds")
+    cv["selected"] = tuning["selected"]
     snapshots = {}
     for year, (go, grid) in RELEASES.items():
         graph = read(year)
         graph.update(
             title="Yeast • " + year,
+            weight=tuning["snapshots"][year] / 100,
             note=f"Fixed panel selected from GO:0006511 in 2006. GO release {go}, BioGRID {grid}. "
             "Names follow the original panel. Initial scene shows the first of 32 layouts. "
-            "Reset starts a new simulation.",
+            f"""GO strength {tuning["snapshots"][year]:g}%. Reset starts a new simulation.""",
         )
         snapshots[year] = graph
     scenes = read("scenes")
@@ -113,7 +129,8 @@ def render(folder):
     main = template(
         "dashboard.html",
         APP=template("app.js"),
-        FOLDS=script_value(read("folds")),
+        FOLDS=script_value(cv),
+        SWEEP=script_value(weight_sweep(weights)),
         DATA=script_value(candidates),
         FRAME=script_value(explorer),
         THEME=template("main.css"),
@@ -121,7 +138,8 @@ def render(folder):
         PREVIEW=template("preview.js"),
         **common,
     )
-    for entry in by_year.values():
+    for year, entry in by_year.items():
+        entry["weight"] = tuning["snapshots"][year]
         for table in entry["report"].values():
             for metrics in table.values():
                 metrics.pop("curve", None)

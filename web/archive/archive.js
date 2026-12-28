@@ -1,6 +1,23 @@
 
 const data=__DATA__,src=__FRAME__,swaps=__SWAP__,q=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),fmt=x=>x.toFixed(3)
 let load=false,found=[],pg=0
+const weightLabel=y=>data[y].weight+'% GO'+(data[y].weight===0?' (PPI only)':'')
+function describeWindows(){
+ const windows=[['early','2006',39],['late','2021',9]]
+ const descriptions=[]
+ for(const [id,y,fixed] of windows){
+  const all=data[y].report.All.Mobile
+  q(id).innerHTML='<b>'+y+' → 2026 · '+weightLabel(y)+'</b>'+
+   '<span class="detail">'+num(all.h)+' later reports among '+num(all.n)+' pairs</span>'+
+   '<strong>'+num(all.k100)+' <small>/ 100</small></strong>'
+  descriptions.push('The '+y+' network scored '+num(all.k100)+' hits in the top 100 at '+weightLabel(y)+', compared with '+fixed+' at the original 100% GO weight.')
+ }
+ q('historicalWeights').textContent=descriptions.join(' ')
+ const recent=data['2021'].report,first=recent.All.Mobile.h,remaining=recent.Without2023.Mobile.h
+ q('studyImpact').textContent=(first-remaining)+' of the '+first+' later reports in the 2021 window came only from the Michaelis study. Removing those pairs leaves '+remaining+' reports.'
+ const cold=data['2006'].report.Cold
+ q('coldImpact').textContent='In 2006, 25 proteins had no recorded partner. Among pairs involving these proteins, our layout at '+weightLabel('2006')+' scored '+num(cold.Mobile.k100)+' hits in the top 100. NCN scored '+num(cold.NCN.k100)+'.'
+}
 function show(id,y,a,b){
  for(let t of ['benchmark','pairs','swap','viz','methods'])q(t).hidden=t!==id
  for(let btn of document.querySelectorAll('[data-id]'))btn.setAttribute('aria-pressed',id===btn.dataset.id)
@@ -23,7 +40,14 @@ function render(){
  q('metrics').innerHTML=[['Candidate pairs',num(a.n)],['Later reports',num(a.h)],['Our layout hits',num(a[h])+' <span>/ '+N+'</span>'],['Random expectation',base.toFixed(2)]].map(([k,v])=>'<div><span class="key">'+k+'</span><b>'+v+'</b></div>').join('')
  q('axis').textContent=metric;q('barName').textContent='Relative score';q('limit').textContent='Top '+N
  q('scores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td><div class="meter"><i style="display:block;width:'+100*r[m][sort]/scale+'%"></i></div></td><td>'+fmt(r[m].ap)+'</td><td>'+fmt(r[m].auc)+'</td><td>'+num(r[m][h])+'</td></tr>').join('')
- q('explain').innerHTML='<span class="big">'+(1+list.filter(k=>r[k][sort]>a[sort]).length)+' of '+list.length+'</span><p>Ontology-Guided Spring Layout ranks here by '+metric.toLowerCase()+'. It finds '+num(a[h])+' later reports in '+N+' candidates, or '+(a[h]/base).toFixed(1)+'× the random expectation.</p><h3>Leading score</h3><p>'+names[lead]+' · '+(sort===h?num(r[lead][sort])+' hits':fmt(r[lead][sort]))+'. The models share one evaluation set. Their inputs differ.</p>'
+ const rank=1+list.filter(k=>r[k][sort]>a[sort]).length
+ const tied=list.filter(k=>k!=='Mobile'&&r[k][sort]===a[sort]).map(k=>names[k])
+ const leaders=list.filter(k=>r[k][sort]===r[lead][sort]).map(k=>names[k])
+ const expectation=base>0?', or '+(a[h]/base).toFixed(1)+'× the random expectation':''
+ q('explain').innerHTML='<span class="big">'+rank+' of '+list.length+(tied.length?' (tie)':'')+'</span>'+
+  '<p><strong>'+weightLabel(y)+'</strong> selected on the '+y+' training links. Our layout finds '+num(a[h])+' later reports in '+N+' candidates'+expectation+'.</p>'+
+  (tied.length?'<p>Shared rank with '+tied.join(', ')+' by '+metric.toLowerCase()+'.</p>':'')+
+  '<h3>Leading score</h3><p>'+leaders.join(', ')+' · '+(sort===h?num(r[lead][sort])+' hits':fmt(r[lead][sort]))+'. The models share one evaluation set. Their inputs differ.</p>'
  q('filterName').textContent=y+' snapshot · '+num(data[y].edges)+' links'
  q('reason').innerHTML=reasons[f]+(a.h<25?'<br><strong>Only '+a.h+' reports qualify. Comparisons are unstable.</strong>':'')+'<br><br><button class="link" onclick="show(\'pairs\','+y+')">View all '+y+' test hits →</button>'
 }
@@ -32,7 +56,7 @@ q('swaps').innerHTML=swaps.map(([x,y,a,p,h],i)=>'<tr class="'+(i===3?'hl':'')+'"
 q('sort').innerHTML=Object.keys(names).map(methodOption).join('')
 function search(){
  let y=q('pairYear').value,D=data[y],s=q('find').value.trim().toUpperCase(),j=5+D.models.indexOf(q('sort').value)
- q('caption').textContent='The '+num(D.hits)+' pairs below had later evidence in the 2026 archive. Each rank is out of '+num(D.n)+' eligible pairs at the '+y+' cutoff.'
+ q('caption').textContent='The '+num(D.hits)+' pairs below had later evidence in the 2026 archive. Each rank is out of '+num(D.n)+' eligible pairs at the '+y+' cutoff. Our layout uses '+weightLabel(y)+'.'
  found=D.pairs.filter(r=>(r[0]+' '+r[1]+' '+r[3]).toUpperCase().includes(s)).sort((a,b)=>a[j]-b[j]);page(0)
 }
 function page(p){
@@ -46,4 +70,4 @@ function page(p){
 function openPair(i){let r=found[i];show('viz',q('pairYear').value,r[0],r[1])}
 function save(){let a=document.createElement('a'),y=q('pairYear').value;a.href=URL.createObjectURL(new Blob(['a,b,year,first_pmid,papers,'+data[y].models.join(',')+'\n'+found.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='ranks-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
 q('find').oninput=search;q('pairYear').onchange=search;q('sort').onchange=search
-render();search()
+describeWindows();render();search()

@@ -21,7 +21,9 @@ function download(name,rows){
  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 const track=x=>'<div class="track"><i style="width:'+x+'%"></i></div>'
-q('comparison').innerHTML=['NCN','PPI','Mobile','Random'].map(id=>{
+q('meanHits').textContent=cv.stats.Mobile.k100.toFixed(1)
+q('ncnRatio').textContent=(100*cv.stats.Mobile.k100/cv.stats.NCN.k100).toFixed(1)+'%'
+q('comparison').innerHTML=['NCN','Mobile','PPI','Random'].map(id=>{
  const random=id==='Random', ours=id==='Mobile'
  const x=random?cv.stats.Mobile.h*100/cv.stats.Mobile.n:cv.stats[id].k100
  const label=random?'Random':(ours?'Ours':names[id])+' '+methodYear(id)
@@ -34,11 +36,38 @@ function renderFold(){
  let val=(m,c)=>metric(r[m][c],c)+(avg?' ± '+metric(r[m].std[c],c):'')
  q('foldLabel').textContent=by===top?'Shortlist recovery':by==='ap'?'Average precision':'Pairwise ranking'
  q('top').textContent='Top '+k
+ q('foldWeights').innerHTML=cv.selected.map((pct,i)=>
+  '<li'+(!avg&&i===+f?' aria-current="true"':'')+'><span class="smallcap">Fold '+(i+1)+'</span>'+
+  '<strong>'+pct+'%</strong>'+(pct===0?'<small>PPI only</small>':'')+'</li>'
+ ).join('')
  q('cvStat').innerHTML=[['Hidden links',num(a.h)],['Candidate pairs',num(a.n)],['Our layout hits',num(a[top])+' <small>/ '+k+'</small>'],['Random expectation',(a.h*k/a.n).toFixed(2)]].map(([l,v])=>'<div><span class="smallcap">'+l+'</span><b>'+v+'</b></div>').join('')
  q('foldScores').innerHTML=list.map(m=>'<tr class="'+(m==='Mobile'?'hl':'')+'"><td>'+names[m]+'</td><td>'+methodYear(m)+'</td><td>'+track(100*r[m][by]/scale)+'</td>'+['ap','auc',top].map(c=>'<td>'+val(m,c)+'</td>').join('')+'</tr>').join('')
 }
 for(let key of ['foldNo','foldBy','cut'])q(key).onchange=renderFold
-q('scoreCSV').onclick=()=>download('link-recovery.csv',[['fold','model','candidates','hidden','AP','AUC','top20','top50','top100','top500'],...Object.entries(cv.byfold).flatMap(([m,t])=>t.map((r,i)=>[i+1,names[m],r.n,r.h,r.ap,r.auc,r.k20,r.k50,r.k100,r.k500]))])
+// These are separate experiments with the same evaluation pairs in each fold.
+const sweep=__SWEEP__
+const levels=[...new Set(sweep.map(r=>r.ppi_pct))].sort((a,b)=>b-a)
+const retention=q('retention')
+retention.innerHTML=levels.map(pct=>{
+ const links=sweep.find(r=>r.ppi_pct===pct).links
+ return '<option value="'+pct+'">'+pct+'% · '+links.toFixed(1)+' links per fold</option>'
+}).join('')
+retention.value='100'
+function renderSweep(){
+ const tested=sweep.filter(r=>r.ppi_pct===+retention.value).sort((a,b)=>a.go_pct-b.go_pct)
+ const best=Math.max(...tested.map(r=>r.k100))
+ const winners=tested.filter(r=>r.k100===best).map(r=>r.go_pct+'%')
+ const bestWeights=winners.length===1?winners[0]+' GO weight led':winners.slice(0,-1).join(', ')+' and '+winners.at(-1)+' GO weights tied'
+ q('sweepSummary').textContent=bestWeights+' with '+best.toFixed(1)+' hits per 100 on average.'
+ q('sweepRows').innerHTML=tested.map(r=>
+  '<tr class="'+(r.k100===best?'hl':'')+'"><td>'+r.go_pct+'%</td>'+
+  '<td><div class="sweep-hits">'+track(r.k100)+'<span>'+metric(r.k100,'k100')+'</span></div></td>'+
+  '<td>'+metric(r.ap,'ap')+'</td><td>'+metric(r.auc,'auc')+'</td></tr>'
+ ).join('')
+}
+retention.onchange=renderSweep
+renderSweep()
+q('scoreCSV').onclick=()=>download('link-recovery.csv',[['fold','model','candidates','hidden','AP','AUC','top20','top50','top100','top500','selected_go_pct'],...Object.entries(cv.byfold).flatMap(([m,t])=>t.map((r,i)=>[i+1,names[m],r.n,r.h,r.ap,r.auc,r.k20,r.k50,r.k100,r.k500,m==='Mobile'?cv.selected[i]:'']))])
 let found=[],pg=0
 q('sort').innerHTML=Object.keys(names).map(methodOption).join('')
 const rows=data.pairs,index=m=>2+data.models.indexOf(m)

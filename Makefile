@@ -1,8 +1,8 @@
 PYTHON ?= python3
 
-.PHONY: check test build full site
+.PHONY: check test build full site weights
 
-check test build full site:
+check test build full site weights:
 	$(PYTHON) run.py $@
 
 .PHONY: experiments

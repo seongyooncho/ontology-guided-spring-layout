@@ -2,7 +2,7 @@
 
 **Can a 3D drawing of a protein network help recover missing links?** This project revisits Seongyoon Cho’s 2006 master’s thesis using a fixed panel of 140 budding yeast proteins. It includes an interactive explorer, the layout solver, eleven scoring methods in total, and the data needed to repeat the comparison offline.
 
-[Open the interactive project](https://seongyooncho.github.io/ontology-guided-spring-layout/) · [Study protocol](research/protocol.md) · [Data and attribution](data/README.md) · [Per-fold results](results/metrics/fold_metrics.csv)
+[Open the interactive project](https://seongyooncho.github.io/ontology-guided-spring-layout/) · [Study protocol](research/protocol.md) · [Data and attribution](data/README.md) · [Per-fold results](results/selected/fold_metrics.csv)
 
 Open [docs/index.html](docs/index.html) in a browser from a local checkout to use the site offline. The 3D explorer lets you select a pair, rotate the network and adjust the pull of Gene Ontology (GO) annotations. These controls affect the live scene only.
 
@@ -11,6 +11,12 @@ Open [docs/index.html](docs/index.html) in a browser from a local checkout to us
 GO terms move along horizontal circles. Their height represents depth in the ontology, and their radius depends on their position within a layer. Proteins move freely in three dimensions. Springs pull together proteins with a recorded association and connect each protein to its GO terms. We rank unconnected pairs by their mean normalized distance across several initial layouts. Closer pairs rank higher.
 
 The original UIS data export and Java implementation were unavailable. This repository contains a reconstruction based on the published description, with its own numerical choices and a new evaluation. The project name describes this reconstruction.
+
+### Choosing the spring strength
+
+The GO spring coefficient is a parameter of the 2006 layout. Section 4.4 of the thesis discusses optimizing weights as the input size varies. In this reconstruction we choose it using only each training graph. The thesis used four-protein samples. The scores below come from the current panel and evaluation.
+
+At 10% strength, every protein–GO spring uses a coefficient of 0.0067 instead of 0.067. All 2,031 annotations stay in the 2026 graph. The PPI spring coefficient stays at 0.09. [Selection procedure, diagnostics and saved inputs](experiments/go_weight/README.md)
 
 ## Reproduce the comparison
 
@@ -26,10 +32,11 @@ This command regenerates the split, metrics, rankings and both HTML reports from
 python3 run.py full
 ```
 
-This command starts from the panel snapshots and annotation evidence, fits the models, runs the layouts with four workers, evaluates the predictions and reports which output files match the reference exactly. Numerical differences can occur across compilers and platforms. The two runs write to separate directories under `build/` and leave the reference files intact.
+This command starts from the panel snapshots and annotation evidence, fits the models, selects weights on the training folds, runs the layouts with four workers, evaluates the predictions and reports which output files match the reference exactly. Numerical differences can occur across compilers and platforms. The two runs write to separate directories under `build/` and leave the reference files intact.
 
 | Task | Command |
 | --- | --- |
+| Recompute spring weight selection and diagnostics with resumable layouts | `python3 run.py weights` |
 | Run the Python unit tests only | `python3 run.py test` |
 | Generate reports from the stored scores | `python3 run.py build` |
 | Regenerate the checked-in site after editing the templates | `python3 run.py site` |
@@ -38,7 +45,7 @@ This command starts from the panel snapshots and annotation evidence, fits the m
 
 ## Results on the 2026 network
 
-We hid each of 1,051 physical associations once in five folds. Each method ranked the same pairs within a fold. Values are fold means, sorted by average precision (AP). The last column gives the mean and sample standard deviation of hits in the first 100 positions.
+We hid each of 1,051 physical associations once in five folds. For each test fold we selected the GO strength by mean Hits@100 across four inner folds of the remaining links. Other methods kept their existing settings. Each method ranked the same pairs within a fold. Values are fold means, sorted by average precision (AP). The last column gives the mean and sample standard deviation of hits in the first 100 positions.
 
 | Method | Year | AP | Rank AUC | Hits at 100 |
 | --- | ---: | ---: | ---: | ---: |
@@ -48,13 +55,15 @@ We hid each of 1,051 physical associations once in five folds. Each method ranke
 | GAE | 2016 | 0.643 | 0.931 | 80.0 ± 3.2 |
 | L3N′ | 2023 | 0.631 | 0.934 | 84.2 ± 4.3 |
 | GAE + GO | 2016 | 0.619 | 0.928 | 77.8 ± 6.0 |
+| **Spring layout (ours)** | **2006** | **0.510** | **0.940** | **67.4 ± 5.9** |
 | PPI springs | 1984 | 0.484 | 0.935 | 64.0 ± 2.8 |
-| **Spring layout (ours)** | **2006** | **0.346** | **0.916** | **50.8 ± 2.2** |
 | GO overlap | 2026\* | 0.328 | 0.864 | 53.7 ± 3.1 |
 | Spring layout without IPI | 2026\* | 0.238 | 0.902 | 34.8 ± 6.9 |
 | GO springs | 2026\* | 0.134 | 0.733 | 26.2 ± 4.1 |
 
 Years refer to the [cited methods](research/protocol.md#methods). Our date comes from the 2006 thesis. An asterisk marks controls defined for this 2026 comparison.
+
+The [selected weights](results/go_weight/selection.csv) were 10%, 2.5%, 1%, 10% and 25%. They recovered 75, 64, 65, 72 and 61 hidden links in the first 100, respectively. The layout beat PPI springs in three of five folds and averaged 3.4 additional hits. The original reconstruction at 100% GO averaged 50.8. We also explored fixed weights on this panel before the nested analysis. The best fixed weight, 10%, averaged 67.8. Only the nested estimate enters the leaderboard.
 
 The benchmark measures recovery of masked associations. GO annotations stay fixed and can reflect the same studies as the hidden links. The 8,679 pairs without a 2026 record are unlabeled. Physical associations can include indirect membership in a protein complex. The results apply to these implementations and this selected panel.
 
@@ -68,9 +77,11 @@ The [historical tests](research/protocol.md#historical-tests) ask a separate que
 | [src/layout](src/layout) | Seeded graph construction, orbital constraints, C++ solver and batch scripts |
 | [src/models](src/models) | NCN, graph autoencoders and L3N′ |
 | [src/evaluation](src/evaluation) | Structural baselines, scoring, temporal filters, fold evaluation and independent audit |
-| [results](results) | Compressed pair scores and scene coordinates, metrics, rankings and exclusions |
+| [results/selected](results/selected) | Main scores and rankings after selecting GO strength |
+| [results/go_weight](results/go_weight) | Inner validation scores, selections, selected pair scores and diagnostics |
+| [results/reference](results/reference) | Original fixed-weight scores and coordinates for all eleven methods |
 | [examples/proteasome](examples/proteasome) | Standalone 32-protein demonstration and four-protein distance comparisons |
-| [experiments](experiments) | Earlier 17-protein pilot and extended 2006 follow-up experiments |
+| [experiments](experiments) | GO strength selection, early 17-protein pilot and historical experiments |
 | [research](research) | Evaluation design, limitations and neural model settings |
 | [web](web) and [scripts](scripts) | Editable HTML, CSS, JavaScript and the report generator |
 | [tests](tests) | Metric tests and simulated browser checks |
@@ -82,7 +93,7 @@ In **Settings → Pages**, choose **Deploy from a branch**, `main`, `/docs`. The
 
 ## Research credit
 
-- Seongyoon Cho (2006). *A Visualization Method for Ontology Based Verification of Relation Network*. Master’s thesis, sections 3.3–4.3.
+- Seongyoon Cho (2006). *A Visualization Method for Ontology Based Verification of Relation Network*. Master’s thesis, sections 3.3–4.4.
 - Seongyoon Cho and Jinah Park (2007). [A visualization method for ontology based distance measure on relation network](https://doi.org/10.1117/12.704782). Proceedings of SPIE.
 
 See the [data credits](data/README.md#attribution) and [model references](research/protocol.md#methods). The datasets retain their source terms. No license has been selected for the project code.

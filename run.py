@@ -11,6 +11,7 @@ import subprocess
 import sys
 
 from scripts.render import ARCHIVE, MAIN, render
+from scripts.selection import TABLES, apply_selection, check_selection
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -110,6 +111,33 @@ def compare_fit(folder):
         )
 
 
+def refit_strengths(resume=False):
+    experiment = ROOT / "experiments/go_weight"
+    for name in (
+        "run",
+        "score",
+        "inner",
+        "select_weights",
+        "temporal",
+        "history",
+        "package",
+    ):
+        flags = (
+            ["--resume"]
+            if resume and name in ("run", "inner", "temporal", "history")
+            else []
+        )
+        call(ROOT, sys.executable, experiment / (name + ".py"), *flags)
+
+
+def rescore(folder, weights):
+    apply_selection(folder, weights)
+    for script in ("bench.py", "folds.py"):
+        call(folder, sys.executable, script, "--cached")
+    call(folder, sys.executable, "audit.py")
+    check_selection(folder, weights)
+
+
 def test(folder):
     call(folder, sys.executable, "-m", "unittest", "discover", "-v")
     demo = ROOT / "examples/proteasome"
@@ -169,7 +197,16 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=["check", "build", "full", "site", "evaluate", "sources", "test"],
+        choices=[
+            "check",
+            "build",
+            "full",
+            "site",
+            "evaluate",
+            "sources",
+            "test",
+            "weights",
+        ],
         nargs="?",
         default="check",
     )
@@ -206,6 +243,10 @@ def main():
         return
     if args.inputs:
         parser.error("unexpected extra arguments")
+    if action == "weights":
+        refit_strengths(resume=True)
+        print("Rebuilt weight experiment under build/go_weight.")
+        return
     if action == "test":
         os.environ["PYTHONPATH"] = os.pathsep.join(
             str(ROOT / "src" / k) for k in ("evaluation", "models")
@@ -218,11 +259,19 @@ def main():
     if not cached:
         fit(folder)
     score(folder, cached=cached)
-    render(folder)
+    if not cached:
+        compare_fit(folder)
+        refit_strengths()
+    weights = (RESULTS if cached else BUILD) / "go_weight"
+    rescore(folder, weights)
+    if cached:
+        for name in TABLES:
+            require_same(
+                folder / (name + ".csv"), RESULTS / "selected" / (name + ".csv")
+            )
+    render(folder, weights)
     if action in ("check", "full", "site"):
         test(folder)
-    if action == "full":
-        compare_fit(folder)
     if action == "site":
         shutil.copyfile(folder / MAIN, SITE)
     if action == "check":

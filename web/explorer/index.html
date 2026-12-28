@@ -66,7 +66,9 @@ summary{color:#99cee8}
 <div hidden id="tip"></div></div>
 <aside>
 <section><h2><span>01</span>Layout</h2><div class="actions"><button class="on" id="go">PPI + GO</button><button id="base">PPI only</button><button id="home">Reset view</button></div>
-<p><output id="val">1.00</output>Protein–GO attraction</p><input type="range" min="0" max="2" step=".05" value="1" id="power" aria-label="Protein–GO attraction">
+<p><output id="val" for="power">100%</output>Protein–GO spring strength</p><input type="range" min="0" max="2" step=".005" value="1" id="power" aria-label="Protein–GO spring strength">
+<div class="actions" id="presets"><button id="goLight">Try 10%</button><button id="goFull">Restore 100%</button></div>
+<small id="coefficient">GO coefficient 0.067 · PPI coefficient 0.09</small>
 <div class="row"><label><input id="orbit" type="checkbox" checked>Orbits</label><label><input id="ann" type="checkbox" checked>GO links</label><label><input id="names" type="checkbox" checked>Labels</label><label><input id="spin" type="checkbox">Spin</label></div>
 </section>
 <section><h2><span>02</span>Protein distance</h2><div class="row"><select id="a" aria-label="First protein"></select>↔<select id="b" aria-label="Second protein"></select></div>

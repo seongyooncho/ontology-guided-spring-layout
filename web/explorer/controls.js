@@ -2,7 +2,21 @@ let data,modelNow,combined=true,omitted='',running=true,yaw=.3,pitch=.32,zoom=1,
 const ctx=$('cv').getContext('2d'),col={C:'#90baff',P:'#ff9b79',F:'#d4a3fb'},pair=()=>[$('a').value,$('b').value],buttons=['a','b'];
 function pause(b){running=!b;$('play').textContent=b?'Resume':'Pause'}
 function invalidate(){generation++;rows=[];$('csv').disabled=true;$('test').disabled=false;$('result').textContent='Place two disjoint interactions and compare the four remaining pairs. This uses the selected layout and all dataset links, including any removed from the view.'}
+function labelStrength(){
+ const weight=combined?Number($('power').value):0
+ const pct=Number((100*weight).toFixed(1))+'%'
+ $('val').textContent=pct
+ $('power').setAttribute('aria-valuetext',pct)
+ $('coefficient').textContent='GO coefficient '+Number((.067*weight).toFixed(7))+' · PPI coefficient 0.09'
+}
+function setStrength(weight){
+ combined=true
+ $('power').value=weight
+ invalidate()
+ build()
+}
 function build(){
+labelStrength()
 let e=data.e.filter(([a,b])=>key(a,b)!==omitted);modelNow=model(data,e,combined);dirty=true;pause(false);
 $('meta').textContent=modelNow.ps.length+' proteins · '+e.length+' interactions · '+modelNow.go.length+' GO terms';
 for(let i=0;i<(modelNow.nodes.length>100?3:6);i++)modelNow.tick(+$('power').value);
@@ -56,7 +70,9 @@ $('cv').onwheel=e=>{e.preventDefault();zoom=Math.min(5,Math.max(.45,zoom*Math.ex
 $('home').onclick=()=>{yaw=.3;pitch=.32;zoom=1;dirty=true};
 for(let id of ['orbit','ann','names'])$(id).onchange=()=>dirty=true;
 for(let id of buttons)$(id).onchange=updatePair;
-$('power').oninput=()=>{$('val').textContent=(+$('power').value).toFixed(2);invalidate();build()};
+$('power').oninput=()=>setStrength($('power').value)
+$('goLight').onclick=()=>setStrength(.1)
+$('goFull').onclick=()=>setStrength(1)
 $('go').onclick=()=>{combined=true;reset()};$('base').onclick=()=>{combined=false;reset()};
 $('play').onclick=()=>pause(running);$('reset').onclick=reset;
 $('hide').onclick=()=>{omitted=omitted?'':key(...pair());build()};
@@ -64,7 +80,7 @@ function download(file,txt){let a=document.createElement('a');a.href=URL.createO
 $('exportData').onclick=()=>download('network.json',JSON.stringify(data,null,2));
 $('save').onclick=()=>download('coordinates.csv','id,kind,x,y,z,radius\n'+modelNow.nodes.map(n=>[n.c?'GO:'+n.id:n.id,n.c||'protein',n.x,n.y,n.z,n.r??''].join(',')).join('\n'));
 function pickYear(y,a,b){
- archive=snapshots[y];combined=true;$('power').value=1;$('val').textContent='1.00';install(archive)
+ archive=snapshots[y];combined=archive.weight>0;$('power').value=archive.weight||1;install(archive)
  if(a&&b&&modelNow.by.has(a)&&modelNow.by.has(b)){$('a').value=a;$('b').value=b;updatePair()}
  let coords=coordinates[y]
  modelNow.nodes.forEach((n,i)=>{n.x=coords[3*i];n.y=coords[3*i+1];n.z=coords[3*i+2]})

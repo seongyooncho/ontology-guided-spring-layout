@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <vector>
 
 // The scene exporter needs every node. Ranking uses protein coordinates only.
@@ -60,7 +61,17 @@ void move_vertex(Vertex& a, int step) {
     }
 }
 
-int main() {
+int main(int argc, char** argv) {
+    // Optional multiplier for the annotation springs in the sensitivity study.
+    // The original solver and its compile-time ablation retain their defaults.
+    if (argc > 2) return 2;
+    double annotation = ANNOTATION_STRENGTH;
+    if (argc == 2) {
+        char* end = nullptr;
+        const double scale = std::strtod(argv[1], &end);
+        if (end == argv[1] || *end || !std::isfinite(scale) || scale < 0 || scale > 2) return 2;
+        annotation *= scale;
+    }
     int n, p, e, l, steps, component;
     while (true) {
         const int fields = std::scanf("%d%d%d%d%d%d", &n, &p, &e, &l, &steps, &component);
@@ -90,7 +101,7 @@ int main() {
             for (std::size_t i = 0; i < edges.size(); ++i) {
                 const auto& edge = edges[i];
                 const bool protein_pair = i < static_cast<std::size_t>(e);
-                force(v[edge.a], v[edge.b], protein_pair ? .09 : ANNOTATION_STRENGTH,
+                force(v[edge.a], v[edge.b], protein_pair ? .09 : annotation,
                       protein_pair ? .19 : .23);
             }
             for (auto& a : v) move_vertex(a, step);

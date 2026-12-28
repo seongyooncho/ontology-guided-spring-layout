@@ -11,8 +11,43 @@ eval(code+`
 assert(!/[가-힣]/.test(src+html))
 assert(!/Mobile GO|MobileGO|GO sensitivity|Temporal test/i.test(html))
 assert.equal(document.body.dataset.page,'overview')
-assert(q('comparison').innerHTML.includes('50.8'))
+const meanOfFolds=id=>cv.byfold[id].reduce((sum,row)=>sum+row.k100,0)/5
+const meanOurs=meanOfFolds('Mobile')
+assert.equal(q('meanHits').textContent,meanOurs.toFixed(1))
+assert.equal(q('ncnRatio').textContent,(100*meanOurs/meanOfFolds('NCN')).toFixed(1)+'%')
+assert(q('comparison').innerHTML.includes('<strong>'+meanOurs.toFixed(1)+'</strong>'))
+assert.equal(cv.selected.length,5)
+assert(cv.selected.every(pct=>sweep.some(row=>row.ppi_pct===100&&row.go_pct===pct)))
+assert(html.includes('§4.4')&&html.includes('four inner folds'))
 assert(q('foldScores').innerHTML.includes('Spring layout (ours)'))
+assert.equal(q('retention').value,'100')
+const levelsToTest=[...new Set(sweep.map(r=>r.ppi_pct))]
+assert(levelsToTest.length>1)
+assert.equal(q('retention').innerHTML.split('<option').length-1,levelsToTest.length)
+const mainScores=q('foldScores').innerHTML
+for(const pct of levelsToTest){
+ const tested=sweep.filter(r=>r.ppi_pct===pct).sort((a,b)=>a.go_pct-b.go_pct)
+ assert(tested.some(r=>r.go_pct===0)&&tested.some(r=>r.go_pct===100))
+ assert.equal(new Set(tested.map(r=>r.go_pct)).size,tested.length)
+ assert.equal(new Set(tested.map(r=>r.links)).size,1)
+ assert(q('retention').innerHTML.includes('value="'+pct+'">'+pct+'% · '+tested[0].links.toFixed(1)+' links per fold'))
+ q('retention').value=String(pct)
+ q('retention').onchange()
+ const best=Math.max(...tested.map(r=>r.k100))
+ const rowsShown=q('sweepRows').innerHTML.split('<tr').slice(1)
+ assert.equal(rowsShown.length,tested.length)
+ assert(q('sweepSummary').textContent.includes(best.toFixed(1)+' hits'))
+ tested.forEach((r,i)=>{
+  const row=rowsShown[i]
+  assert.equal(row.includes('class="hl"'),r.k100===best)
+  assert(row.includes('<td>'+r.go_pct+'%</td>'))
+  assert(row.includes('width:'+r.k100+'%'))
+  assert(row.includes('<span>'+r.k100.toFixed(1)+'</span>'))
+  assert(row.includes('<td>'+r.ap.toFixed(3)+'</td><td>'+r.auc.toFixed(3)+'</td>'))
+ })
+ assert.equal(q('foldScores').innerHTML,mainScores)
+}
+console.log('Checked',sweep.length,'GO weights and training fractions')
 assert.equal(map.nodes.length,1491)
 assert.equal(map.edges.length,1051)
 preview.onkeydown({key:'ArrowLeft',preventDefault(){}})
@@ -35,8 +70,19 @@ q('save').onclick();q('scoreCSV').onclick();assert.equal(exportsList.length,2)
 q('find').value='no-match';search();assert(q('save').disabled)
 for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits'])for(let n of [20,50,100,500]){
  q('foldNo').value=f;q('foldBy').value=k;q('cut').value=n;renderFold()
+ const shownWeights=q('foldWeights').innerHTML.split('<li').slice(1)
+ assert.equal(shownWeights.length,5)
+ cv.selected.forEach((pct,i)=>{
+  const item=shownWeights[i]
+  assert(item.includes('Fold '+(i+1)+'</span><strong>'+pct+'%</strong>'))
+  assert.equal(item.includes('PPI only'),pct===0)
+  assert.equal(item.includes('aria-current="true"'),f===String(i))
+ })
  const scoreRows=q('foldScores').innerHTML.split('<tr').slice(1)
  assert.equal(scoreRows.length,11)
+ const scored=f==='avg'?cv.stats.Mobile:cv.byfold.Mobile[+f]
+ const oursRow=scoreRows.find(row=>row.includes('<td>'+names.Mobile+'</td>'))
+ assert(oursRow.includes('<td>'+scored['k'+n].toFixed(1)+(f==='avg'?' ± ':'</td>')))
  assert.equal(scoreRows.filter(row=>row.includes('<sup>*</sup>')).length,3)
  for(const [method,year] of Object.entries({Mobile:2006,NCN:2024,GAE:2016,GAE_GO:2016,L3N:2023,CN:2003,PPI:1984,LR:2026,Ontology:2026,NoIPI:2026,JaccardGO:2026})){
    const row=scoreRows.find(row=>row.includes('<td>'+names[method]+'</td>'))
@@ -50,7 +96,7 @@ console.log('Five sections, 72 benchmark states, 11 sorts, search, exports, prev
 const sc=nodes.screen.srcdoc.split('<script>')[1].split('</script>')[0]
 new Function(sc)
 const fake=new Proxy({measureText:t=>({width:t.length*7})},{get:(o,k)=>o[k]||(()=>{})})
-const els={},context={document:{getElementById(id){return els[id]??={value:1,checked:true,clientWidth:960,clientHeight:730,getContext:()=>fake,style:{},replaceChildren(){},classList:{toggle(){}}}},createElement:()=>({})},window:{addEventListener(){}},requestAnimationFrame:()=>{},devicePixelRatio:1,Option:class{},assert,console}
+const els={},context={document:{getElementById(id){return els[id]??={value:1,checked:true,setAttribute(k,v){this[k]=v},clientWidth:960,clientHeight:730,getContext:()=>fake,style:{},replaceChildren(){},classList:{toggle(){}}}},createElement:()=>({})},window:{addEventListener(){}},requestAnimationFrame:()=>{},devicePixelRatio:1,Option:class{},assert,console}
 vm.runInNewContext(sc+`
 for(let y of [2006,2021,2026]){
  let d=snapshots[y]
@@ -58,9 +104,10 @@ for(let y of [2006,2021,2026]){
  assert.equal($('dataset').value,String(y))
  assert.equal(modelNow.steps,600)
  assert.equal(modelNow.ps.length,140)
- assert.equal(modelNow.go.length,{2006:593,2021:1451,2026:1351}[y])
+ assert.equal($('val').textContent,Number((100*d.weight).toFixed(1))+'%')
+ assert.equal(modelNow.go.length,d.weight?{2006:593,2021:1451,2026:1351}[y]:0)
  assert.equal(modelNow.ppi.length,{2006:592,2021:807,2026:1051}[y])
- assert.equal(modelNow.links.length,{2006:781,2021:1900,2026:2031}[y])
+ assert.equal(modelNow.links.length,d.weight?{2006:781,2021:1900,2026:2031}[y]:0)
  assert.equal(140-new Set(d.e.flatMap(r=>r.slice(0,2))).size,{2006:25,2021:12,2026:9}[y])
  assert(modelNow.nodes.every(n=>Number.isFinite(n.x+n.y+n.z)))
  assert(modelNow.go.every(n=>Math.abs(Math.hypot(n.x,n.z)-n.r)<1e-7))
@@ -69,6 +116,12 @@ for(let y of [2006,2021,2026]){
  $('hide').onclick();assert.equal(modelNow.ppi.length,d.e.length)
  $('base').onclick();frame();assert.equal(modelNow.go.length,0)
  $('go').onclick();frame()
+ $('goLight').onclick()
+ assert.equal($('val').textContent,'10%')
+ assert($('coefficient').textContent.includes('0.0067'))
+ assert.equal(modelNow.links.length,{2006:781,2021:1900,2026:2031}[y])
+ $('goFull').onclick()
+ assert.equal($('val').textContent,'100%')
  console.log(y,'3D scene and controls checked in mock DOM')
 }
 `,context)
