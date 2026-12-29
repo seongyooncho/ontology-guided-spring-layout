@@ -3,22 +3,38 @@ const balanced=__BALANCED__
 const cv=__FOLDS__,paperCV=__PAPER_CV__,data=__DATA__,src=__FRAME__,map=__MAP__,q=id=>document.getElementById(id)
 
 const num=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),metric=(x,k)=>x.toFixed(k==='ap'||k==='auc'?3:1)
-const tabs=['overview','explorer','benchmark','pairs','methods']
+// Every chapter remains in the document. Deep links also open the relevant detail.
+const viewer=q('explorer'),screenFrame=q('screen')
 let loaded=false,request=null,ready=false
+function refreshScene(){
+ if(!viewer.open){
+  if(ready)screenFrame.contentWindow.postMessage(['stop'],'*')
+  return
+ }
+ if(!loaded){
+  loaded=true
+  screenFrame.onload=()=>{ready=true;refreshScene()}
+  screenFrame.srcdoc=src
+ }else if(ready){
+  screenFrame.contentWindow.postMessage(request||['draw'],'*')
+  request=null
+ }
+}
+viewer.ontoggle=refreshScene
 function route(){
- const hash=location.hash.slice(1),id=['benchmark-links','benchmark-papers'].includes(hash)?'benchmark':tabs.includes(hash)?hash:'overview'
- if(id==='benchmark'){
+ const hash=location.hash.slice(1)
+ if(!hash)return
+ let id=hash
+ if(['benchmark','benchmark-links','benchmark-papers'].includes(hash)){
+  id='benchmark'
   q('split').value=hash==='benchmark'?'balanced':hash.slice(10)
   showStudy()
  }
- for(let t of tabs)q(t).hidden=t!==id
- document.body.dataset.page=id
- for(let a of document.querySelectorAll('nav a')){if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- let w=q('screen')
- function notify(){if(ready){w.contentWindow.postMessage(id==='explorer'?request||['draw']:['stop'],'*');request=null}}
- if(id==='explorer'&&!loaded){loaded=true;w.onload=()=>{ready=true;if(q('explorer').hidden)w.contentWindow.postMessage(['stop'],'*');else notify()};w.srcdoc=src}
- else notify()
- window.scrollTo(0,0)
+ if(['explorer','pairs','benchmark','methods'].includes(id)){
+  q(id).open=true
+  if(id==='explorer')refreshScene()
+  q(id).scrollIntoView?.({block:'start'})
+ }
 }
 window.addEventListener('hashchange',route)
 function download(name,rows){
@@ -70,7 +86,7 @@ q('balancedCSV').onclick=()=>download('partner-ranking.csv',exportBalanced())
 renderBalanced()
 q('meanHits').textContent=cv.stats.Mobile.k100.toFixed(1)
 q('ncnRatio').textContent=(100*cv.stats.Mobile.k100/cv.stats.NCN.k100).toFixed(1)+'%'
-q('comparison').innerHTML=['NCN','Mobile','PPI','Random'].map(id=>{
+q('panelComparison').innerHTML=['NCN','Mobile','PPI','Random'].map(id=>{
  const random=id==='Random', ours=id==='Mobile'
  const x=random?cv.stats.Mobile.h*100/cv.stats.Mobile.n:cv.stats[id].k100
  const label=random?'Random':(ours?'Ours':names[id])+' '+methodYear(id)
@@ -131,7 +147,7 @@ function renderFold(){
  q('paperProfile').hidden=!papers
  q('linkDiagnostics').hidden=papers
  q('foldLabel').textContent=by===top?'Shortlist hits':by==='recall'?'Shortlist recall':by==='ap'?'Average precision':'Pairwise ranking'
- q('top').textContent='Top '+k
+ q('shortlistHeader').textContent='Top '+k
  q('recallHead').textContent='Recall@'+k+' (%)'
  q('foldWeights').innerHTML=study.selected.map((pct,i)=>
   '<li'+(!avg&&i===+f?' aria-current="true"':'')+'><span class="smallcap">Fold '+(i+1)+'</span>'+
@@ -152,6 +168,15 @@ function showStudy(){
  q('studyQuestion').textContent=primary?'Can the model pick out a hidden partner when the alternatives have similar numbers of known links?':
   choice==='papers'?'How many links can a network-wide shortlist recover when we withhold whole papers?':'How many links can a shortlist recover when we hide individual interactions at random?'
  if(!primary)renderFold()
+}
+for(const id of ['benchmark-papers','benchmark-links']){
+ q(id).onclick=event=>{
+  event.preventDefault()
+  q('split').value=id.slice(10)
+  showStudy()
+  window.history?.replaceState(null,'','#'+id)
+  q('split').scrollIntoView?.({block:'center'})
+ }
 }
 q('split').onchange=()=>{
  showStudy()
@@ -205,7 +230,11 @@ function page(p){
  q('pairRows').innerHTML=found.slice(st,st+12).map((r,i)=>'<tr><td><button class="jump" onclick="openPair('+(st+i)+')">'+r[0]+' – '+r[1]+'</button></td>'+cols.map(m=>'<td class="'+(m==='Mobile'?'accent':'')+'">'+num(r[index(m)])+'</td>').join('')+'</tr>').join('')
  q('paging').innerHTML=(found.length?num(st+1)+'–'+num(Math.min(st+12,found.length))+' of '+num(found.length):'No matching pairs')+' <button onclick="page(pg-1)" '+(p?'':'disabled')+'>Previous</button><button onclick="page(pg+1)" '+(st+12>=found.length?'disabled':'')+'>Next</button>'
 }
-function openPair(i){request=['2026',...found[i].slice(0,2)];location.hash='explorer'}
+function openPair(i){
+ request=['2026',...found[i].slice(0,2)]
+ if(location.hash==='#explorer')route()
+ else location.hash='#explorer'
+}
 q('save').onclick=()=>download('candidate-ranks-2026.csv',[['protein_a','protein_b',...data.models.map(m=>names[m])],...found])
 q('find').oninput=search;q('sort').onchange=search
 __PREVIEW__

@@ -3,7 +3,7 @@
 
 Use BioGRID 5.0.264 and the January 23, 2026 GO release. Requires Python 3.9+,
 NumPy, SciPy and a C++17 compiler on macOS or Linux. A full run writes to
-build/species, results/species and docs/species.html. Use --check-inputs
+build/species and results/species. Run python3 run.py site with Python 3.11+ to update docs/index.html. Use --check-inputs
 to verify downloads without rebuilding the report.
 """
 

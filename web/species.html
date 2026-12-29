@@ -1,254 +1,181 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hidden partners in three species · Ontology-Guided Spring Layout</title>
-<meta name="description" content="Compare protein interaction rankings across yeast, human and E. coli networks. Publication holdouts with equal weight per paper.">
+<!-- species:start -->
 <style>
-:root{--ink:#112f36;--muted:#506a70;--sea:#00695e;--line:#d4dfdc;--ice:#e1f5ee;--paper:#f7f9f5;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
-*{box-sizing:border-box}
-html{scroll-padding-top:12px}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
-h1,h2,h3,p,figure{margin:0}
-h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.042em;line-height:1.05}
-h1{font-size:clamp(39px,4.25vw,59px);margin:9px 0 14px}
-h2{font-size:clamp(29px,3vw,39px)}
-h3{font-size:17px}
-p,li{color:var(--muted)}
-p strong,li strong{color:var(--ink)}
-a{color:var(--sea);text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-button,select,summary{cursor:pointer;font:inherit}
-button,select{background:white;border:1px solid #bfcecb;border-radius:7px;padding:9px 13px;color:var(--ink);font-size:14px}
-button:hover,select:hover{border-color:var(--sea)}
-select:disabled{opacity:.65;cursor:default}
-:focus-visible{outline:3px solid #dc8525;outline-offset:2px}
-.wrap{width:min(1180px,91%);margin:auto}
-header{background:#102e35;color:white}
-.bar,.brand,nav,.tools,.section-head,.foot{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.bar{padding:18px 0}
-.brand{gap:10px;font-size:17px;font-weight:620;letter-spacing:-.02em}
-nav a{color:#d0e1e1;text-decoration:none;font-size:14px}
-nav a:hover{color:#97f1d3;text-decoration:underline}
-.intro{padding:42px 0 23px}
-.intro p{font-size:17px;max-width:85ch}
-.tag,label span,.species-name,.tiny{display:block;font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--sea)}
-.surface{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.overview article{padding:17px 23px 19px}
-.overview article+article{border-left:1px solid var(--line)}
-.overview article:last-child{background:#fbf6ed}
-.overview article:last-child .species-name{color:#904d10}
-.overview strong{font:500 clamp(35px,3.25vw,46px)/1.2 Georgia,serif;letter-spacing:-.045em}
-.overview span+div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
-.overview p,.overview small,.explain,.legend,details p,details li,footer{font-size:14px}
-.overview small,.muted{color:var(--muted)}
-.warning{border-left:3px solid #c8823d;padding:2px 0 2px 12px;margin:14px 0 0;font-size:14px}
-.section-head{margin:35px 0 17px}
-.tools{justify-content:flex-start;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:14px}
-.tools span{margin-bottom:5px}
-.tools select{min-width:155px}
-.tools label:first-child select{color:var(--sea);font-weight:620;background:var(--ice);border-color:#95c8ba}
-.tools button{margin-left:auto;color:white;background:var(--sea);border-color:var(--sea)}
-.tools button:hover{background:#084c46}
-.explain,.legend{padding:14px 20px;background:#f1f6f4}
-.explain{border-bottom:1px solid var(--line)}
-.legend{border-top:1px solid var(--line);font-size:13px}
-.scroll{max-width:100%;overflow:auto;padding:5px 18px}
-table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-space:nowrap}
-th,td{padding:11px 10px;border-bottom:1px solid #e0e8e6}
-th{font:600 11px/1.35 var(--mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
-tr:last-child td{border-bottom:0}
-td:first-child,th:first-child{text-align:left}
-td:first-child{font-weight:600}
-#board{min-width:810px}
-#board th:nth-child(2),#board td:nth-child(2){text-align:center;width:5em}
-#board th:nth-child(n+3){width:24%}
-#board td:nth-child(2){color:var(--muted);font:500 12px var(--mono)}
-#board a{font-weight:560;color:inherit;text-decoration-color:#b5c9c6}
-#board a:hover{color:var(--sea);text-decoration-color:currentColor}
-#board .ours{background:var(--ice);color:var(--sea)}
-#board .ours a{font-weight:700}
-#board tfoot{border-top:2px solid #c5d4d1;background:#f6f8f5;color:var(--muted)}
-.mobile-year{display:none}
-.order{padding:5px 0;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
-.order:hover,[aria-sort] .order{color:var(--sea)}
-.order::after{content:' ↕';font-size:13px}
-[aria-sort=descending] .order::after{content:' ↓'}
-[aria-sort=ascending] .order::after{content:' ↑'}
-.score{display:grid;grid-template-columns:minmax(72px,1fr) auto;gap:10px;align-items:center}
-.score strong{font-size:16px;font-weight:650}
-.score small{display:block;color:var(--muted);font-size:11px;line-height:1.2}
-.mark{position:relative;height:16px;color:#557b93;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
-.mark::after{content:'';position:absolute;left:var(--ref);height:30px;top:-7px;border-left:1px dashed #b27027}
-.mark i,.mark b{position:absolute;top:50%;border-radius:8px;background:currentColor}
-.mark b{height:4px;transform:translateY(-50%)}
-.mark i{width:9px;height:9px;transform:translate(-50%,-50%);z-index:1;box-shadow:0 0 0 1px white}
-.ours .mark{color:var(--sea)}
-.findings{margin-top:18px;padding:19px 22px 0;background:#f2f7f4}
-.findings h2{font-size:28px;margin:6px 0 17px}
-.findings .steps article{border-color:#63a797}
-.findings .steps article:last-child{border-color:#c8823d}
-#scope,#methods{margin-top:36px}
-#scope h2,#methods h2{margin:8px 0 16px}
-#scope .scroll table{min-width:620px}
-#scope .scroll td:first-child{font-weight:520}
-#scope .row-head td{color:var(--sea);background:#f3f7f5;font-size:13px;font-weight:650}
-#scope td{padding-block:8px}
-details{margin-top:13px;padding:15px 21px}
-summary{font-weight:620;color:var(--sea)}
-details p{max-width:98ch;margin:12px 0 6px}
-details p+p{margin-top:8px}
-details .scroll{padding:6px 0}
-details table{min-width:550px}
-details li{margin-bottom:9px;max-width:100ch}
-details ul{padding-left:20px;margin-bottom:4px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-bottom:21px}
-.steps article{border-left:3px solid #99c7bb;padding:2px 0 2px 14px}
-.steps p{font-size:14px;margin-top:5px}
-.foot{margin-top:40px;padding:19px 0 34px;border-top:1px solid var(--line);flex-wrap:wrap;color:var(--muted)}
-@media(max-width:950px){
- .wrap{width:94%}.overview article{padding:14px}.overview span+div{gap:1px 9px}
- .scroll{padding-inline:7px}td,th{padding:9px 7px}.steps{gap:14px}
- .tools{gap:10px}.tools select,.tools button{padding:8px}
+#sp-comparison{--sp-ink:#102f35;--sp-ink2:#486168;--sp-accent:#006d61;--sp-line:#d7dfdb;--sp-tint:#e1f4ec;--sp-mono:ui-monospace,'SFMono-Regular',Consolas,monospace;color:var(--sp-ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;min-width:0;margin:22px 0 8px}
+#sp-comparison *{box-sizing:border-box}
+#sp-comparison :focus-visible{outline:3px solid #be572c;outline-offset:2px}
+#sp-comparison p,#sp-comparison li{margin:0;color:var(--sp-ink2);font:inherit}
+#sp-comparison strong{color:var(--sp-ink)}
+#sp-comparison a{color:var(--sp-accent);text-underline-offset:3px}
+#sp-comparison button,#sp-comparison select{font:inherit;font-size:14px;line-height:1.4;color:var(--sp-ink);cursor:pointer;padding:9px 12px;min-width:0;max-width:100%;background:white;border:1px solid #bfcecb;border-radius:7px}
+#sp-comparison button:hover,#sp-comparison select:hover{border-color:var(--sp-accent)}
+#sp-comparison select:disabled{opacity:.65;cursor:default}
+#sp-comparison .sp-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 13px}
+#sp-comparison .sp-tools label{min-width:0}
+#sp-comparison .sp-tools span{display:block;font:600 11px/1.5 var(--sp-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sp-ink2);margin-bottom:5px}
+#sp-comparison .sp-tools select{min-width:132px;height:40px}
+#sp-comparison #sp-metric{font-weight:620;color:var(--sp-accent);background:#eef8f4;border-color:#adcec3}
+#sp-comparison #sp-export{margin-left:auto;background:var(--sp-accent);border-color:var(--sp-accent);color:white;font-weight:560;min-height:40px}
+#sp-comparison #sp-export:hover{background:#084c46}
+#sp-comparison .sp-panel{background:white;border:1px solid var(--sp-line);border-radius:12px;overflow:hidden}
+#sp-comparison #sp-description,#sp-comparison #sp-legend{padding:13px 18px;background:#f3f7f5;max-width:none;font-size:14px;border-bottom:1px solid var(--sp-line)}
+#sp-comparison #sp-legend{border:0;border-top:1px solid var(--sp-line);font-size:13px}
+#sp-comparison .sp-scroll{max-width:100%;overflow:auto;padding:4px 12px}
+#sp-comparison table{border-collapse:collapse;text-align:right;width:100%;font-size:14px;white-space:nowrap;line-height:1.35}
+#sp-comparison th,#sp-comparison td{display:table-cell;padding:10px;border:0;border-bottom:1px solid #e0e8e6;text-align:right;vertical-align:middle}
+#sp-comparison th{font:600 11px/1.35 var(--sp-mono);letter-spacing:.05em;color:var(--sp-ink2);text-transform:uppercase}
+#sp-comparison tr:last-child td{border-bottom:0}
+#sp-comparison td:first-child,#sp-comparison th:first-child{text-align:left}
+#sp-comparison td:first-child{font-weight:560}
+#sp-board th:nth-child(2),#sp-board td:nth-child(2){text-align:center;width:5em}
+#sp-board th:nth-child(n+3){width:24%}
+#sp-board td:nth-child(2){color:var(--sp-ink2);font:500 12px var(--sp-mono)}
+#sp-comparison #sp-board a{font-weight:560;color:inherit;text-decoration-color:#b5c9c6}
+#sp-comparison #sp-board a:hover{color:var(--sp-accent);text-decoration-color:currentColor}
+#sp-board .sp-ours{background:var(--sp-tint);color:var(--sp-accent)}
+#sp-comparison #sp-board .sp-ours a,#sp-comparison #sp-board .sp-ours strong{font-weight:700;color:var(--sp-accent)}
+#sp-board tfoot{border-top:2px solid #c5d4d1;background:#f8f8f5;color:var(--sp-ink2)}
+#sp-board .sp-mobile-year{display:none}
+#sp-comparison button.sp-order{padding:6px 0;border:0;background:none;font:inherit;text-transform:inherit;color:inherit;letter-spacing:inherit}
+#sp-comparison button.sp-order:hover,#sp-comparison [aria-sort] .sp-order{color:var(--sp-accent)}
+#sp-board .sp-order::after{content:' ↕';font-size:13px}
+#sp-board [aria-sort=descending] .sp-order::after{content:' ↓'}
+#sp-board [aria-sort=ascending] .sp-order::after{content:' ↑'}
+#sp-board .sp-score{display:grid;grid-template-columns:minmax(60px,1fr) auto;gap:10px;align-items:center}
+#sp-board .sp-score strong{font-size:16px;font-weight:620}
+#sp-board .sp-score small{display:block;color:var(--sp-ink2);font-size:11px;line-height:1.3}
+#sp-board .sp-mark{position:relative;height:16px;color:#597486;background:linear-gradient(var(--sp-line),var(--sp-line)) center/100% 1px no-repeat}
+#sp-board .sp-mark::after{content:'';position:absolute;left:var(--sp-ref);height:28px;top:-6px;border-left:1px dashed #be572c}
+#sp-board .sp-mark i,#sp-board .sp-mark b{position:absolute;top:50%;border-radius:8px;background:currentColor}
+#sp-board .sp-mark b{height:4px;transform:translateY(-50%)}
+#sp-board .sp-mark i{width:9px;height:9px;transform:translate(-50%,-50%);z-index:1;box-shadow:0 0 0 1px white}
+#sp-board .sp-ours .sp-mark{color:var(--sp-accent)}
+#sp-comparison details{margin-top:10px;padding:13px 18px;font-size:14px}
+#sp-comparison summary{cursor:pointer;font:600 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--sp-accent)}
+#sp-comparison details p,#sp-comparison details ul{max-width:100ch;color:var(--sp-ink2);margin:12px 0 5px}
+#sp-comparison details ul{padding-left:20px}
+#sp-comparison details li{margin-bottom:9px;scroll-margin-top:80px}
+#sp-comparison details li:target{background:var(--sp-tint);outline:4px solid var(--sp-tint)}
+#sp-comparison details .sp-scroll{padding:6px 0 0}
+#sp-comparison details table{min-width:580px}
+#sp-comparison details td{padding-block:7px}
+#sp-comparison details td:first-child{font-weight:500}
+#sp-comparison .sp-row-head td{color:var(--sp-accent);background:#f3f7f5;font-size:13px;font-weight:650}
+#sp-comparison #sp-warning{border-left:3px solid #be572c;padding:0 0 0 12px}
+@media(max-width:920px){
+ #sp-comparison .sp-scroll{padding-inline:5px}
+ #sp-comparison th,#sp-comparison td{padding:9px 6px}
+ #sp-comparison .sp-tools{gap:10px}
+ #sp-comparison .sp-tools select,#sp-comparison .sp-tools button{padding:8px}
+ #sp-board .sp-mark,#sp-comparison .sp-chart-key{display:none}
+ #sp-board .sp-score{display:block}
+ #sp-board th:nth-child(n+3){width:21%}
 }
-@media(max-width:740px){
- .wrap{width:92%}.bar{flex-direction:column;gap:9px;align-items:start;padding:12px 0}.brand{font-size:16px}nav{gap:21px}
- .intro{padding:23px 0 17px}.intro p{font-size:15px}.overview{grid-template-columns:1fr}
- .overview article{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
- .overview article+article{border-left:0;border-top:1px solid var(--line)}
- .overview span+div{margin-top:0;grid-column:2;grid-row:1/3;display:grid;gap:0;text-align:right}
- .overview strong{font-size:30px}.overview p,.overview small{font-size:12px}
- .section-head{margin:26px 0 15px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .tools label:first-child{grid-column:1/-1}.tools select,.tools button{width:100%;font-size:13px;min-width:0}
- .tools button{grid-column:1/-1}.scroll{padding:0}table{font-size:13px}th{font-size:10px}
- #board{min-width:520px}#board th:nth-child(n+3){width:22%}
- #board th:nth-child(2),#board td:nth-child(2){display:none}
- #board td:first-child,#board th:first-child{position:sticky;left:0;z-index:2;background:white;white-space:normal;min-width:145px;box-shadow:1px 0 var(--line)}
- #board .ours td:first-child{background:var(--ice)}
- .mobile-year{display:block;font:500 11px/1.35 var(--mono);color:var(--muted)}
- .mark,.chart-key{display:none}.score{display:block}.score strong{font-size:14px}
- .explain,.legend,details{padding:13px 14px}.steps{grid-template-columns:1fr}.foot{gap:7px}
+@media(max-width:760px){
+ #sp-comparison .sp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sp-comparison .sp-tools label:first-child,#sp-comparison #sp-export{grid-column:1/-1}
+ #sp-comparison .sp-tools select,#sp-comparison .sp-tools button{width:100%;font-size:13px;min-width:0}
+ #sp-comparison .sp-scroll{padding:0}
+ #sp-comparison table{font-size:13px}
+ #sp-comparison th{font-size:10px}
+ #sp-comparison #sp-board th:nth-child(2),#sp-comparison #sp-board td:nth-child(2){display:none}
+ #sp-comparison #sp-board td:first-child,#sp-comparison #sp-board th:first-child{position:sticky;left:0;z-index:2;background:white;white-space:normal;min-width:118px;box-shadow:1px 0 var(--sp-line)}
+ #sp-comparison #sp-board .sp-ours td:first-child{background:var(--sp-tint)}
+ #sp-board .sp-mobile-year{display:block;font:500 11px/1.35 var(--sp-mono);color:var(--sp-ink2);margin-top:2px}
+ #sp-board .sp-score strong{font-size:14px}
+ #sp-comparison #sp-description,#sp-comparison #sp-legend,#sp-comparison details{padding:12px 14px}
+}
+@media(max-width:500px){
+ #sp-comparison #sp-board td,#sp-comparison #sp-board th{padding:9px 5px}
+ #sp-comparison #sp-board td:first-child,#sp-comparison #sp-board th:first-child{min-width:96px;font-size:12px;padding-left:9px}
+ #sp-board .sp-score small{white-space:normal;font-size:10px}
+ #sp-board th:nth-child(n+3){width:23%}
 }
 @media print{
- body{background:white;color:black}
- nav,.tools,.foot a{display:none}
- .wrap{width:100%}.surface,.scroll{overflow:visible}.bar{color:black}
- #board{min-width:0}td,th{padding:6px}.mark{display:none}.score{display:block}
- tr,article{break-inside:avoid}
+ #sp-comparison .sp-tools,#sp-board .sp-mark,#sp-comparison .sp-chart-key{display:none}
+ #sp-comparison .sp-scroll,#sp-comparison .sp-panel{overflow:visible}
+ #sp-board .sp-score{display:block}
+ #sp-comparison td,#sp-comparison th{padding:6px}
+ #sp-comparison tr{break-inside:avoid}
 }
 </style>
-</head>
-<body id="top">
-<header><div class="wrap bar">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#85ebcd" stroke-width="1.4" aria-hidden="true"><ellipse cx="20" cy="10" rx="12" ry="4"/><ellipse cx="20" cy="20" rx="17" ry="5.5"/><ellipse cx="20" cy="30" rx="9" ry="3"/><path d="M10 12L31 24 15 32" opacity=".7"/><g fill="#ffdc93" stroke="#15343b"><circle cx="10" cy="12" r="3.1"/><circle cx="31" cy="24" r="3.1"/><circle cx="15" cy="32" r="3.1"/></g></svg>Ontology-Guided Spring Layout</div>
-<nav aria-label="Sections"><a href="#compare">Comparison</a><a href="#scope">Coverage</a><a href="#methods">Methods</a></nav>
-</div></header>
-<main class="wrap">
-<section class="intro"><span class="tag">2006 thesis &nbsp; / &nbsp; 2026 reconstruction</span>
-<h1>Can a spring layout find a hidden partner?</h1>
-<p>We withheld entire papers from three protein networks. For a given protein, can its reported partner outrank an unreported alternative with a similar number of known interactions? Each paper counts equally.</p>
-</section>
-<section aria-label="Our matched scores over three trials">
-<div class="section-head" style="margin:0 0 8px"><span class="tag">Our layout · Matched win rate · Three trials</span></div>
-<div id="overview" class="overview surface"></div>
-<p class="warning" id="warning"></p>
-</section>
-<section id="compare">
-<div class="section-head"><h2>Compare methods</h2></div>
-<div class="tools">
-<label><span>Measure</span><select id="metric" aria-controls="board description">
+<div id="sp-comparison">
+<div class="sp-tools">
+<label><span>Measure</span><select id="sp-metric" aria-controls="sp-board sp-description">
 <option value="matched">Matched win rate</option>
 <option value="all_partners">Unmatched win rate</option>
 <option value="top5">Top 5 of 100</option>
 <option value="warm">Matched · Both proteins seen</option>
 <option value="gap">Ours minus each method</option>
 </select></label>
-<label><span>Trial</span><select id="trial" aria-controls="board description"><option value="avg">Three-trial mean</option><option value="0">1 · 1402026</option><option value="1">2 · 1402027</option><option value="2">3 · 1402028</option></select></label>
-<label><span>Order by</span><select id="sort" aria-controls="board"><option value="yeast">Yeast</option><option value="human">Human</option><option value="ecoli">E. coli</option></select></label>
-<button id="export" type="button">Export all scores ↓</button>
+<label><span>Trial</span><select id="sp-trial" aria-controls="sp-board sp-description"><option value="avg">Three-trial mean</option><option value="0">1 · 1402026</option><option value="1">2 · 1402027</option><option value="2">3 · 1402028</option></select></label>
+<label><span>Order by</span><select id="sp-sort" aria-controls="sp-board"><option value="yeast">Yeast</option><option value="human">Human</option><option value="ecoli">E. coli</option></select></label>
+<button id="sp-export" type="button">Download scores ↓</button>
 </div>
-<div class="surface">
-<p class="explain" id="description" aria-live="polite"></p>
-<div class="scroll" tabindex="0" role="region" aria-label="Scrollable method comparison">
-<table id="board" aria-describedby="description legend">
-<thead><tr><th>Method</th><th>Year</th>
-<th id="th-yeast"><button type="button" class="order" id="order-yeast">Yeast</button></th>
-<th id="th-human"><button type="button" class="order" id="order-human">Human</button></th>
-<th id="th-ecoli"><button type="button" class="order" id="order-ecoli">E. coli</button></th>
+<div class="sp-panel">
+<p id="sp-description" aria-live="polite"></p>
+<div class="sp-scroll" tabindex="0" role="region" aria-label="Model scores across three species">
+<table id="sp-board" aria-label="Comparison of eleven methods and a degree control" aria-describedby="sp-description sp-legend">
+<thead><tr><th scope="col">Method</th><th scope="col">Year</th>
+<th scope="col" id="sp-th-yeast"><button type="button" class="sp-order" id="sp-order-yeast">Yeast</button></th>
+<th scope="col" id="sp-th-human"><button type="button" class="sp-order" id="sp-order-human">Human</button></th>
+<th scope="col" id="sp-th-ecoli"><button type="button" class="sp-order" id="sp-order-ecoli">E. coli</button></th>
 </tr></thead>
-<tbody id="scores"></tbody><tfoot id="degree"></tfoot>
+<tbody id="sp-scores"></tbody><tfoot id="sp-degree"></tfoot>
 </table></div>
-<p class="legend" id="legend"></p>
+<p id="sp-legend"></p>
 </div>
-</section>
-<section class="findings surface" aria-labelledby="takeaways">
-<span class="tag">Results across all three trials</span>
-<h2 id="takeaways">What changed when we added Gene Ontology?</h2>
-<div class="steps">
-<article><h3>Gains over PPI springs</h3><p id="gains"></p></article>
-<article><h3>Human rankings depend on the task</h3><p id="tasks"></p></article>
-<article><h3>How much GO weight?</h3><p id="limit"></p></article>
-</div>
-</section>
-<section id="scope">
-<span class="tag">Study coverage</span>
-<h2>From full networks to sampled targets</h2>
-<div class="surface">
-<div class="scroll" tabindex="0" role="region" aria-label="Coverage by species">
+<details class="sp-panel"><summary>Which proteins and papers were included?</summary>
+<div class="sp-scroll" tabindex="0" role="region" aria-label="Coverage by species">
 <table><thead><tr><th>Network or sample</th><th>Yeast S288c</th><th>Human</th><th>E. coli K-12 MG1655</th></tr></thead>
-<tbody id="counts"></tbody></table></div>
-<p class="legend">The network includes every BioGRID gene record with at least one qualifying physical association. Each test paper contributes up to six randomly selected links reported by that paper alone. We kept the same targets across trials. Every sampled link had an eligible match in at least one direction across all three trials.</p>
-</div>
-<details class="surface"><summary>Selected Gene Ontology weights in all 45 test folds</summary>
+<tbody id="sp-counts"></tbody></table></div>
+<p>Each network includes every BioGRID gene record with a qualifying physical association in that taxon. Each test paper contributes up to six randomly selected links reported by that paper alone. We kept the same targets across trials. Every sampled link had an eligible match in at least one direction across all three trials.</p>
+<p id="sp-warning"></p>
+</details>
+<details class="sp-panel"><summary>Selected Gene Ontology weights in all 45 test folds</summary>
 <p>We chose a weight for each test fold using only its training papers. A weight of 10% scales the annotation spring coefficient from 0.067 to 0.0067. The PPI coefficient stays at 0.09. Zero uses PPI springs alone.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Selected GO weight in percent">
+<div class="sp-scroll" tabindex="0" role="region" aria-label="Selected GO weight in percent">
 <table><thead><tr><th>Species</th><th>Trial seed</th><th>Fold 1</th><th>Fold 2</th><th>Fold 3</th><th>Fold 4</th><th>Fold 5</th></tr></thead>
-<tbody id="weights"></tbody></table></div></details>
-</section>
-<section id="methods">
-<span class="tag">Evaluation protocol</span>
-<h2>What each score measures</h2>
-<div class="steps">
-<article><h3>1. Hold out papers</h3><p>For each of three trials we shuffled PubMed IDs into five folds. Each test held out one fold’s papers and removed the Gene Ontology (GO) evidence citing them. Independent reports could still support a training link or annotation.</p></article>
-<article><h3>2. Fix one protein</h3><p>Each pair gives two questions, one from each end. We compared the hidden partner with up to 32 unreported alternatives from the same training degree band, sampled without replacement. The bands are 0, 1, 2–3, 4–7, 8–15 and so on.</p></article>
-<article><h3>3. Give papers equal weight</h3><p>We averaged directions within each link, links within each paper, then papers and trials equally. Matched scores include only directions with a match in all three trials. Ties receive fractional credit.</p></article>
-</div>
-<details class="surface" open><summary>Sampling, uncertainty and limits</summary>
-<p>Matched comparisons use a fresh sample of alternatives for each trial. The same alternatives apply to all methods within that trial. Pairwise ties earn half a win and ties across the top-five cutoff receive proportional credit.</p>
-<p>Unmatched win rate and Top 5 use the same 99 sampled unreported partners for each direction in every trial. Each ranking contains just one hidden target and those 99 alternatives. No score here ranks a target against every possible pair.</p>
-<p>We resampled papers with replacement 10,000 times after averaging trials. Each draw used the same papers for all methods within a species. The 95% bootstrap intervals describe variation across the observed papers. They omit uncertainty from refitting. Use the paired differences to assess how far two estimates are apart.</p>
+<tbody id="sp-weights"></tbody></table></div></details>
+<details class="sp-panel"><summary>How the papers and candidates were split</summary>
+
+<p><strong>1. Hold out papers.</strong> For each of three trials we shuffled PubMed IDs into five folds. Each test held out one fold’s papers and removed the Gene Ontology (GO) evidence citing them. Independent reports could still support a training link or annotation.</p>
+<p><strong>2. Fix one protein.</strong> Each pair gives two questions, one from each end. We compared the hidden partner with up to 32 unreported alternatives from the same training degree band, sampled without replacement. The bands are 0, 1, 2–3, 4–7, 8–15 and so on.</p>
+<p><strong>3. Give papers equal weight.</strong> We averaged directions within each link, links within each paper, then papers and trials equally. Matched scores include only directions with a match in all three trials. Ties receive fractional credit.</p>
+
+</details>
+<details class="sp-panel"><summary>Sampling, uncertainty and limits</summary>
+<p>Matched comparisons use a fresh sample of alternatives for each trial. All methods see the same alternatives within each trial. Pairwise ties earn half a win and ties across the top-five cutoff receive proportional credit.</p>
+<p>Unmatched win rate and Top 5 use the same 99 sampled unreported partners for each direction in every trial. Each ranking contains just one hidden target and those 99 alternatives. We rank within these sampled sets.</p>
+<p>We resampled papers with replacement 10,000 times after averaging trials. Each draw used the same papers for all methods within a species. The 95% bootstrap intervals describe variation across the observed papers. They omit uncertainty from refitting. The gap view uses the same resampled papers to calculate the difference between our layout and each comparator.</p>
 <p>This retrospective test measures recovery of reported associations. Some unreported alternatives may interact, some reported associations may be indirect and dependencies between papers can persist. The networks have different coverage and publication histories. Compare methods within a species.</p>
 </details>
-<details class="surface"><summary>Weight selection and implementation</summary>
+<details id="sp-definitions" class="sp-panel"><summary>Model settings and control definitions</summary>
 <p>Within each outer training set we used four inner folds to choose the GO weight by matched win rate with equal paper weights. We also removed the validation papers and their GO evidence when fitting each inner model. The candidate percentages were 0, 1, 2.5, 5, 10, 25, 50 and 100. The outer test papers played no role in choosing the weight.</p>
-<p>Our layout constrains GO terms to orbits at fixed heights. Protein–protein interaction (PPI) springs and annotation springs move the proteins. We combined three initial layouts of 100 steps each. Each step samples 24 repulsion partners per vertex within its own group and rescales their contributions. All training springs participate. This approximation can alter rankings.</p>
-<p>These local implementations adapt the methods to larger graphs. GAE, GAE + GO and NCN use 16 channels, 64 updates and one initialization per training graph. The structural logistic model averages ten fits with up to 20,000 positive and 20,000 unreported pairs per fit. These budgets limit comparisons with published results. The years identify references. The 2006 row links to the related 2007 SPIE paper. An asterisk marks a control defined for this comparison.</p>
+<p>Our layout constrains GO terms to orbits at fixed heights. Protein–protein interaction (PPI) springs and annotation springs move the proteins. We averaged distances from three layouts, each run for 100 steps and scaled by its final protein diameter. Each step samples 24 repulsion partners per vertex within its own group and rescales their contributions. All training springs participate. This approximation can alter rankings.</p>
+<p>These local implementations adapt the methods to larger graphs. GAE, GAE + GO and NCN use 16 channels, 64 updates and one initialization per training graph. The structural logistic model averages ten fits with up to 20,000 positive and 20,000 unreported pairs per fit. The results apply to these settings. Each year identifies the linked reference. The 2006 row links to the related 2007 SPIE paper. An asterisk marks a control defined for this comparison.</p>
 <ul>
-<li id="NoIPI"><strong>Spring layout without IPI.</strong> We remove annotations supported only by physical interaction evidence and use 100% GO strength. <a href="https://www.geneontology.org/docs/guide-go-evidence-codes/">Evidence codes ↗</a></li>
-<li id="Ontology"><strong>GO springs.</strong> We remove PPI springs and retain annotation springs at 100%.</li>
-<li id="JaccardGO"><strong>GO overlap.</strong> The score is the size of the intersection of direct GO annotations divided by the size of their union.</li>
+<li id="sp-NoIPI"><strong>Spring layout without IPI.</strong> We remove annotations supported only by physical interaction evidence and use 100% GO strength. <a href="https://www.geneontology.org/docs/guide-go-evidence-codes/">Evidence codes ↗</a></li>
+<li id="sp-Ontology"><strong>GO springs.</strong> We remove PPI springs and retain annotation springs at 100%.</li>
+<li id="sp-JaccardGO"><strong>GO overlap.</strong> Divide the number of shared direct GO terms by the number of distinct terms across the pair.</li>
 <li><strong>Degree control.</strong> Multiply the numbers of training partners of the two proteins. This measures how much connectivity alone can explain.</li>
 </ul></details>
-<details class="surface"><summary>Data and sources</summary>
-<p><a href="https://downloads.thebiogrid.org/BioGRID/Release-Archive/">BioGRID 5.0.264 ↗</a> provided physical associations within each taxon through 2026. We removed self-links, RNA assays and co-localization. We retained one record per unordered pair and PubMed ID.</p>
+<details class="sp-panel"><summary>Data and sources</summary>
+<p><a href="https://downloads.thebiogrid.org/BioGRID/Release-Archive/">BioGRID 5.0.264 ↗</a> provided physical associations within each taxon. We removed self-links, RNA assays and co-localization. We retained one record per unordered pair and PubMed ID.</p>
 <p>The <a href="https://release.geneontology.org/2026-01-23/annotations/index.html">Gene Ontology release of 23 January 2026 ↗</a> supplied the hierarchy and annotations from SGD, GOA Human and EcoCyc. We matched annotations to a unique gene record by name or identifier, excluded NOT qualifiers and ND evidence, and followed <i>is_a</i> and <i>part_of</i> relations. Data adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p>Seongyoon Cho’s 2006 master’s thesis, <cite>A Visualization Method for Ontology Based Verification of Relation Network</cite>, describes the original spring layout. The implementation and evaluations here are a reconstruction. <a href="https://doi.org/10.1117/12.704782">Cho &amp; Park, SPIE 2007 ↗</a></p>
 </details>
-</section>
-</main>
-<footer class="wrap foot"><span>Seongyoon Cho &nbsp; · &nbsp; Ontology-Guided Spring Layout</span><span id="homeLink"></span><a href="#top">Back to top ↑</a></footer>
-<script>
+</div>
+<script id="species-js">
+;(()=>{
 const report=__REPORT__
 const species={yeast:'Yeast',human:'Human',ecoli:'E. coli'}
 const panels=Object.keys(species)
 const methods={
  Mobile:['Spring layout (ours)',2006,'https://doi.org/10.1117/12.704782'],
  PPI:['PPI springs',1984,'https://www.cs.ubc.ca/~will/536E/papers/Eades1984.pdf'],
- NoIPI:['Spring layout without IPI','2026*','#NoIPI'],
- Ontology:['GO springs','2026*','#Ontology'],
- JaccardGO:['GO overlap','2026*','#JaccardGO'],
+ NoIPI:['Spring layout without IPI','2026*','#sp-NoIPI'],
+ Ontology:['GO springs','2026*','#sp-Ontology'],
+ JaccardGO:['GO overlap','2026*','#sp-JaccardGO'],
  GAE:['GAE',2016,'https://arxiv.org/pdf/1611.07308'],
  GAE_GO:['GAE + GO',2016,'https://arxiv.org/pdf/1611.07308'],
  L3N:['L3N′',2023,'https://pmc.ncbi.nlm.nih.gov/articles/PMC9945744/'],
@@ -257,33 +184,15 @@ const methods={
  LR:['Structural LR',2026,'https://www.frontiersin.org/journals/bioinformatics/articles/10.3389/fbinf.2026.1966469/full'],
  Degree:['Degree control','','']
 }
-const ids=Object.keys(methods), q=id=>document.getElementById(id)
+const ids=Object.keys(methods), q=id=>document.getElementById('sp-'+id)
 const count=n=>n.toLocaleString('en-US')
 const pct=v=>(v*100).toFixed(1)+'%'
 const points=v=>v>0.0005?'+'+(100*v).toFixed(1):Math.abs(v)<.0005?'0.0':(100*v).toFixed(1)
-if(['http:','https:'].includes(globalThis.location?.protocol)){
- q('homeLink').innerHTML='<a href="index.html">← Return to the 140-protein study</a>'
-}
-function interpret(){
- const h=report.human.models,e=report.ecoli.models.PPI
- const gains=panels.map(s=>points(report[s].models.PPI.gap))
- q('gains').textContent='Adding GO changed our matched win rate by '+gains[0]+' percentage points in yeast, '+gains[1]+' in humans and '+gains[2]+' in E. coli. The E. coli estimate has a wide 95% interval of '+points(e.glow)+' to '+points(e.ghigh)+' points.'
- q('tasks').textContent='GO springs alone led on matched win rate at '+pct(h.Ontology.matched)+', versus '+pct(h.Mobile.matched)+' for our combined layout. Against 99 unmatched alternatives, NCN reached the top five '+pct(h.NCN.top5)+' of the time and GO springs '+pct(h.Ontology.top5)+'.'
- const weights=panels.flatMap(s=>report[s].weights.flat())
- const upper=weights.filter(w=>w===100).length
- const humanWeights=report.human.weights.flat()
- const humanUpper=humanWeights.filter(w=>w===100).length
- q('limit').textContent='Validation selected 100% in '+upper+' of '+weights.length+' folds, including '+humanUpper+' of '+humanWeights.length+' human folds. This was the highest of eight settings from 0% to 100%. Whether a stronger GO spring would help remains open.'
-}
 function summarize(){
- q('overview').innerHTML=panels.map(s=>{
-  const d=report[s],v=d.models.Mobile
-  return '<article><span class="species-name">'+species[s]+'</span><div><strong>'+pct(v.matched)+'</strong><small>95% interval '+pct(v.low)+'–'+pct(v.high)+'</small></div><p>'+count(d.n)+' nodes · '+count(d.matched_papers)+' matched papers</p></article>'
- }).join('')
  const e=report.ecoli
  q('warning').innerHTML='<strong>Read E. coli with caution.</strong> Only '+count(e.test_papers)+' papers contributed eligible targets. One paper supplied '+pct(e.max_single/e.single)+' of the links reported by just one paper before sampling.'
  if(Number.isInteger(e.warm_pairs)){
-  q('warning').innerHTML+=' In just '+count(e.warm_pairs)+' of '+count(e.sample)+' sampled pairs, both proteins retained at least one known interaction in the training graph in all three trials.'
+  q('warning').innerHTML+=' In only '+count(e.warm_pairs)+' of '+count(e.sample)+' sampled pairs, both proteins retained at least one known interaction in the training graph in all three trials.'
  }
  const groups=[
   ['Full network',[['Interacting nodes','n'],['Distinct PPI links','ppi'],['Source papers','papers'],['Nodes with GO annotations','mapped'],['Direct annotations','go'],['GO terms including ancestors','terms']]],
@@ -292,7 +201,7 @@ function summarize(){
   ['Both proteins seen in all three training graphs',[["Papers represented",'warm_papers'],['Pairs with another link at both ends','warm_pairs']]]
  ]
  q('counts').innerHTML=groups.map(([title,rows])=>
-  '<tr class="row-head"><td colspan="4">'+title+'</td></tr>'+
+  '<tr class="sp-row-head"><td colspan="4">'+title+'</td></tr>'+
   rows.map(([label,k])=>'<tr><td>'+label+'</td>'+panels.map(s=>'<td>'+count(report[s][k])+'</td>').join('')+'</tr>').join('')
  ).join('')
  q('weights').innerHTML=panels.map(s=>report[s].weights.map((w,i)=>
@@ -303,17 +212,18 @@ let descending=true
 function render(){
  const metric=q('metric').value,matched=metric==='matched',gap=metric==='gap',sort=q('sort').value
  q('trial').disabled=!matched
+ q('trial').title=matched?'Select a trial':'Individual trials are available for the matched win rate.'
  if(!matched)q('trial').value='avg'
  const trial=q('trial').value,avg=trial==='avg',ci=gap||(matched&&avg)
  const metricInfo={
-  matched:'Win rate against up to 32 alternatives with a similar number of training partners. Chance is 50%.',
+  matched:'How often did a reported partner outrank a similar alternative? We matched up to 32 alternatives by their number of training links. Chance is 50%.',
   all_partners:'Win rate against 99 unreported partners sampled without degree matching. Chance is 50%.',
   top5:'How often the target ranks in the top five against 99 sampled alternatives. Chance is 5%.',
   warm:'Post-hoc matched win rate for pairs where both proteins had another training link in all three trials. Only six E. coli pairs qualify. Chance is 50%.',
-  gap:'Matched win rate of our layout minus each method’s rate, in percentage points. A positive gap favors our layout. An interval crossing zero leaves the direction uncertain.'
+  gap:'Our matched win rate minus each method’s rate, in percentage points. A positive gap favors our layout. An interval crossing zero leaves the direction uncertain.'
  }
- const context=avg?'Mean over three trials.':'Trial '+(+trial+1)+' of 3. Each trial holds out five groups of papers in turn.'
- q('description').textContent=metricInfo[metric]+' '+context+(matched?'':' Individual trials are available for matched win rate.')
+ const context=avg?'Mean over three trials.':'Trial '+(+trial+1)+' of 3. We held out five groups of papers in turn.'
+ q('description').textContent=metricInfo[metric]+' '+context
  const value=v=>avg?v[metric]:v.seeds[+trial]
  const sorted=ids.filter(m=>m!=='Degree').sort((a,b)=>{
   const models=report[sort].models
@@ -335,19 +245,23 @@ function render(){
   const x=value(v),lo=gap?v.glow:v.low,hi=gap?v.ghigh:v.high
   const dot='<i style="left:'+pct(project(x))+'"></i>'
   const band=ci?'<b style="left:'+pct(project(lo))+';width:'+pct(project(hi)-project(lo))+'"></b>':''
-  const range=ci?'<small>'+fmt(lo)+(gap?' to ':'–')+fmt(hi)+'</small>':''
-  return '<td><div class="score"><div class="mark" style="--ref:'+pct(ref)+'" aria-hidden="true">'+band+dot+'</div><div><strong>'+fmt(x)+'</strong>'+range+'</div></div></td>'
+  const range=ci?'<small>'+fmt(lo)+(gap?' to ':'–<wbr>')+fmt(hi)+'</small>':''
+  return '<td><div class="sp-score"><div class="sp-mark" style="--sp-ref:'+pct(ref)+'" aria-hidden="true">'+band+dot+'</div><div><strong>'+fmt(x)+'</strong>'+range+'</div></div></td>'
  }
  function row(id){
   const [name,year,url]=methods[id]
   const external=url.startsWith('https://')
   const link=url?'<a href="'+url+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+name+(external?' ↗':'')+'</a>':name
-  return '<tr data-method="'+id+'"'+(id==='Mobile'?' class="ours"':'')+'><td>'+link+'<span class="mobile-year">'+year+'</span></td><td>'+year+'</td>'+panels.map(s=>cell(report[s].models[id])).join('')+'</tr>'
+  return '<tr data-method="'+id+'"'+(id==='Mobile'?' class="sp-ours"':'')+'><td>'+link+'<span class="sp-mobile-year">'+year+'</span></td><td>'+year+'</td>'+panels.map(s=>cell(report[s].models[id])).join('')+'</tr>'
  }
  q('scores').innerHTML=sorted.map(row).join('')
+ // Resolve these links even in browsers that leave a fragment target inside a closed disclosure.
+ for (const a of q('scores').querySelectorAll('a[href^="#sp-"]')) {
+  a.onclick=()=>{q('definitions').open=true}
+ }
  q('degree').innerHTML=row('Degree')
- const axis=gap?'The dashed line marks zero on a scale from '+points(-maxGap)+' to '+points(maxGap)+' points.':'The dashed line marks chance on a 0–100% scale.'
- q('legend').innerHTML='<span class="chart-key">'+axis+' </span>'+(ci?'Ranges show 95% paper bootstrap intervals. ':'')+'Select a species heading to reverse the order or sort by that species. The degree control stays at the bottom. Asterisks mark study controls. CSV values are fractions.'
+ const axis=gap?'The dashed line marks zero on a scale from '+points(-maxGap)+' to '+points(maxGap)+' percentage points.':'The dashed line marks chance on a 0–100% scale.'
+ q('legend').innerHTML='<span class="sp-chart-key">'+axis+' </span>'+(ci?'Ranges show 95% paper bootstrap intervals. ':'')+'Click a species to sort. Click again to reverse. Select a method to read its paper or a control definition (*). CSV values are fractions.'
 }
 function summaryRows(){
  const fields=['matched','low','high','all_partners','top5','gap','glow','ghigh']
@@ -373,8 +287,7 @@ for(const s of panels)q('order-'+s).onclick=()=>{
 q('sort').onchange=()=>{descending=true;render()}
 q('trial').onchange=q('metric').onchange=render
 summarize()
-interpret()
 render()
+})()
 </script>
-</body>
-</html>
+<!-- species:end -->

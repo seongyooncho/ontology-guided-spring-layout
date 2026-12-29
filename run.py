@@ -204,6 +204,8 @@ def test(folder):
     print(
         "Verified the four-protein example against 960 recorded distances.", flush=True
     )
+    call(folder, "node", ROOT / "tests/species.cjs", folder / MAIN)
+    call(folder, "node", ROOT / "tests/orbit.cjs", folder / MAIN)
     for script in ("check.cjs", "archive-check.cjs"):
         call(folder, "node", script)
 

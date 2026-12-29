@@ -351,10 +351,6 @@ def summarize(s, data):
 
 
 def render(report):
-    js = json.dumps(report, allow_nan=False, separators=(",", ":"))
-    source = (ROOT / "web/species.html").read_text()
-    assert source.count("__REPORT__") == 1
-    (ROOT / "docs/species.html").write_text(source.replace("__REPORT__", js))
     (RESULTS / "report.json").write_text(
         json.dumps(report, allow_nan=False, indent=2) + "\n"
     )

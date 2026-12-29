@@ -1,6 +1,6 @@
 # Partner ranking across three BioGRID networks
 
-[Interactive results](../../docs/species.html) · [Summary CSV](../../results/species/summary.csv) · [Machine-readable report](../../results/species/report.json)
+[Interactive results](../../docs/index.html) · [Summary CSV](../../results/species/summary.csv) · [Machine-readable report](../../results/species/report.json)
 
 We asked whether a layout can rank a hidden partner above a different protein with a similar number of known interactions. We fitted each method separately for each species. The experiment uses all eligible gene records in each network, including those with zero links after a split. We sample evaluation tasks. A win rate of 50% corresponds to random ordering. This experiment tests recovery of existing reports under publication holdout. It cannot establish a probability of binding or forecast future discoveries.
 
@@ -14,11 +14,12 @@ These counts describe the filtered BioGRID release. They exclude proteins withou
 
 ## Replay from archived results
 
-Run from the repository root. The offline replay uses Python 3.9+ and NumPy. It verifies each training-only weight selection against the recorded validation means and recomputes the scores and paired intervals from per-paper tables. The second command checks the offline page, sorting, trials, links and CSV export using Node.js.
+Run from the repository root. Replaying species scores uses Python 3.9+ and NumPy. Rebuilding the integrated page also requires Python 3.11+ and Node.js 20+. It verifies each training-only weight selection against the recorded validation means and recomputes the scores and paired intervals from per-paper tables. The final command checks the offline page, sorting, trials, links and CSV export using Node.js.
 
 ```sh
 python3 experiments/species/score.py replay
-node tests/species.cjs docs/species.html
+python3 run.py site
+node tests/species.cjs docs/index.html
 ```
 
 Under [results/species](../../results/species), each species has four files.
@@ -31,7 +32,7 @@ The summary uses fractions throughout. `Mobile` is the internal ID for the ontol
 
 ## Refit from the original release files
 
-Use a little-endian macOS or Linux machine with a C++17 compiler, Python, NumPy and SciPy. The recorded run used Python 3.9.13, NumPy 1.24 and SciPy 1.9.1. Allow approximately 6 GB of working space in addition to the inputs. The full run writes to build/species, results/species and docs/species.html. Run in a separate checkout if you want to preserve the supplied results byte for byte. Operating system, compiler, floating-point arithmetic and RNG implementations can affect the refit.
+Use a little-endian macOS or Linux machine with a C++17 compiler, Python, NumPy and SciPy. The recorded run used Python 3.9.13, NumPy 1.24 and SciPy 1.9.1. Allow approximately 6 GB of working space in addition to the inputs. The full run writes to build/species and results/species. Run python3 run.py site with Python 3.11+ to update docs/index.html. Run in a separate checkout if you want to preserve the supplied results byte for byte. Operating system, compiler, floating-point arithmetic and RNG implementations can affect the refit.
 
 Obtain the organism TAB2 ZIP for **BioGRID 5.0.264** from the [release archive](https://downloads.thebiogrid.org/BioGRID/Release-Archive/). Obtain [go-basic.obo](https://release.geneontology.org/2026-01-23/ontology/go-basic.obo) and the [SGD](https://release.geneontology.org/2026-01-23/annotations/sgd.gaf.gz), [GOA Human](https://release.geneontology.org/2026-01-23/annotations/goa_human.gaf.gz) and [EcoCyc](https://release.geneontology.org/2026-01-23/annotations/ecocyc.gaf.gz) annotation files from the 23 January 2026 GO release. Keep the archives compressed. The runner checks SHA-256 hashes against [run.py](run.py) and [data/versions.csv](../../data/versions.csv). Add `--check-inputs` to verify files without fitting, or `--dry-run` to print commands.
 

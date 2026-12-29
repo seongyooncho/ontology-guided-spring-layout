@@ -9,6 +9,10 @@ From the repository root, with Python 3.11+, Node.js 20+, C++17 and a POSIX shel
 
 The first command runs both experiments. The second runs just the 17-protein control. Both stage supplied inputs from `data/` and shared code from `src/layout/` under `build/historical/`. Allow about 200 MB for intermediate files. The small tables in `reference/` come from the original reconstruction run with Apple Clang, Python 3.14 and Node 24. Different math libraries may affect close rankings.
 
+## Page comparison
+
+The data for section 3 of the site are in [reference/distances.json](reference/distances.json). The two thesis means come from pages 28–29. The `mean`, `rel` and `distinct` fields are the corresponding values from the reconstruction’s `results.json` under `dist`. To express the gap as a fraction, subtract the reported mean divided by the unreported mean from one. Keep the raw and per-layout calculations separate. The original scaling convention is uncertain.
+
 ## Four proteins per draw
 
 The generator draws two disjoint recorded interactions 4,000 times from the 2006 panel. Four cross-pairs per draw produce 16,000 observations per variant. The solver runs 600 updates per layout. Local uses the four proteins’ induced GO hierarchy, Component restricts protein repulsion to the two input edges, and LocalPPI omits the ontology. The Raw suffix means unscaled distance. The other scores divide by the largest protein distance in that layout.

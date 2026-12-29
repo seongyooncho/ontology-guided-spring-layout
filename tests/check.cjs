@@ -1,16 +1,25 @@
 const fs=require('fs'),vm=require('node:vm'),assert=require('node:assert/strict'),html=fs.readFileSync('Ontology-Guided-Spring-Layout.html','utf8')
-const code=html.split('<script>')[1].split('</script>')[0]
+const code=html.split('<script id="study-js">')[1].split('</script>')[0]
+const chapterIds=[...html.matchAll(/<section id="([^"]+)" class="chapter[^"]*"/g)].map(x=>x[1])
+assert.deepEqual(chapterIds,['overview','model','reproduction','results','comparison','reflection'])
+assert(!/role="tab|class="tabs"|href="species.html"/i.test(html))
+assert.equal((html.match(/<h1\b/g)||[]).length,1)
+for(const phrase of ['Astra','UIS','2006','0.131','0.320','0.254','0.508','59.0%','50.1%','9.7%','19,507 nodes','5,690 nodes','1,271 nodes','demo-weight','id="sp-comparison"'])assert(html.includes(phrase),phrase)
+const markup=html.replace(/<script[^>]*>[\s\S]*?<\/script>/g,'')
+const layoutIds=[...markup.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
+assert.equal(new Set(layoutIds).size,layoutIds.length,'Duplicate HTML IDs')
+for(const [,key] of markup.matchAll(/\shref="#([^"]+)"/g))assert(layoutIds.includes(key),'Missing #'+key)
 const vals={split:'balanced',foldNo:'avg',foldBy:'hits',cut:'100',sort:'Mobile',find:''}
 const nodes={},calls=[],exportsList=[]
 const ctx=new Proxy({},{get:(o,k)=>o[k]||(()=>{})})
-const document={body:{dataset:{}},getElementById:k=>nodes[k]??={value:vals[k]??'',contentWindow:{postMessage(m){calls.push(m)}},getContext:()=>ctx},querySelectorAll:()=>[],createElement(){return {click(){exportsList.push(this.download)}}}}
+const document={body:{dataset:{}},getElementById:k=>{assert(layoutIds.includes(k),'No HTML element #'+k);return nodes[k]??={value:vals[k]??'',contentWindow:{postMessage(m){calls.push(m)}},getContext:()=>ctx}},querySelectorAll:()=>[],createElement(){return {click(){exportsList.push(this.download)}}}}
 const location={hash:''},window={scrollTo(){},addEventListener(){},history:{replaceState(a,b,hash){location.hash=hash}}}
 try{
 new Function(code)
 eval(code+`
 assert(!/[가-힣]/.test(src+html))
 assert(!/Mobile GO|MobileGO|GO sensitivity|Temporal test/i.test(html))
-assert.equal(document.body.dataset.page,'overview')
+assert(!loaded)
 assert(html.includes('<option value="balanced" selected>Equal weight per paper</option>'))
 assert(html.includes('href="#benchmark-papers"'))
 location.hash='#benchmark';route()
@@ -54,7 +63,7 @@ const meanOfFolds=id=>cv.byfold[id].reduce((sum,row)=>sum+row.k100,0)/5
 const meanOurs=meanOfFolds('Mobile')
 assert.equal(q('meanHits').textContent,meanOurs.toFixed(1))
 assert.equal(q('ncnRatio').textContent,(100*meanOurs/meanOfFolds('NCN')).toFixed(1)+'%')
-assert(q('comparison').innerHTML.includes('<strong>'+meanOurs.toFixed(1)+'</strong>'))
+assert(q('panelComparison').innerHTML.includes('<strong>'+meanOurs.toFixed(1)+'</strong>'))
 assert.equal(cv.selected.length,5)
 assert.equal(currentStudy(),paperCV)
 assert.equal(paperCV.selected.length,5)
@@ -74,7 +83,7 @@ assert(html.includes('href="#benchmark-links"'))
 assert(q('paperProfile').hidden===false&&q('linkDiagnostics').hidden)
 location.hash='#benchmark-links';route()
 assert.equal(currentStudy(),cv)
-assert.equal(document.body.dataset.page,'benchmark')
+assert(q('benchmark').open)
 assert(q('paperProfile').hidden&&!q('linkDiagnostics').hidden)
 
 assert(html.includes('304</td>')&&html.includes('94.70%')&&html.includes('295 had a paper'))
@@ -123,18 +132,24 @@ console.log('Checked',sweep.length,'GO weights and training fractions')
 assert.equal(map.nodes.length,1491)
 assert.equal(map.edges.length,1051)
 preview.onkeydown({key:'ArrowLeft',preventDefault(){}})
-for(let t of tabs){
+for(let t of chapterIds){
  location.hash='#'+t;route()
- assert.equal(document.body.dataset.page,t)
- assert.equal(tabs.filter(i=>!q(i).hidden).length,1)
- if(t==='explorer')q('screen').onload()
+ for(const id of chapterIds)assert(!q(id).hidden)
 }
+assert(!loaded)
+location.hash='#explorer';route()
+assert(loaded&&q('explorer').open)
+q('screen').onload()
+q('explorer').open=false;q('explorer').ontoggle()
+assert.equal(calls.at(-1)[0],'stop')
+location.hash='#pairs';route()
+assert(q('pairs').open)
 for(let m of Object.keys(names)){
  q('sort').value=m;q('find').value='';search()
  assert.equal(found.length,8673)
  assert(!/undefined|NaN|Infinity/.test(q('pairRows').innerHTML+q('pairHead').innerHTML))
  page(Math.floor((found.length-1)/12));openPair(0)
- location.hash='#explorer';route();assert.equal(calls.at(-1)[1],found[0][0])
+ if(!calls.at(-1).includes(found[0][0]))route();assert.equal(calls.at(-1)[1],found[0][0]);location.hash='#pairs';route()
  q('find').value=data.ids[found[0][0]];search();assert(found.length>0)
 }
 q('find').value='GGA1 GGA2';search();assert.equal(found.length,1)
@@ -197,7 +212,7 @@ for(let f of ['avg','0','1','2','3','4'])for(let k of ['ap','auc','hits','recall
        assert(row.includes('aria-haspopup="dialog"')&&html.includes('id="ref-'+method+'"'))
      }else{
        assert(row.includes('href="'+paperLinks[method]+'"')&&paperLinks[method].startsWith('https://')&&row.includes('target="_blank"'))
-       assert(html.split('<script>')[0].includes('href="'+paperLinks[method]+'"'))
+       assert(html.split('<script id="study-js">')[0].includes('href="'+paperLinks[method]+'"'))
      }
  }
  assert(!/NaN|undefined|Infinity/.test(q('foldScores').innerHTML+q('cvStat').innerHTML))
@@ -207,7 +222,7 @@ assert(q('screen').srcdoc===src)
 q('split').value='balanced';q('split').onchange()
 assert.equal(location.hash,'#benchmark')
 assert(!q('balancedView').hidden&&q('foldView').hidden)
-console.log('Five sections, 12 partner scores, 192 benchmark states and both splits, 11 sorts, search, exports, preview, pair navigation passed')
+console.log('Six continuous sections, 12 partner scores, 192 benchmark states and both splits, 11 sorts, search, exports, preview, pair navigation passed')
 `)
 const sc=nodes.screen.srcdoc.split('<script>')[1].split('</script>')[0]
 new Function(sc)

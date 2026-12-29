@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 from scripts.neighbor_profile import panel as neighbor_panel
+from scripts.story import historical_figure, modern_figure
 
 PAPERS = {
     "CN": "https://www.cs.cornell.edu/home/kleinber/cikm03-link.pdf#page=5",
@@ -193,8 +194,15 @@ def render(
         "Years identify references. Our 2006 thesis links to the related 2007 SPIE paper. "
         "An asterisk marks a control defined for this comparison.",
     }
+    report = json.loads((WEB.parent / "results/species/report.json").read_text())
     main = template(
         "dashboard.html",
+        STORY_STYLE=template("story/article.css"),
+        HISTORICAL=historical_figure(),
+        MODERN=modern_figure(report),
+        COMPARISON=template("species.html", REPORT=script_value(report)),
+        ORBIT=template("story/orbit.html"),
+        PANEL=template("story/panel.html"),
         APP=template(
             "app.js",
             BALANCED=script_value(json.loads((balanced / "balanced.json").read_text())),

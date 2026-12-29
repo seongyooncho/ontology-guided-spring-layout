@@ -1,10 +1,16 @@
-# Ontology-Guided Spring Layout
+# [Open the interactive research page ↗](https://seongyooncho.github.io/ontology-guided-spring-layout/)
 
-**Can a 3D drawing of a protein network help recover missing links?** This project revisits Seongyoon Cho’s 2006 master’s thesis. It includes a 140-protein explorer and a separate benchmark across three BioGRID networks.
+[Orbit & spring demo](https://seongyooncho.github.io/ontology-guided-spring-layout/#model) · [2006 reproduction](https://seongyooncho.github.io/ontology-guided-spring-layout/#reproduction) · [2026 results](https://seongyooncho.github.io/ontology-guided-spring-layout/#results) · [Compare 11 methods](https://seongyooncho.github.io/ontology-guided-spring-layout/#comparison)
+
+## Ontology-Guided Spring Layout
+
+In 2006 I asked whether a 3D drawing could reveal missing protein interactions. Twenty years later I used Astra to reconstruct my model from my master’s thesis after losing the original code. This repository contains the interactive explanation, historical reconstruction, full-network comparisons and reproducible experiments.
+
+To read the whole project offline, open [docs/index.html](docs/index.html) in a browser. The page includes the interactive model, data and charts. Only external references need an internet connection.
 
 ## Yeast, human and E. coli
 
-Open [docs/species.html](docs/species.html) in a browser for an offline comparison of eleven methods and a degree control. The report includes the three trial estimates, uncertainty by paper, alternate scores and a CSV export. The [protocol and reproduction guide](experiments/species/README.md) explains the full-network fits and sampled candidate lists. [Downloadable results](results/species/summary.csv) use fractions.
+The comparison covers eleven methods and a degree control. It includes the three trial estimates, uncertainty by paper, alternate scores and a CSV export. The [protocol and reproduction guide](experiments/species/README.md) explains the full-network fits and sampled candidate lists. [Downloadable results](results/species/summary.csv) use fractions.
 
 | Network | Nodes | Sampled pairs | Papers evaluated | Our matched win rate (95% interval) | PPI springs | NCN |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -16,9 +22,9 @@ A win means a reported partner outranked an unreported alternative of similar tr
 
 ## Original 140-protein project
 
-[Open the interactive project](https://seongyooncho.github.io/ontology-guided-spring-layout/) · [Study protocol](research/protocol.md) · [Data and attribution](data/README.md) · [Partner ranking](experiments/balanced) · [Primary results](results/balanced/summary.csv)
+[Study protocol](research/protocol.md) · [Data and attribution](data/README.md) · [Partner ranking](experiments/balanced) · [Primary results](results/balanced/summary.csv)
 
-Open [docs/index.html](docs/index.html) in a browser from a local checkout to use the site offline. The 3D explorer lets you select a pair, rotate the network and adjust the pull of Gene Ontology (GO) annotations. These controls affect the live scene only.
+Expand **Explore the 140-protein network in 3D** under the orbit and spring demo. The explorer lets you select a pair, rotate the network and adjust the pull of Gene Ontology (GO) annotations. These controls affect the live scene only.
 
 ## How the layout works
 
@@ -40,7 +46,7 @@ Use Python 3.11 or later and Node.js 20 or later. The full run also needs a POSI
 python3 run.py check
 ```
 
-This command regenerates the splits, metrics, rankings and both HTML reports from the archived scores. It checks the tables and public page against the committed versions, runs the unit tests and exercises the controls in a simulated DOM.
+This command regenerates the splits, metrics, rankings and the single-page site and internal research archive from the archived scores. It checks the tables and public page against the committed versions, runs the unit tests and exercises the controls in a simulated DOM.
 
 ```sh
 python3 run.py full
@@ -87,7 +93,7 @@ Our layout scored 70.0%, 69.1%, 68.1% in the three partitions. [Omitting one stu
 
 ### Whole papers
 
-Choose **Whole papers by fold** in the Benchmark tab to inspect the earlier analysis. We assigned 497 papers to five groups. For each test we rebuilt the network and removed GO evidence citing any test paper. Of 1,051 links, **391** disappeared in exactly one fold. The other 660 had support in multiple groups and always remained in training. All methods ranked the same missing links against 8,679 unreported pairs in each fold.
+Expand **Benchmark on the original 140-protein panel** in section 5, then choose **Whole papers by fold** to inspect the earlier analysis. We assigned 497 papers to five groups. For each test we rebuilt the network and removed GO evidence citing any test paper. Of 1,051 links, **391** disappeared in exactly one fold. The other 660 had support in multiple groups and always remained in training. All methods ranked the same missing links against 8,679 unreported pairs in each fold.
 
 The table is sorted by mean average precision (AP). The first recall column gives every fold equal weight. The second gives every hidden pair equal weight across five separate top-100 lists. The [protocol and source files](experiments/by_paper) include the full paper assignment and per-pair scores.
 
