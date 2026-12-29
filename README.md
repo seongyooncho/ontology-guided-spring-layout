@@ -1,6 +1,20 @@
 # Ontology-Guided Spring Layout
 
-**Can a 3D drawing of a protein network help recover missing links?** This project revisits Seongyoon Cho’s 2006 master’s thesis using a fixed panel of 140 budding yeast proteins. It includes an interactive explorer, the layout solver, eleven scoring methods in total, and the data needed to repeat the comparison offline.
+**Can a 3D drawing of a protein network help recover missing links?** This project revisits Seongyoon Cho’s 2006 master’s thesis. It includes a 140-protein explorer and a separate benchmark across three BioGRID networks.
+
+## Yeast, human and E. coli
+
+Open [docs/species.html](docs/species.html) in a browser for an offline comparison of eleven methods and a degree control. The report includes the three trial estimates, uncertainty by paper, alternate scores and a CSV export. The [protocol and reproduction guide](experiments/species/README.md) explains the full-network fits and sampled candidate lists. [Downloadable results](results/species/summary.csv) use fractions.
+
+| Network | Nodes | Sampled pairs | Papers evaluated | Our matched win rate (95% interval) | PPI springs | NCN |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Yeast S288c | 5,690 | 10,865 | 4,060 | 65.3% (64.8–65.8%) | 63.3% | 74.1% |
+| Human | 19,507 | 47,564 | 21,220 | 61.3% (61.1–61.5%) | 55.0% | 69.5% |
+| E. coli K-12 MG1655 | 1,271 | 39 | 17 | 69.5% (59.3–79.5%) | 52.8% | 53.2% |
+
+A win means a reported partner outranked an unreported alternative of similar training degree, with half credit for a tie. Random ordering scores 50%. All models saw the same test tasks within each species. The E. coli estimate rests on 17 papers. Only six sampled pairs retained another training interaction at both ends across all three trials. The paired interval for our advantage over NCN in E. coli includes zero.
+
+## Original 140-protein project
 
 [Open the interactive project](https://seongyooncho.github.io/ontology-guided-spring-layout/) · [Study protocol](research/protocol.md) · [Data and attribution](data/README.md) · [Partner ranking](experiments/balanced) · [Primary results](results/balanced/summary.csv)
 
@@ -18,7 +32,7 @@ The GO spring coefficient is a parameter of the 2006 layout. Section 4.4 of the 
 
 At 10% strength, every protein–GO spring uses a coefficient of 0.0067 instead of 0.067. Changing the weight preserves the eligible annotations. The random-link split keeps all 2,031, while the paper split first filters the evidence. The PPI spring coefficient stays at 0.09. [Selection procedure, diagnostics and saved inputs](experiments/go_weight/README.md)
 
-## Reproduce the comparison
+## Reproduce the 140-protein comparison
 
 Use Python 3.11 or later and Node.js 20 or later. The full run also needs a POSIX shell and a C++17 compiler available as `c++`. The project uses standard libraries and runs without a network connection. No package installation or GPU is required.
 

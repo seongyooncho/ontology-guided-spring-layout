@@ -1,0 +1,43 @@
+{
+  "species": "ecoli",
+  "n": 1271,
+  "ppi": 1942,
+  "papers": 19,
+  "single": 1934,
+  "test_papers": 17,
+  "max_single": 1752,
+  "go": 11627,
+  "terms": 3552,
+  "mapped": 1179,
+  "gaf_rows": 22884,
+  "ambiguous_products": 0,
+  "obo_sha256": "eee63704b5fe1c4680440341e07e759e92a472f3d30272e4f47497aa97943391",
+  "gaf_sha256": "669f5df0890444a61b1746a42e1e1f99bf79fb4cb89c1f72e4ec2ef039d05a6b",
+  "weights": [
+    [
+      100,
+      100,
+      50,
+      100,
+      100
+    ],
+    [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    [
+      50,
+      100,
+      100,
+      100,
+      100
+    ]
+  ],
+  "warm_pairs": 6,
+  "sample": 39,
+  "matched_dirs": 76,
+  "matched_pairs": 39
+}

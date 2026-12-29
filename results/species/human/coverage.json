@@ -1,0 +1,43 @@
+{
+  "species": "human",
+  "n": 19507,
+  "ppi": 957872,
+  "papers": 36573,
+  "single": 831403,
+  "test_papers": 21220,
+  "max_single": 108386,
+  "go": 303909,
+  "terms": 20818,
+  "mapped": 17406,
+  "gaf_rows": 823371,
+  "ambiguous_products": 0,
+  "obo_sha256": "eee63704b5fe1c4680440341e07e759e92a472f3d30272e4f47497aa97943391",
+  "gaf_sha256": "938917f502ae4448babbcaf85019e4def54aaf6aa823b0a7ea894f4ad3da6ccb",
+  "weights": [
+    [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    [
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  ],
+  "warm_pairs": 47151,
+  "sample": 47564,
+  "matched_dirs": 95113,
+  "matched_pairs": 47564
+}

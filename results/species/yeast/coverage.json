@@ -1,0 +1,43 @@
+{
+  "species": "yeast",
+  "n": 5690,
+  "ppi": 164240,
+  "papers": 10170,
+  "single": 139376,
+  "test_papers": 4060,
+  "max_single": 18450,
+  "go": 66528,
+  "terms": 8133,
+  "mapped": 5531,
+  "gaf_rows": 159785,
+  "ambiguous_products": 0,
+  "obo_sha256": "eee63704b5fe1c4680440341e07e759e92a472f3d30272e4f47497aa97943391",
+  "gaf_sha256": "1e6a1aa0fec1dfe11aba324fd73a7b457165dc032dbb48558cdc8ca3f208ebc9",
+  "weights": [
+    [
+      100,
+      100,
+      50,
+      50,
+      50
+    ],
+    [
+      100,
+      100,
+      100,
+      50,
+      100
+    ],
+    [
+      100,
+      100,
+      100,
+      50,
+      100
+    ]
+  ],
+  "warm_pairs": 10722,
+  "sample": 10865,
+  "matched_dirs": 21705,
+  "matched_pairs": 10865
+}
